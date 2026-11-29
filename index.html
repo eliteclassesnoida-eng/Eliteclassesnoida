@@ -6885,6 +6885,221 @@
   }, 600);
 })();
 </script>
+<!-- ELITE CLASSES: TOP-ALIGNED 3D VIRTUAL LABS STRIP, HERO BUTTON & 2ND-SECTION BANNER -->
+<style>
+  #ec3dFloatBtn, #ec3dLabsBanner { display: none !important; }
+
+  #ecTop3dStrip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    max-width: 1120px;
+    box-sizing: border-box;
+    margin: 10px auto 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(243, 213, 141, 0.14), rgba(15, 23, 42, 0.92));
+    border: 1px solid rgba(243, 213, 141, 0.45);
+    color: #f8fafc;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  #ecTop3dStrip:active { transform: scale(0.985); }
+  #ecTop3dStrip .ec-strip-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  #ecTop3dStrip .ec-live-dot,
+  #ecHero3dLabsBtn .ec-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    flex-shrink: 0;
+  }
+  #ecTop3dStrip .ec-strip-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #ecTop3dStrip .ec-strip-text span { color: #f3d58d; }
+  #ecTop3dStrip .ec-strip-cta {
+    flex-shrink: 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f8e6b8, #cfa14a);
+    color: #080a0f;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+
+  #ecHero3dLabsBtn {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  #ecHero3dLabsBtn:active { transform: scale(0.98); }
+
+  #ecTop3dLabsSection {
+    width: 100%;
+    max-width: 1120px;
+    box-sizing: border-box;
+    margin: 18px auto 24px;
+  }
+  #ecTop3dLabsSection .ec3d-showcase-card {
+    background: linear-gradient(145deg, #0b1120 0%, #141c36 55%, #070b14 100%);
+    border: 1px solid rgba(243, 213, 141, 0.42);
+    border-radius: 22px;
+    padding: 22px 18px;
+    color: #f8fafc;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  }
+</style>
+
+<script>
+(function () {
+  function cleanupOldElements() {
+    var oldFloat = document.getElementById("ec3dFloatBtn");
+    if (oldFloat) oldFloat.remove();
+    var oldBottom = document.getElementById("ec3dLabsBanner");
+    if (oldBottom) oldBottom.remove();
+  }
+
+  function findVerticalHeroBlock(startEl) {
+    var el = startEl.closest("section");
+    if (!el) {
+      el = startEl;
+      while (el && el.parentElement && el.parentElement !== document.body) {
+        var tag = el.parentElement.tagName;
+        if (tag === "MAIN" || el.parentElement.id === "root" || el.parentElement.id === "app") break;
+        el = el.parentElement;
+      }
+    }
+    while (el && el.parentElement && el.parentElement !== document.body) {
+      var pcs = window.getComputedStyle(el.parentElement);
+      var isVertical = pcs.display === "block" || (pcs.display.indexOf("flex") !== -1 && pcs.flexDirection === "column");
+      if (isVertical) break;
+      el = el.parentElement;
+    }
+    return el;
+  }
+
+  function mountTop3dLabsLayout() {
+    cleanupOldElements();
+
+    var calcBtn = Array.from(document.querySelectorAll("a, button")).find(function (el) {
+      return el.offsetParent !== null && /Calculate Monthly Fee/i.test((el.textContent || "").trim());
+    });
+    var heroH1 = Array.from(document.querySelectorAll("h1, h2")).find(function (el) {
+      return el.offsetParent !== null && /One Student|Dedicated Subject/i.test((el.textContent || "").trim());
+    });
+
+    // 1. Hero Card ke andar "Calculate Monthly Fee" ke theek neeche aligned button
+    if (calcBtn && calcBtn.parentElement && !document.getElementById("ecHero3dLabsBtn")) {
+      var parent = calcBtn.parentElement;
+      var parentCs = window.getComputedStyle(parent);
+      var btnCs = window.getComputedStyle(calcBtn);
+      var isFlexOrGrid = parentCs.display.indexOf("flex") !== -1 || parentCs.display.indexOf("grid") !== -1;
+      var rowGap = parseFloat(parentCs.rowGap || parentCs.gap || "0") || 0;
+      var isRow = parentCs.display.indexOf("flex") !== -1 && parentCs.flexDirection === "row";
+
+      var safeHeight = parseFloat(btnCs.height) >= 40 ? btnCs.height : "52px";
+      var safeRadius = parseFloat(btnCs.borderRadius) > 0 ? btnCs.borderRadius : "14px";
+      var safePadding = btnCs.padding && btnCs.padding !== "0px" ? btnCs.padding : "14px 20px";
+
+      var labsBtn = document.createElement("a");
+      labsBtn.id = "ecHero3dLabsBtn";
+      labsBtn.href = "/labs.html";
+      labsBtn.setAttribute("aria-label", "Explore 3D Virtual Labs");
+      labsBtn.style.cssText =
+        "display:inline-flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;text-decoration:none;cursor:pointer;" +
+        "width:" + (isRow ? "auto" : "100%") + ";" +
+        (isRow ? "flex:1 1 auto;" : "") +
+        "min-height:" + safeHeight + ";" +
+        "padding:" + safePadding + ";" +
+        "border-radius:" + safeRadius + ";" +
+        "font-family:" + btnCs.fontFamily + ";" +
+        "font-size:" + btnCs.fontSize + ";" +
+        "font-weight:" + btnCs.fontWeight + ";" +
+        "letter-spacing:" + btnCs.letterSpacing + ";" +
+        "margin-top:" + ((isFlexOrGrid && rowGap > 0) || isRow ? "0px" : (parseFloat(btnCs.marginTop) > 0 ? btnCs.marginTop : "12px")) + ";" +
+        "background:linear-gradient(135deg,#191e2e,#0f131f);" +
+        "border:1px solid rgba(243,213,141,0.5);" +
+        "color:#f3d58d;" +
+        "box-shadow:0 6px 18px rgba(0,0,0,0.32);";
+      labsBtn.innerHTML =
+        '<span class="ec-live-dot"></span>' +
+        '<span>Explore 3D Virtual Labs</span>' +
+        '<span style="font-size:15px;line-height:1;">&rarr;</span>';
+
+      parent.insertBefore(labsBtn, calcBtn.nextSibling);
+    }
+
+    var anchorSeed = heroH1 || calcBtn;
+    if (!anchorSeed) return;
+    var heroBlock = findVerticalHeroBlock(anchorSeed);
+    if (!heroBlock || !heroBlock.parentElement) return;
+
+    var outerParent = heroBlock.parentElement;
+    var parentPad = parseFloat(window.getComputedStyle(outerParent).paddingLeft) || 0;
+    var sidePad = parentPad >= 10 ? "0px" : "14px";
+
+    // 2. Hero Card ke theek upar Slim Clickable 3D Labs Strip (Zero Scroll)
+    if (!document.getElementById("ecTop3dStripWrap")) {
+      var stripWrap = document.createElement("div");
+      stripWrap.id = "ecTop3dStripWrap";
+      stripWrap.style.cssText = "width:100%;box-sizing:border-box;padding:0 " + sidePad + ";";
+      stripWrap.innerHTML =
+        '<a id="ecTop3dStrip" href="/labs.html" aria-label="Launch 3D Virtual Labs">' +
+          '<div class="ec-strip-left">' +
+            '<span class="ec-live-dot"></span>' +
+            '<span class="ec-strip-text">🧪 <span>3D Virtual Labs</span> &bull; 24+ Labs (8 Free Demos)</span>' +
+          '</div>' +
+          '<span class="ec-strip-cta">Try Now &rarr;</span>' +
+        '</a>';
+      outerParent.insertBefore(stripWrap, heroBlock);
+    }
+
+    // 3. Hero Section ke theek neeche (2nd Position) Full 3D Labs Showcase Banner
+    if (!document.getElementById("ecTop3dLabsSection")) {
+      var bannerSec = document.createElement("section");
+      bannerSec.id = "ecTop3dLabsSection";
+      bannerSec.style.cssText = "padding:0 " + sidePad + ";";
+      bannerSec.innerHTML =
+        '<div class="ec3d-showcase-card">' +
+          '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);color:#6ee7b7;font-size:11px;font-weight:700;letter-spacing:0.5px;margin-bottom:10px;">✨ FUTURISTIC 3D STEM &amp; HUMANITIES LABS</div>' +
+          '<h2 style="margin:0 0 8px;font-size:22px;line-height:1.25;font-weight:800;color:#ffffff;">Experience Concepts in <span style="color:#f3d58d;">Live 3D Virtual Labs</span></h2>' +
+          '<p style="margin:0 0 14px;font-size:13px;line-height:1.55;color:#cbd5e1;">Physics, Chemistry, Biology, Maths, Geography aur AI ke 24+ interactive 3D experiments—8 Free Demo Labs bina login ke open hain, aur full library Paid Students ke liye.</p>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;">' +
+            '<span style="font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;">⚡ Physics &amp; Circuits 3D</span>' +
+            '<span style="font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;">⚛️ Atomic &amp; Chemistry 3D</span>' +
+            '<span style="font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;">🧬 DNA &amp; Biology 3D</span>' +
+            '<span style="font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;">🪐 Space &amp; Maths 3D</span>' +
+          '</div>' +
+          '<a href="/labs.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:320px;box-sizing:border-box;padding:13px 20px;border-radius:12px;background:linear-gradient(135deg,#f8e6b8,#cfa14a);color:#080a0f;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 20px rgba(207,161,74,0.3);">Launch 3D Virtual Labs &rarr;</a>' +
+        '</div>';
+      outerParent.insertBefore(bannerSec, heroBlock.nextSibling);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountTop3dLabsLayout);
+  } else {
+    mountTop3dLabsLayout();
+  }
+  setTimeout(mountTop3dLabsLayout, 700);
+  setTimeout(mountTop3dLabsLayout, 1600);
+  setInterval(cleanupOldElements, 800);
+})();
+</script>
 
 </body>
 </html>
