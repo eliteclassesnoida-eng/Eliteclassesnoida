@@ -1,0 +1,3137 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ELITE CLASSES — 3D STEM & Humanities Virtual Labs</title>
+  <meta name="description" content="Interactive 3D STEM & Humanities Virtual Labs by ELITE CLASSES — An Exclusive Mission For Futuristic Education by Ravi Yadav." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#060913',
+            midnight: '#0b1120',
+            goldLight: '#f3d58d',
+            goldBase: '#cfa14a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js r128 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* Minimal utility styles for scrollbars and range sliders */
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] {
+      accent-color: #cfa14a;
+      cursor: pointer;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#060913]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#f3d58d] via-[#cfa14a] to-amber-700 p-[2px] shadow-lg shadow-amber-500/20">
+          <div class="w-full h-full rounded-[14px] bg-[#0b1120] flex items-center justify-center">
+            <!-- Inline SVG Brand Crest -->
+            <svg class="w-6 h-6 text-[#f3d58d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <circle cx="12" cy="12" r="3"></circle>
+              <line x1="12" y1="2" x2="12" y2="9"></line>
+              <line x1="12" y1="15" x2="12" y2="22"></line>
+              <line x1="3" y1="7" x2="9.4" y2="10.5"></line>
+              <line x1="14.6" y1="13.5" x2="21" y2="17"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-black tracking-tight text-sm sm:text-base text-slate-900 dark:text-white truncate">ELITE CLASSES</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">3D Labs</span>
+          </div>
+          <p class="text-[10px] sm:text-xs text-amber-700 dark:text-[#f3d58d]/90 font-medium truncate">
+            An Exclusive Mission For Futuristic Education by Ravi Yadav
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <a id="navBackWebsite" href="https://eliteclassesnoida.in" target="_blank" rel="noopener"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Back to Website
+        </a>
+
+        <!-- Student Auth Slot (Rendered dynamically) -->
+        <div id="navStudentArea" class="flex items-center"></div>
+
+        <!-- Founder Admin Button -->
+        <button id="btnOpenAdmin" type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] shadow-md shadow-amber-500/20 hover:brightness-105 active:scale-95 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span class="hidden sm:inline">Founder Admin</span>
+          <span class="sm:hidden">Admin</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="btnThemeToggle" type="button" aria-label="Toggle Dark or Light Mode"
+          class="p-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-[#f3d58d] hover:bg-slate-200 dark:hover:bg-white/10 transition">
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STUDENT WELCOME BAR (SHOWN WHEN LOGGED IN) ==================== -->
+  <div id="studentWelcomeBar" class="hidden border-b border-emerald-500/25 bg-emerald-500/10 dark:bg-emerald-500/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="studentWelcomeText">Welcome back! Full 3D Lab Library Unlocked.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-200 border border-emerald-500/30">FULL ACCESS ACTIVE</span>
+        <button id="btnBannerLogout" type="button" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- COMPACT LUXURY HERO SECTION -->
+    <section class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-amber-400/20 bg-gradient-to-br from-white via-slate-50 to-indigo-50/70 dark:from-[#0b1120] dark:via-[#0a1020] dark:to-[#111834] p-5 sm:p-8 shadow-xl dark:shadow-2xl dark:shadow-black/50 mb-6 sm:mb-8">
+      <!-- Ambient Glow Accents -->
+      <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-indigo-500/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-[#f3d58d] text-[11px] font-bold uppercase tracking-wider mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Noida Home Tuition &amp; Global Online 3D Classroom
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-2.5">
+            Interactive <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-amber-600 dark:from-[#f3d58d] dark:via-amber-300 dark:to-indigo-400">3D STEM &amp; Humanities</span> Virtual Labs
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+            Explore real-time Three.js 3D models and hands-on PhET science, mathematics, AI, and geography experiments curated for Grades 1–12, CBSE/ICSE Boards, JEE/NEET, and Olympiads.
+          </p>
+
+          <!-- Live Stat Pills -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm">
+              <span class="text-indigo-600 dark:text-indigo-400 font-black text-base" id="statTotalLabs">24</span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Total Experiments</span>
+            </div>
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm">
+              <span class="text-emerald-600 dark:text-emerald-400 font-black text-base" id="statFreeLabs">8</span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Free Public Demos</span>
+            </div>
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm">
+              <span class="text-amber-600 dark:text-[#f3d58d] font-black text-base" id="statSubjects">7</span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Subjects Covered</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right CTA Box -->
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 lg:w-72">
+          <a id="heroWhatsappCta" href="https://wa.me/919675732501?text=Hello%20Ravi%20Sir%2C%20I%20explored%20the%20ELITE%20CLASSES%203D%20Virtual%20Labs%20and%20would%20like%20to%20book%20a%20Free%201-on-1%20Demo%20Class."
+            target="_blank" rel="noopener"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5.016-4.375-5.172-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.062-2.516c.281-.297.609-.375.812-.375h.578c.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.516-.156.188-.328.406-.469.547-.156.156-.312.328-.141.625.172.297.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.438 1.516.297.156.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.406-.25.672-.156.266.094 1.703.812 2 .953.297.141.484.219.562.344.078.125.078.734-.172 1.438z"/></svg>
+            Book Free 1-on-1 Demo
+          </a>
+          <div class="flex items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
+            <span class="text-slate-500 dark:text-slate-400 font-medium">Cloud Sync Status</span>
+            <span id="cloudStatusBadge" class="inline-flex items-center gap-1.5 font-bold text-emerald-600 dark:text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Ready
+            </span>
+          </div>
+          <a id="mobileBackWebsite" href="https://eliteclassesnoida.in" target="_blank" rel="noopener"
+            class="md:hidden inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+            ← Visit eliteclassesnoida.in
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SMART FILTERING BAR ==================== -->
+    <section class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0b1120] p-4 sm:p-5 shadow-sm mb-6 space-y-4">
+      <!-- Top Row: Search + Access Toggle -->
+      <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+          <input id="searchLabsInput" type="search" placeholder="Search experiment, topic, subject, or class (e.g., DNA, Atom, Optics, Class 9)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl text-sm bg-slate-50 dark:bg-[#060913] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition" />
+        </div>
+
+        <!-- Access Toggle Pills -->
+        <div class="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-[#060913] border border-slate-200 dark:border-white/10 shrink-0 overflow-x-auto no-scrollbar" id="accessFilterPills">
+          <button type="button" data-access="all" class="access-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">All Labs</button>
+          <button type="button" data-access="free" class="access-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">Free Demo</button>
+          <button type="button" data-access="paid" class="access-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">Paid Student Exclusive</button>
+        </div>
+      </div>
+
+      <!-- Class Group Pills -->
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Class Group</div>
+        <div id="classFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Subject Pills -->
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Subject Category</div>
+        <div id="subjectFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+    </section>
+
+    <!-- Results Count & Active Filter Reset -->
+    <div class="flex items-center justify-between gap-2 mb-4 px-1">
+      <p id="resultsCounter" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">Showing 24 experiments</p>
+      <button id="btnResetFilters" type="button" class="hidden text-xs font-bold text-indigo-600 dark:text-[#f3d58d] hover:underline">Reset all filters</button>
+    </div>
+
+    <!-- ==================== LAB CARDS GRID ==================== -->
+    <section id="labsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></section>
+
+    <!-- Empty State -->
+    <div id="emptyLabsState" class="hidden rounded-3xl border border-dashed border-slate-300 dark:border-white/15 bg-white/60 dark:bg-[#0b1120]/60 p-10 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 dark:text-[#f3d58d] flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+      </div>
+      <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">No matching experiments found</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">Try clearing your search or selecting a different subject or class group.</p>
+      <button id="btnEmptyReset" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-500 transition">Show All Labs</button>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0b1120]/80 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div class="text-center sm:text-left">
+        <span class="font-bold text-slate-800 dark:text-[#f3d58d]">ELITE CLASSES</span> — An Exclusive Mission For Futuristic Education by Ravi Yadav
+      </div>
+      <div class="flex items-center gap-4">
+        <a id="footerWebsiteLink" href="https://eliteclassesnoida.in" target="_blank" rel="noopener" class="hover:text-indigo-500 dark:hover:text-[#f3d58d] transition">eliteclassesnoida.in</a>
+        <span>•</span>
+        <a id="footerPhoneLink" href="tel:+919675732501" class="hover:text-indigo-500 dark:hover:text-[#f3d58d] transition">+91 9675732501</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 1. LAB PLAYER MODAL (3D WEBGL + PHET EMBED) ==================== -->
+  <div id="labPlayerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+    <div id="labPlayerContainer" class="w-full max-w-6xl max-h-[95vh] rounded-3xl border border-slate-200 dark:border-amber-400/25 bg-white dark:bg-[#0b1120] shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 shrink-0 bg-slate-50 dark:bg-[#060913]/90">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span id="playerSubjectBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">Physics</span>
+            <span id="playerClassBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-300">Grades 6–8</span>
+            <span id="playerTypeBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-[#f3d58d] border border-amber-500/30">3D WebGL Studio</span>
+          </div>
+          <h2 id="playerTitle" class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">Experiment Title</h2>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a id="btnPlayerNewTab" href="#" target="_blank" rel="noopener"
+            class="hidden items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition">
+            <span>Open New Tab</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+          <button id="btnPlayerFullscreen" type="button" title="Toggle Fullscreen"
+            class="p-2 rounded-xl border border-slate-300 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+          </button>
+          <button id="btnClosePlayer" type="button" aria-label="Close Lab Player"
+            class="p-2 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="flex-1 overflow-y-auto">
+        <!-- INTERACTIVE STAGE (Either Three.js Studio or Embedded Iframe) -->
+        <div id="playerStageWrapper" class="relative bg-[#050811] w-full">
+          <!-- THREE.JS 3D STUDIO CONTAINER -->
+          <div id="threeStudioArea" class="hidden flex-col">
+            <div class="relative w-full h-[360px] sm:h-[450px] lg:h-[490px] bg-gradient-to-b from-[#040711] via-[#070d1f] to-[#040711] overflow-hidden select-none">
+              <div id="threeCanvasHost" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+              <!-- Live Telemetry HUD (Top Left) -->
+              <div id="threeTelemetryHud" class="pointer-events-none absolute top-3 left-3 max-w-[72%] sm:max-w-sm rounded-2xl bg-[#060913]/80 backdrop-blur-md border border-amber-400/25 px-3.5 py-2.5 text-[11px] sm:text-xs text-slate-200 shadow-lg">
+                <div class="font-bold text-[#f3d58d] mb-0.5" id="telemetryTitle">Live 3D Telemetry</div>
+                <div id="telemetryBody" class="text-slate-300 leading-snug">Drag to rotate • Scroll or tap +/- to zoom</div>
+              </div>
+
+              <!-- Camera Controls Overlay (Bottom Right) -->
+              <div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-[#060913]/80 backdrop-blur-md p-1.5 rounded-2xl border border-white/15">
+                <button id="btnZoomIn" type="button" title="Zoom In" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center justify-center transition">+</button>
+                <button id="btnZoomOut" type="button" title="Zoom Out" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center justify-center transition">−</button>
+                <button id="btnResetCam" type="button" title="Reset Camera" class="px-2.5 h-8 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-[#f3d58d] font-bold text-[11px] transition">Reset</button>
+              </div>
+
+              <!-- Drag Hint (Bottom Left) -->
+              <div class="pointer-events-none absolute bottom-3 left-3 hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#060913]/75 border border-white/10 text-[11px] text-slate-300">
+                <span>Drag with mouse or touch to orbit 360°</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Scene Controls Bar -->
+            <div id="threeControlsBar" class="p-4 sm:px-6 bg-slate-100 dark:bg-[#080d1a] border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center gap-3 sm:gap-5"></div>
+          </div>
+
+          <!-- EXTERNAL EMBED (PhET / Sketchfab / YouTube) CONTAINER -->
+          <div id="embedStudioArea" class="hidden relative w-full h-[420px] sm:h-[520px] lg:h-[560px] bg-[#040711]">
+            <div id="embedLoader" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-300 text-xs z-10 pointer-events-none">
+              <div class="w-8 h-8 rounded-full border-2 border-[#f3d58d] border-t-transparent animate-spin"></div>
+              <span>Loading Interactive Simulation...</span>
+            </div>
+            <iframe id="embedIframe" src="about:blank" class="relative z-20 w-full h-full border-0" allowfullscreen allow="fullscreen; accelerometer; autoplay; gyroscope; vr"></iframe>
+          </div>
+        </div>
+
+        <!-- CONCEPT NOTES & VIVA Q&A PANEL -->
+        <div class="p-4 sm:p-6 bg-white dark:bg-[#0b1120] border-t border-slate-200 dark:border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-[#f3d58d] mb-2">Concept Summary &amp; Learning Goal</h3>
+            <p id="playerConceptNotes" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="lg:col-span-7">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Quick Viva &amp; Concept Check Q&amp;A</h3>
+            <div id="playerVivaList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STUDENT LOGIN / PAID LOCK MODAL ==================== -->
+  <div id="studentAuthModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-slate-200 dark:border-amber-400/30 bg-white dark:bg-[#0b1120] p-6 shadow-2xl relative">
+      <button id="btnCloseStudentModal" type="button" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#f3d58d]/20 to-indigo-500/20 border border-amber-400/35 flex items-center justify-center text-amber-600 dark:text-[#f3d58d] mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+
+      <h2 id="studentModalHeading" class="text-xl font-black text-slate-900 dark:text-white mb-1">Paid Student Access Required</h2>
+      <p id="studentModalSubtext" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">Sign in with your ELITE CLASSES Student ID &amp; Passcode to unlock all 24 interactive 3D labs.</p>
+
+      <form id="studentLoginForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Student ID</label>
+          <input id="loginStudentId" type="text" required placeholder="e.g., ELITE01"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm uppercase bg-slate-50 dark:bg-[#060913] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-400/60" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Passcode</label>
+          <input id="loginStudentPass" type="password" required placeholder="Enter passcode"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-[#060913] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-400/60" />
+        </div>
+        <div id="studentLoginError" class="hidden text-xs font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/25 rounded-xl px-3 py-2"></div>
+        <button type="submit" class="w-full py-3 rounded-xl font-extrabold text-sm bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] shadow-lg shadow-amber-500/20 hover:brightness-105 active:scale-[0.99] transition">
+          Unlock Full 3D Lab Access
+        </button>
+      </form>
+
+      <div class="my-4 flex items-center gap-3">
+        <div class="h-px flex-1 bg-slate-200 dark:bg-white/10"></div>
+        <span class="text-[11px] font-semibold text-slate-400">NOT ENROLLED YET?</span>
+        <div class="h-px flex-1 bg-slate-200 dark:bg-white/10"></div>
+      </div>
+
+      <a id="btnUnlockWhatsapp" href="https://wa.me/919675732501" target="_blank" rel="noopener"
+        class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/20 transition">
+        Request Demo / Get Student Access on WhatsApp
+      </a>
+
+      <div class="mt-4 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 px-3.5 py-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+        Starter test login: <span class="font-bold text-slate-800 dark:text-slate-200">ELITE01</span> / Passcode <span class="font-bold text-slate-800 dark:text-slate-200">1234</span> (editable in Founder Admin).
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. FOUNDER ADMIN PIN MODAL ==================== -->
+  <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl border border-slate-200 dark:border-amber-400/30 bg-white dark:bg-[#0b1120] p-6 shadow-2xl relative">
+      <button id="btnClosePinModal" type="button" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-[#f3d58d] flex items-center justify-center mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c1.657 0 3 1.343 3 3v2H9v-2c0-1.657 1.343-3 3-3zm6 3v5a2 2 0 01-2 2H8a2 2 0 01-2-2v-5a2 2 0 012-2V9a4 4 0 118 0v3a2 2 0 012 2z"/></svg>
+      </div>
+      <h2 class="text-lg font-black text-slate-900 dark:text-white mb-1">Founder Admin Studio</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Enter your Founder PIN to manage labs, paid students, and Firebase cloud sync.</p>
+      <form id="adminPinForm" class="space-y-3">
+        <input id="adminPinInput" type="password" inputmode="numeric" required placeholder="Enter Founder PIN"
+          class="w-full px-4 py-3 rounded-xl text-center text-base tracking-[0.35em] font-bold bg-slate-50 dark:bg-[#060913] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-400/70" />
+        <div id="adminPinError" class="hidden text-xs font-semibold text-rose-500 text-center">Incorrect PIN. Please try again.</div>
+        <button type="submit" class="w-full py-2.5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] hover:brightness-105 transition">
+          Unlock Admin Control
+        </button>
+      </form>
+      <p id="defaultPinHint" class="mt-3 text-[11px] text-center text-slate-400">Default setup PIN: <span class="font-bold text-amber-600 dark:text-[#f3d58d]">2026</span> (changeable in Settings)</p>
+    </div>
+  </div>
+
+  <!-- ==================== 4. FOUNDER ADMIN CONTROL STUDIO MODAL ==================== -->
+  <div id="adminStudioModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-5xl max-h-[94vh] rounded-3xl border border-slate-200 dark:border-amber-400/30 bg-white dark:bg-[#0b1120] shadow-2xl flex flex-col overflow-hidden">
+      <!-- Admin Header -->
+      <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#060913] flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">Founder Admin Control Studio</h2>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">RAVI YADAV</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Manage 3D Labs, Paid Student Access, Firebase RTDB Sync &amp; Security</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnAdminLockOut" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition">Lock</button>
+          <button id="btnCloseAdminStudio" type="button" class="p-2 rounded-xl border border-slate-300 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="px-4 sm:px-6 pt-3 pb-2 border-b border-slate-200 dark:border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0 bg-white dark:bg-[#0b1120]">
+        <button type="button" data-admintab="labs" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">1. Labs Manager</button>
+        <button type="button" data-admintab="students" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">2. Paid Students</button>
+        <button type="button" data-admintab="cloud" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">3. Cloud Sync &amp; Backup</button>
+        <button type="button" data-admintab="settings" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">4. Settings &amp; Security</button>
+      </div>
+
+      <!-- Admin Scrollable Tab Body -->
+      <div id="adminStudioScrollBody" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+
+        <!-- ===== TAB 1: LABS MANAGER ===== -->
+        <div id="adminTabLabs" class="admin-tab-panel space-y-6">
+          <form id="adminLabForm" class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#060913]/80 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="labFormTitle" class="text-sm font-extrabold text-indigo-600 dark:text-[#f3d58d]">+ Add New 3D Lab / Experiment</h3>
+              <button id="btnCancelLabEdit" type="button" class="hidden text-xs font-bold text-rose-500 hover:underline">Cancel Edit</button>
+            </div>
+            <input type="hidden" id="labEditId" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div class="sm:col-span-2 lg:col-span-1">
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Experiment Title *</label>
+                <input id="labTitleInput" type="text" required placeholder="e.g., Ohm's Law Circuit Lab"
+                  class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Subject *</label>
+                <select id="labSubjectSelect" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white">
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Social Science & Geography">Social Science & Geography</option>
+                  <option value="Computer & AI">Computer & AI</option>
+                  <option value="Astronomy & Space">Astronomy & Space</option>
+                  <option value="__custom__">+ Custom Subject...</option>
+                </select>
+                <input id="labCustomSubjectInput" type="text" placeholder="Type custom subject name"
+                  class="hidden mt-2 w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-amber-400/50 text-slate-900 dark:text-white" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Class Group *</label>
+                <select id="labClassSelect" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white">
+                  <option value="Grades 1–5 (Foundation)">Grades 1–5 (Foundation)</option>
+                  <option value="Grades 6–8 (Middle)">Grades 6–8 (Middle)</option>
+                  <option value="Grades 9–10 (Board Prep)">Grades 9–10 (Board Prep)</option>
+                  <option value="Grades 11–12 (Senior/JEE/NEET)">Grades 11–12 (Senior/JEE/NEET)</option>
+                  <option value="Olympiad & Entrance">Olympiad & Entrance</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Lab Type *</label>
+                <select id="labTypeSelect" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white">
+                  <option value="embed">External Embed (PhET / Sketchfab / YouTube / HTML5)</option>
+                  <option value="threejs">Built-in Three.js 3D WebGL Studio</option>
+                </select>
+              </div>
+
+              <div id="labEmbedUrlWrap" class="sm:col-span-2 lg:col-span-1">
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Embed URL (Auto-converts YouTube links) *</label>
+                <input id="labUrlInput" type="url" placeholder="https://phet.colorado.edu/... or YouTube/Sketchfab URL"
+                  class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              </div>
+
+              <div id="labSceneWrap" class="hidden sm:col-span-2 lg:col-span-1">
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Built-in Three.js 3D Scene *</label>
+                <select id="labSceneSelect" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white">
+                  <option value="solar">Solar System & Planetary Orbits 3D</option>
+                  <option value="atom">3D Atomic Structure & Bohr Shells</option>
+                  <option value="dna">3D DNA Double Helix Explorer</option>
+                  <option value="geometry">3D Geometry & Mensuration Solids</option>
+                  <option value="earth">3D Earth Layers & Geography Globe</option>
+                  <option value="cell">3D Plant & Animal Cell Explorer</option>
+                  <option value="emwave">3D Electromagnetic Wave Visualizer</option>
+                  <option value="neural">3D Neural Network & AI Layer Studio</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Access Mode</label>
+                  <select id="labAccessSelect" class="w-full px-2.5 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white">
+                    <option value="free">Free Demo</option>
+                    <option value="paid">Paid Student Only</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Order #</label>
+                  <input id="labOrderInput" type="number" min="1" value="25"
+                    class="w-full px-2.5 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Concept Summary / Topic Description *</label>
+              <textarea id="labSummaryInput" rows="2" required placeholder="Short explanation of the experiment and what students learn..."
+                class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Viva Q&amp;A 1 (Optional)</label>
+                <input id="labQ1Input" type="text" placeholder="Question 1" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+                <input id="labA1Input" type="text" placeholder="Answer 1" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">Viva Q&amp;A 2 (Optional)</label>
+                <input id="labQ2Input" type="text" placeholder="Question 2" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+                <input id="labA2Input" type="text" placeholder="Answer 2" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              </div>
+            </div>
+
+            <button type="submit" class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] shadow-md hover:brightness-105 transition">
+              Save Experiment to Catalog
+            </button>
+          </form>
+
+          <!-- Searchable Admin Labs List -->
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Manage All Experiments (<span id="adminLabsCount">24</span>)</h3>
+              <input id="adminLabSearch" type="search" placeholder="Filter labs in manager..."
+                class="w-full sm:w-64 px-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-[#060913] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+            </div>
+            <div id="adminLabsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- ===== TAB 2: PAID STUDENTS MANAGER ===== -->
+        <div id="adminTabStudents" class="admin-tab-panel hidden space-y-6">
+          <form id="adminStudentForm" class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#060913]/80 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="studentFormTitle" class="text-sm font-extrabold text-indigo-600 dark:text-[#f3d58d]">+ Add Paid Student Account</h3>
+              <button id="btnCancelStudentEdit" type="button" class="hidden text-xs font-bold text-rose-500 hover:underline">Cancel Edit</button>
+            </div>
+            <input type="hidden" id="studentEditKey" value="" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <input id="stuNameInput" type="text" required placeholder="Full Name *" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              <select id="stuClassSelect" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white">
+                <option value="Grades 1–5 (Foundation)">Grades 1–5 (Foundation)</option>
+                <option value="Grades 6–8 (Middle)">Grades 6–8 (Middle)</option>
+                <option value="Grades 9–10 (Board Prep)">Grades 9–10 (Board Prep)</option>
+                <option value="Grades 11–12 (Senior/JEE/NEET)">Grades 11–12 (Senior/JEE/NEET)</option>
+                <option value="Olympiad & Entrance">Olympiad & Entrance</option>
+              </select>
+              <input id="stuIdInput" type="text" required placeholder="Student ID (e.g. ELITE03) *" class="px-3 py-2 rounded-xl text-xs uppercase bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              <input id="stuPassInput" type="text" required placeholder="Passcode *" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              <select id="stuStatusSelect" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white">
+                <option value="Active">Active</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+            <button type="submit" class="px-5 py-2 rounded-xl font-extrabold text-xs bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] hover:brightness-105 transition">Save Student Account</button>
+          </form>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Enrolled Students (<span id="adminStudentsCount">2</span>)</h3>
+            <div id="adminStudentsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- ===== TAB 3: CLOUD SYNC & BACKUP ===== -->
+        <div id="adminTabCloud" class="admin-tab-panel hidden space-y-5">
+          <div class="rounded-2xl border border-indigo-500/30 bg-indigo-500/5 dark:bg-[#060913] p-5 space-y-3">
+            <h3 class="text-sm font-extrabold text-indigo-600 dark:text-[#f3d58d]">Firebase Realtime Database Live Sync</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Connect your Firebase RTDB URL so every new 3D lab, free/paid toggle, or paid student account you save syncs automatically across all student phones and laptops on page load (<code class="text-amber-600 dark:text-[#f3d58d]">/ec_3d_labs_studio.json</code>).
+            </p>
+            <input id="firebaseUrlInput" type="url" placeholder="https://eliteclassesnoida-48000-default-rtdb.asia-southeast1.firebasedatabase.app"
+              class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+            <div class="flex flex-wrap gap-2.5">
+              <button id="btnPushCloud" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] hover:brightness-105 transition">Save &amp; Push to Cloud</button>
+              <button id="btnPullCloud" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-500 transition">Pull from Cloud</button>
+            </div>
+            <p id="cloudSyncMessage" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400"></p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#060913] p-5 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Offline JSON Backup &amp; Catalog Recovery</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="btnExportJson" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/15 bg-white dark:bg-[#0b1120] text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition">Export Full JSON Backup</button>
+              <label class="cursor-pointer px-4 py-2 rounded-xl text-xs font-bold border border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 transition">
+                Import JSON Backup
+                <input id="importJsonFile" type="file" accept="application/json" class="hidden" />
+              </label>
+              <button id="btnRestoreDefaults" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500 hover:text-white transition">Restore Default 24 Labs</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== TAB 4: SETTINGS & SECURITY ===== -->
+        <div id="adminTabSettings" class="admin-tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Change PIN -->
+            <form id="changePinForm" class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#060913] p-5 space-y-3">
+              <h3 class="text-sm font-extrabold text-indigo-600 dark:text-[#f3d58d]">Change Founder Admin PIN</h3>
+              <input id="pinOldInput" type="password" required placeholder="Current PIN" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              <input id="pinNewInput" type="password" required minlength="4" placeholder="New PIN (min 4 digits)" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              <input id="pinConfirmInput" type="password" required minlength="4" placeholder="Confirm New PIN" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913]">Update PIN</button>
+            </form>
+
+            <!-- Brand Contact Settings -->
+            <form id="brandSettingsForm" class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#060913] p-5 space-y-3">
+              <h3 class="text-sm font-extrabold text-indigo-600 dark:text-[#f3d58d]">WhatsApp &amp; Website Links</h3>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">WhatsApp Number (with country code)</label>
+                <input id="setWhatsappInput" type="text" required value="919675732501" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Main Website URL</label>
+                <input id="setWebsiteInput" type="url" required value="https://eliteclassesnoida.in" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-900 dark:text-white" />
+              </div>
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white hover:bg-indigo-500">Save Links</button>
+            </form>
+          </div>
+
+          <!-- Website Integration Button Snippet -->
+          <div class="rounded-2xl border border-amber-400/30 bg-amber-500/5 dark:bg-[#060913] p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-amber-700 dark:text-[#f3d58d]">Website Integration Button Code (for index.html)</h3>
+              <button id="btnCopyIntegrationCode" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913]">Copy HTML Snippet</button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Upload this file as <code class="font-bold">labs.html</code> in your GitHub repo and paste this button anywhere in <code class="font-bold">index.html</code>.</p>
+            <textarea id="integrationSnippetBox" readonly rows="4" class="w-full p-3 rounded-xl font-mono text-[11px] bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/15 text-slate-800 dark:text-emerald-300"></textarea>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. CUSTOM CONFIRMATION MODAL (REPLACES confirm()) ==================== -->
+  <div id="confirmDialogModal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0b1120] p-6 shadow-2xl space-y-4">
+      <h3 id="confirmDialogTitle" class="text-base font-black text-slate-900 dark:text-white">Confirm Action</h3>
+      <p id="confirmDialogMsg" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Are you sure?</p>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button id="btnConfirmCancel" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/15 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10">Cancel</button>
+        <button id="btnConfirmOk" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white hover:bg-rose-500">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastStack" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
+  <script>
+  (function () {
+    "use strict";
+
+    /* =========================================================================
+       1. CONSTANTS & DEFAULT CATALOG OF 24 INTERACTIVE LABS
+       ========================================================================= */
+    const STORAGE_KEY = "elite_classes_3d_labs_studio_v1";
+    const STUDENT_SESSION_KEY = "elite_classes_student_session_v1";
+    const THEME_KEY = "elite_classes_labs_theme_v1";
+
+    const CLASS_GROUPS = [
+      "All Classes",
+      "Grades 1–5 (Foundation)",
+      "Grades 6–8 (Middle)",
+      "Grades 9–10 (Board Prep)",
+      "Grades 11–12 (Senior/JEE/NEET)",
+      "Olympiad & Entrance"
+    ];
+
+    const CORE_SUBJECTS = [
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Mathematics",
+      "Social Science & Geography",
+      "Computer & AI",
+      "Astronomy & Space"
+    ];
+
+    const DEFAULT_LABS = [
+      // --- 8 BUILT-IN THREE.JS 3D WEBGL STUDIOS ---
+      {
+        id: "lab-01", order: 1,
+        title: "Solar System & Planetary Orbits 3D",
+        subject: "Astronomy & Space",
+        classGroup: "Grades 1–5 (Foundation)",
+        type: "threejs", scene: "solar", url: "",
+        access: "free",
+        summary: "Explore the Sun and planets revolving in elliptical paths. Adjust orbital speed, toggle orbital rings, and inspect key planetary facts in real time.",
+        viva: [
+          { q: "Why do inner planets orbit faster than outer planets?", a: "Gravitational pull from the Sun is stronger closer to it, requiring higher orbital velocity to stay in orbit (Kepler's Third Law)." },
+          { q: "Which planet has the most prominent icy ring system?", a: "Saturn, whose rings are composed mainly of water-ice particles and rocky debris." }
+        ]
+      },
+      {
+        id: "lab-02", order: 2,
+        title: "3D Atomic Structure & Bohr Shells",
+        subject: "Chemistry",
+        classGroup: "Grades 6–8 (Middle)",
+        type: "threejs", scene: "atom", url: "",
+        access: "free",
+        summary: "Visualize protons and neutrons inside the 3D nucleus surrounded by quantized K, L, and M electron shells across Hydrogen, Helium, Carbon, Oxygen, Neon, and Sodium.",
+        viva: [
+          { q: "What is the maximum number of electrons in the K and L shells?", a: "Using the 2n² rule, the K shell (n=1) holds up to 2 electrons and the L shell (n=2) holds up to 8 electrons." },
+          { q: "Why is Neon chemically inert?", a: "Neon (2, 8) has a completely filled valence shell (octet), making it stable and unreactive." }
+        ]
+      },
+      {
+        id: "lab-03", order: 3,
+        title: "3D DNA Double Helix Explorer",
+        subject: "Biology",
+        classGroup: "Grades 9–10 (Board Prep)",
+        type: "threejs", scene: "dna", url: "",
+        access: "free",
+        summary: "Inspect the antiparallel sugar-phosphate backbones and color-coded complementary base pairs (A–T and G–C) with interactive rotation and helix twist controls.",
+        viva: [
+          { q: "Which bases pair together in a DNA molecule?", a: "Adenine (A) always pairs with Thymine (T) via 2 hydrogen bonds, and Guanine (G) pairs with Cytosine (C) via 3 hydrogen bonds." },
+          { q: "What forms the outer backbone of the DNA double helix?", a: "Alternating deoxyribose sugar and phosphate groups linked by phosphodiester bonds." }
+        ]
+      },
+      {
+        id: "lab-04", order: 4,
+        title: "3D Geometry & Mensuration Solids Lab",
+        subject: "Mathematics",
+        classGroup: "Grades 6–8 (Middle)",
+        type: "threejs", scene: "geometry", url: "",
+        access: "free",
+        summary: "Switch between Cube, Sphere, Cylinder, Cone, Pyramid, and Torus while dynamically tuning radius and height to see live Surface Area and Volume formulas recalculate.",
+        viva: [
+          { q: "How are the volumes of a cone and a cylinder of the same base and height related?", a: "A cone's volume (1/3 πr²h) is exactly one-third the volume of a cylinder (πr²h) with the same radius and height." },
+          { q: "If a sphere's radius doubles, how much does its volume increase?", a: "Since volume scales with r³, doubling the radius increases the volume by 2³ = 8 times." }
+        ]
+      },
+      {
+        id: "lab-05", order: 5,
+        title: "3D Earth Layers & Geography Globe",
+        subject: "Social Science & Geography",
+        classGroup: "Grades 6–8 (Middle)",
+        type: "threejs", scene: "earth", url: "",
+        access: "free",
+        summary: "Explore a cutaway 3D globe revealing Earth's Crust, Mantle, Outer Core, and Inner Core with axial tilt rotation, depth ranges, and temperature profiles.",
+        viva: [
+          { q: "Why is the Inner Core solid despite being hotter than the Outer Core?", a: "Immense overlying pressure at Earth's center prevents iron and nickel from melting, keeping the Inner Core solid." },
+          { q: "Which layer drives plate tectonics through convection currents?", a: "The semi-molten Mantle (specifically the asthenosphere) drives continental drift and volcanic activity." }
+        ]
+      },
+      {
+        id: "lab-06", order: 6,
+        title: "3D Plant & Animal Cell Explorer",
+        subject: "Biology",
+        classGroup: "Grades 6–8 (Middle)",
+        type: "threejs", scene: "cell", url: "",
+        access: "paid",
+        summary: "Toggle seamlessly between a Plant Cell and an Animal Cell in 3D, highlighting key organelles including Nucleus, Mitochondria, Chloroplasts, Vacuole, and Cell Wall.",
+        viva: [
+          { q: "Name two structures present in a plant cell but absent in an animal cell.", a: "A rigid cellulose cell wall and chloroplasts for photosynthesis (plus a large permanent central vacuole)." },
+          { q: "Why are mitochondria called the powerhouse of the cell?", a: "They carry out cellular respiration to generate ATP, the primary energy currency of the cell." }
+        ]
+      },
+      {
+        id: "lab-07", order: 7,
+        title: "3D Electromagnetic Wave Visualizer",
+        subject: "Physics",
+        classGroup: "Grades 11–12 (Senior/JEE/NEET)",
+        type: "threejs", scene: "emwave", url: "",
+        access: "paid",
+        summary: "Observe transverse Electric (E) and Magnetic (B) fields oscillating perpendicular to each other and to the direction of wave propagation, with live Wavelength, Amplitude, and Frequency controls.",
+        viva: [
+          { q: "What is the phase difference between the E and B fields in a plane EM wave in vacuum?", a: "Zero radians—both fields reach their maxima and minima simultaneously in phase, oscillating mutually perpendicular to each other." },
+          { q: "How does speed relate to wavelength and frequency for an EM wave?", a: "c = f × λ; in vacuum, increasing frequency decreases wavelength while the speed c remains constant (3 × 10⁸ m/s)." }
+        ]
+      },
+      {
+        id: "lab-08", order: 8,
+        title: "3D Neural Network & AI Layer Studio",
+        subject: "Computer & AI",
+        classGroup: "Grades 9–10 (Board Prep)",
+        type: "threejs", scene: "neural", url: "",
+        access: "paid",
+        summary: "Watch live forward-propagation signal pulses travel across Input, Hidden, and Output neuron layers in 3D space. Control signal speed and inspect each layer's role in AI.",
+        viva: [
+          { q: "What is the role of hidden layers in an Artificial Neural Network?", a: "Hidden layers extract progressively higher-level features and non-linear patterns from raw input data." },
+          { q: "What happens during forward propagation?", a: "Inputs are multiplied by connection weights, summed with biases, passed through activation functions, and routed forward to produce a prediction." }
+        ]
+      },
+
+      // --- 16 VERIFIED PHET HTML5 INTERACTIVE SIMULATIONS ---
+      {
+        id: "lab-09", order: 9,
+        title: "Circuit Construction Kit (DC)",
+        subject: "Physics",
+        classGroup: "Grades 6–8 (Middle)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html",
+        access: "free",
+        summary: "Build real-time DC circuits with batteries, bulbs, resistors, switches, ammeters, and voltmeters to test series and parallel connections safely.",
+        viva: [
+          { q: "What happens to bulb brightness when two identical bulbs are connected in parallel vs. series?", a: "In parallel, each bulb gets full battery voltage so they glow brighter than in series, where voltage is divided." },
+          { q: "How is an ammeter connected in a circuit?", a: "Always in series with the component so all current passes through it." }
+        ]
+      },
+      {
+        id: "lab-10", order: 10,
+        title: "Build an Atom Interactive",
+        subject: "Chemistry",
+        classGroup: "Grades 6–8 (Middle)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html",
+        access: "free",
+        summary: "Drag protons, neutrons, and electrons to construct elements, ions, and isotopes while tracking atomic number, mass number, and net charge.",
+        viva: [
+          { q: "Which subatomic particle decides the identity of an element?", a: "The number of protons (Atomic Number, Z)." },
+          { q: "How is a negative ion (anion) formed?", a: "When a neutral atom gains one or more electrons." }
+        ]
+      },
+      {
+        id: "lab-11", order: 11,
+        title: "Fractions Intro Visual Lab",
+        subject: "Mathematics",
+        classGroup: "Grades 1–5 (Foundation)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_en.html",
+        access: "free",
+        summary: "Build visual fractions using pie charts, bars, cylinders, and number lines to intuitively master numerators, denominators, and mixed fractions.",
+        viva: [
+          { q: "What does the denominator of a fraction represent?", a: "The total number of equal parts into which one whole is divided." },
+          { q: "When is a fraction equal to 1 whole?", a: "When the numerator and denominator are equal (and non-zero), such as 4/4." }
+        ]
+      },
+      {
+        id: "lab-12", order: 12,
+        title: "Bending Light (Refraction & Prism)",
+        subject: "Physics",
+        classGroup: "Grades 9–10 (Board Prep)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_en.html",
+        access: "paid",
+        summary: "Experiment with lasers, glass prisms, water, and mystery media to verify Snell's Law, total internal reflection, and white-light dispersion.",
+        viva: [
+          { q: "Which way does a light ray bend when entering glass from air?", a: "It slows down and bends toward the normal because glass is optically denser than air." },
+          { q: "Which color deviates the most in a glass prism?", a: "Violet light deviates the most because it has the shortest wavelength and highest refractive index in glass." }
+        ]
+      },
+      {
+        id: "lab-13", order: 13,
+        title: "Forces and Motion: Basics",
+        subject: "Physics",
+        classGroup: "Grades 6–8 (Middle)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html",
+        access: "paid",
+        summary: "Explore tug-of-war net force, friction, mass, and acceleration to verify Newton's First and Second Laws of Motion visually.",
+        viva: [
+          { q: "What is the acceleration of an object when forces are balanced?", a: "Zero—the object remains at rest or continues moving at a constant velocity." },
+          { q: "How does increasing mass affect acceleration for the same applied force?", a: "Acceleration decreases inversely with mass (a = F / m)." }
+        ]
+      },
+      {
+        id: "lab-14", order: 14,
+        title: "Projectile Motion Trajectory Lab",
+        subject: "Physics",
+        classGroup: "Grades 11–12 (Senior/JEE/NEET)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html",
+        access: "paid",
+        summary: "Launch projectiles at varying angles, initial speeds, and air resistance settings to analyze parabolic range, time of flight, and velocity vectors.",
+        viva: [
+          { q: "At what launch angle is horizontal range maximum on level ground (ignoring air drag)?", a: "At 45°, where sin(2θ) reaches its maximum value of 1." },
+          { q: "What is the vertical velocity component at the highest point of a projectile's path?", a: "Zero, while horizontal velocity remains constant (u cos θ)." }
+        ]
+      },
+      {
+        id: "lab-15", order: 15,
+        title: "Pendulum Oscillation Lab",
+        subject: "Physics",
+        classGroup: "Grades 9–10 (Board Prep)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_en.html",
+        access: "paid",
+        summary: "Measure time periods on Earth, Moon, and Jupiter while adjusting string length, bob mass, and friction to study Simple Harmonic Motion.",
+        viva: [
+          { q: "Does changing the mass of the pendulum bob affect its time period?", a: "No, for small amplitudes T = 2π√(L/g) depends only on length L and gravity g." },
+          { q: "Will a pendulum swing faster or slower on the Moon?", a: "Slower, because lunar gravity (g) is about one-sixth of Earth's gravity." }
+        ]
+      },
+      {
+        id: "lab-16", order: 16,
+        title: "States of Matter: Solid, Liquid, Gas",
+        subject: "Chemistry",
+        classGroup: "Grades 6–8 (Middle)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_en.html",
+        access: "paid",
+        summary: "Heat and cool Neon, Argon, Oxygen, and Water molecules to witness phase transitions, kinetic energy, and intermolecular spacing.",
+        viva: [
+          { q: "How does particle motion change when heat is supplied to a solid?", a: "Particles gain kinetic energy, vibrate faster, and overcome intermolecular forces to melt into a liquid." },
+          { q: "Why is ice less dense than liquid water?", a: "Water molecules form an open hexagonal hydrogen-bonded crystal lattice in ice, leaving empty space." }
+        ]
+      },
+      {
+        id: "lab-17", order: 17,
+        title: "Balancing Chemical Equations",
+        subject: "Chemistry",
+        classGroup: "Grades 9–10 (Board Prep)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_en.html",
+        access: "paid",
+        summary: "Balance synthesis, decomposition, and combustion reactions using interactive balance scales and molecular visuals to master conservation of mass.",
+        viva: [
+          { q: "Which law requires chemical equations to be balanced?", a: "The Law of Conservation of Mass—atoms are neither created nor destroyed in a chemical reaction." },
+          { q: "Can we change chemical subscripts while balancing an equation?", a: "No, only stoichiometric coefficients in front of formulas may be changed." }
+        ]
+      },
+      {
+        id: "lab-18", order: 18,
+        title: "pH Scale: Acids & Bases Lab",
+        subject: "Chemistry",
+        classGroup: "Grades 9–10 (Board Prep)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/ph-scale-basics/latest/ph-scale-basics_en.html",
+        access: "paid",
+        summary: "Test everyday liquids from battery acid and orange juice to soap and drain cleaner, observing how dilution affects pH on the 0–14 scale.",
+        viva: [
+          { q: "What is the pH range for acidic and basic solutions?", a: "Acids have pH < 7, neutral solutions have pH = 7, and bases have pH > 7." },
+          { q: "What happens to the pH of a strong acid when you dilute it with water?", a: "Its H⁺ concentration decreases, so the pH rises toward 7 (becomes less acidic)." }
+        ]
+      },
+      {
+        id: "lab-19", order: 19,
+        title: "Molecule Shapes 3D (VSEPR Theory)",
+        subject: "Chemistry",
+        classGroup: "Grades 11–12 (Senior/JEE/NEET)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_en.html",
+        access: "paid",
+        summary: "Add single, double, triple bonds and lone pairs around a central atom to inspect tetrahedral, trigonal planar, bent, and octahedral VSEPR geometries.",
+        viva: [
+          { q: "Why is the H–O–H bond angle in water 104.5° instead of 109.5°?", a: "Two lone pairs on oxygen exert stronger repulsion than bonding pairs, compressing the bond angle." },
+          { q: "What is the molecular geometry of CO₂?", a: "Linear (180°), because carbon has two double-bond domains and zero lone pairs." }
+        ]
+      },
+      {
+        id: "lab-20", order: 20,
+        title: "Natural Selection & Evolution Lab",
+        subject: "Biology",
+        classGroup: "Grades 9–10 (Board Prep)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_en.html",
+        access: "paid",
+        summary: "Introduce fur-color mutations, predators, and limited food across arctic and equatorial habitats to watch Darwinian adaptation over generations.",
+        viva: [
+          { q: "How does camouflage help a population survive?", a: "Individuals blending into their habitat evade predators more effectively and pass those traits to offspring." },
+          { q: "Are genetic mutations intentional responses to the environment?", a: "No, mutations arise randomly; natural selection filters which traits become common." }
+        ]
+      },
+      {
+        id: "lab-21", order: 21,
+        title: "Gene Expression Essentials",
+        subject: "Biology",
+        classGroup: "Grades 11–12 (Senior/JEE/NEET)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_en.html",
+        access: "paid",
+        summary: "Simulate transcription with RNA polymerase and translation with ribosomes to watch how DNA genes produce functional proteins inside a cell.",
+        viva: [
+          { q: "What is the Central Dogma of molecular biology?", a: "Genetic information flows from DNA → (Transcription) → mRNA → (Translation) → Protein." },
+          { q: "Which cellular organelle translates mRNA into a polypeptide chain?", a: "The ribosome, using tRNA molecules to match codons with amino acids." }
+        ]
+      },
+      {
+        id: "lab-22", order: 22,
+        title: "Area Builder & Perimeter Challenge",
+        subject: "Mathematics",
+        classGroup: "Olympiad & Entrance",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/area-builder/latest/area-builder_en.html",
+        access: "paid",
+        summary: "Design composite polygons on a grid and solve timed challenges comparing figures that share the same area but different perimeters.",
+        viva: [
+          { q: "Can two shapes have the same area but different perimeters?", a: "Yes! For example, a 4×4 square and a 2×8 rectangle both have area 16, but perimeters 16 and 20 respectively." },
+          { q: "Among rectangles with a fixed perimeter, which gives the maximum area?", a: "A square maximizes the enclosed area for a given perimeter." }
+        ]
+      },
+      {
+        id: "lab-23", order: 23,
+        title: "Graphing Quadratics & Parabolas",
+        subject: "Mathematics",
+        classGroup: "Grades 11–12 (Senior/JEE/NEET)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/graphing-quadratics/latest/graphing-quadratics_en.html",
+        access: "paid",
+        summary: "Interactively vary coefficients a, b, and c in y = ax² + bx + c to explore vertex form, axis of symmetry, focus, directrix, and real roots.",
+        viva: [
+          { q: "What determines whether a parabola opens upward or downward?", a: "The sign of coefficient 'a': upward if a > 0, and downward if a < 0." },
+          { q: "What is the formula for the x-coordinate of the vertex?", a: "x = -b / (2a), which is also the equation of the axis of symmetry." }
+        ]
+      },
+      {
+        id: "lab-24", order: 24,
+        title: "Greenhouse Effect & Climate Science",
+        subject: "Social Science & Geography",
+        classGroup: "Grades 9–10 (Board Prep)",
+        type: "embed", scene: "",
+        url: "https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_en.html",
+        access: "paid",
+        summary: "Track sunlight and infrared photons across Ice Age, 1750, and Modern atmospheric CO₂ levels to understand global warming and Earth's energy balance.",
+        viva: [
+          { q: "How do greenhouse gases warm Earth's atmosphere?", a: "They allow incoming shortwave sunlight to pass through but absorb and re-emit outgoing longwave infrared heat." },
+          { q: "Name three major greenhouse gases.", a: "Carbon dioxide (CO₂), Methane (CH₄), and Water vapor (H₂O) (along with Nitrous oxide)." }
+        ]
+      }
+    ];
+
+    const DEFAULT_STUDENTS = [
+      { id: "ELITE01", name: "Shivangi Raj", classGroup: "Grades 9–10 (Board Prep)", pass: "1234", status: "Active" },
+      { id: "ELITE02", name: "Akshaya", classGroup: "Grades 1–5 (Foundation)", pass: "1234", status: "Active" }
+    ];
+
+    const DEFAULT_STATE = {
+      labs: DEFAULT_LABS,
+      students: DEFAULT_STUDENTS,
+      settings: {
+        adminPin: "2026",
+        pinChanged: false,
+        whatsapp: "919675732501",
+        websiteUrl: "https://eliteclassesnoida.in",
+        firebaseUrl: ""
+      }
+    };
+
+    /* =========================================================================
+       2. STATE MANAGEMENT & PERSISTENCE (localStorage + Firebase RTDB Sync)
+       ========================================================================= */
+    let appState = loadLocalState();
+    let currentStudent = loadStudentSession();
+    let isAdminUnlocked = false;
+    let pendingPaidLabId = null;
+    let filters = {
+      search: "",
+      classGroup: "All Classes",
+      subject: "All Subjects",
+      access: "all"
+    };
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return deepClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          labs: Array.isArray(parsed.labs) && parsed.labs.length ? parsed.labs : deepClone(DEFAULT_LABS),
+          students: Array.isArray(parsed.students) ? parsed.students : deepClone(DEFAULT_STUDENTS),
+          settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {})
+        };
+      } catch (e) {
+        return deepClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast("Local storage quota reached. Consider exporting a backup.", "error");
+      }
+    }
+
+    function loadStudentSession() {
+      try {
+        const raw = localStorage.getItem(STUDENT_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        const found = appState.students.find(s => s.id.toUpperCase() === String(parsed.id || "").toUpperCase() && s.status === "Active");
+        return found || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveStudentSession(student) {
+      currentStudent = student;
+      if (student) {
+        localStorage.setItem(STUDENT_SESSION_KEY, JSON.stringify({ id: student.id }));
+      } else {
+        localStorage.removeItem(STUDENT_SESSION_KEY);
+      }
+    }
+
+    function normalizeFirebaseEndpoint(baseUrl) {
+      const clean = String(baseUrl || "").trim().replace(/\/+$/, "");
+      if (!clean) return "";
+      if (clean.endsWith(".json")) return clean;
+      return clean + "/ec_3d_labs_studio.json";
+    }
+
+    async function pullFromCloud(silent) {
+      const endpoint = normalizeFirebaseEndpoint(appState.settings.firebaseUrl);
+      const badge = document.getElementById("cloudStatusBadge");
+      if (!endpoint) {
+        if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Local Ready';
+        if (!silent) showToast("Please enter a Firebase Realtime Database URL first.", "error");
+        return;
+      }
+      if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Syncing...';
+      try {
+        const res = await fetch(endpoint, { method: "GET", cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data && Array.isArray(data.labs) && data.labs.length) {
+          appState.labs = data.labs;
+          if (Array.isArray(data.students)) appState.students = data.students;
+          if (data.settings) {
+            appState.settings = Object.assign({}, appState.settings, data.settings, {
+              firebaseUrl: appState.settings.firebaseUrl
+            });
+          }
+          saveLocalState();
+          currentStudent = loadStudentSession();
+          renderEverything();
+          if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Cloud Synced';
+          if (!silent) showToast("Latest labs & student access pulled from Cloud!", "success");
+        } else {
+          if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Cloud Connected';
+          if (!silent) showToast("Cloud database is empty. Use 'Save & Push to Cloud' first.", "info");
+        }
+      } catch (err) {
+        if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Offline Fallback';
+        if (!silent) showToast("Could not pull from Firebase RTDB. Check URL & read rules.", "error");
+      }
+    }
+
+    async function pushToCloud() {
+      const urlInput = document.getElementById("firebaseUrlInput").value.trim();
+      const msgEl = document.getElementById("cloudSyncMessage");
+      if (!urlInput) {
+        showToast("Enter your Firebase RTDB URL before pushing.", "error");
+        return;
+      }
+      appState.settings.firebaseUrl = urlInput;
+      saveLocalState();
+      const endpoint = normalizeFirebaseEndpoint(urlInput);
+      msgEl.textContent = "Pushing catalog, students, and settings to Firebase...";
+      try {
+        const res = await fetch(endpoint, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            updatedAt: new Date().toISOString(),
+            labs: appState.labs,
+            students: appState.students,
+            settings: appState.settings
+          })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        msgEl.textContent = "Synced successfully at " + new Date().toLocaleTimeString() + "!";
+        document.getElementById("cloudStatusBadge").innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Cloud Synced';
+        showToast("Saved & pushed to Firebase RTDB!", "success");
+      } catch (err) {
+        msgEl.textContent = "Sync failed—saved safely on this device. Verify Firebase RTDB write rules.";
+        showToast("Cloud push failed. Saved locally.", "error");
+      }
+    }
+
+    /* =========================================================================
+       3. UI HELPERS: TOASTS, CLIPBOARD, CONFIRMATION DIALOG, URL CONVERTER
+       ========================================================================= */
+    function showToast(message, type) {
+      const stack = document.getElementById("toastStack");
+      const toast = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-rose-600 text-white border-rose-400/40"
+        : type === "info"
+        ? "bg-indigo-600 text-white border-indigo-400/40"
+        : "bg-emerald-600 text-white border-emerald-400/40";
+      toast.className = "pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0 " + colors;
+      toast.textContent = message;
+      stack.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(successMsg || "Copied to clipboard!", "success");
+          return;
+        }
+      } catch (e) {}
+      showToast("Copy blocked by browser—select and copy manually.", "info");
+    }
+
+    let confirmCallback = null;
+    function openConfirmDialog(title, msg, onConfirm) {
+      document.getElementById("confirmDialogTitle").textContent = title;
+      document.getElementById("confirmDialogMsg").textContent = msg;
+      confirmCallback = onConfirm;
+      document.getElementById("confirmDialogModal").classList.remove("hidden");
+    }
+
+    document.getElementById("btnConfirmCancel").addEventListener("click", () => {
+      document.getElementById("confirmDialogModal").classList.add("hidden");
+      confirmCallback = null;
+    });
+    document.getElementById("btnConfirmOk").addEventListener("click", () => {
+      document.getElementById("confirmDialogModal").classList.add("hidden");
+      if (typeof confirmCallback === "function") confirmCallback();
+      confirmCallback = null;
+    });
+
+    function convertToEmbedUrl(rawUrl) {
+      const url = String(rawUrl || "").trim();
+      if (!url) return "";
+      try {
+        const ytWatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/);
+        if (ytWatch && ytWatch[1]) {
+          return "https://www.youtube.com/embed/" + ytWatch[1] + "?rel=0";
+        }
+      } catch (e) {}
+      return url;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getSubjectStyle(subject) {
+      const s = String(subject || "").toLowerCase();
+      if (s.includes("physics")) return "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30";
+      if (s.includes("chem")) return "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30";
+      if (s.includes("bio")) return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30";
+      if (s.includes("math")) return "bg-amber-500/15 text-amber-700 dark:text-[#f3d58d] border-amber-500/30";
+      if (s.includes("social") || s.includes("geo")) return "bg-orange-500/15 text-orange-700 dark:text-orange-300 border-orange-500/30";
+      if (s.includes("computer") || s.includes("ai")) return "bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-500/30";
+      if (s.includes("astro") || s.includes("space")) return "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30";
+      return "bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/30";
+    }
+
+    /* =========================================================================
+       4. THEME TOGGLE (DARK / LIGHT MODE)
+       ========================================================================= */
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "light") {
+        document.documentElement.classList.remove("dark");
+      } else {
+        document.documentElement.classList.add("dark");
+      }
+    }
+
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    });
+
+    /* =========================================================================
+       5. RENDERING: BRAND LINKS, AUTH BAR, FILTERS, STATS, LAB GRID
+       ========================================================================= */
+    function applyBrandSettings() {
+      const wa = (appState.settings.whatsapp || "919675732501").replace(/[^0-9]/g, "");
+      const web = appState.settings.websiteUrl || "https://eliteclassesnoida.in";
+      document.getElementById("navBackWebsite").href = web;
+      document.getElementById("mobileBackWebsite").href = web;
+      document.getElementById("footerWebsiteLink").href = web;
+      document.getElementById("footerWebsiteLink").textContent = web.replace(/^https?:\/\//, "");
+      document.getElementById("footerPhoneLink").href = "tel:+" + wa;
+      document.getElementById("footerPhoneLink").textContent = "+" + wa.slice(0, 2) + " " + wa.slice(2);
+      document.getElementById("heroWhatsappCta").href =
+        "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hello Ravi Sir, I explored ELITE CLASSES 3D Virtual Labs and would like to book a Free 1-on-1 Demo Class.");
+    }
+
+    function renderStudentAuthUI() {
+      const navSlot = document.getElementById("navStudentArea");
+      const welcomeBar = document.getElementById("studentWelcomeBar");
+      const welcomeText = document.getElementById("studentWelcomeText");
+
+      if (currentStudent) {
+        navSlot.innerHTML =
+          '<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 text-xs font-bold">' +
+            '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>' +
+            '<span class="max-w-[90px] sm:max-w-[140px] truncate">' + escapeHtml(currentStudent.name) + '</span>' +
+            '<button id="btnNavLogout" type="button" class="ml-1 px-1.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-600 dark:text-rose-300 text-[10px] font-extrabold hover:bg-rose-500 hover:text-white transition">Exit</button>' +
+          '</div>';
+        document.getElementById("btnNavLogout").addEventListener("click", handleStudentLogout);
+        welcomeBar.classList.remove("hidden");
+        welcomeText.textContent = "Welcome, " + currentStudent.name + " (" + currentStudent.classGroup + ") — All " + appState.labs.length + " 3D Labs Unlocked!";
+      } else {
+        navSlot.innerHTML =
+          '<button id="btnNavStudentLogin" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold border border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white transition">' +
+            '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>' +
+            '<span class="hidden sm:inline">Student Login</span>' +
+            '<span class="sm:hidden">Login</span>' +
+          '</button>';
+        document.getElementById("btnNavStudentLogin").addEventListener("click", () => openStudentAuthModal(null));
+        welcomeBar.classList.add("hidden");
+      }
+    }
+
+    function handleStudentLogout() {
+      saveStudentSession(null);
+      renderStudentAuthUI();
+      renderLabsGrid();
+      showToast("Signed out of Student Account.", "info");
+    }
+
+    document.getElementById("btnBannerLogout").addEventListener("click", handleStudentLogout);
+
+    function renderFilterBars() {
+      // Live Hero Stats
+      const sortedLabs = getSortedLabs();
+      const freeCount = sortedLabs.filter(l => l.access === "free").length;
+      const subjectSet = new Set(sortedLabs.map(l => l.subject));
+      document.getElementById("statTotalLabs").textContent = sortedLabs.length;
+      document.getElementById("statFreeLabs").textContent = freeCount;
+      document.getElementById("statSubjects").textContent = subjectSet.size;
+
+      // Access Pills
+      document.querySelectorAll(".access-pill").forEach(btn => {
+        const active = btn.dataset.access === filters.access;
+        btn.className = "access-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition " + (
+          active
+            ? "bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] shadow-sm"
+            : "text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10"
+        );
+      });
+
+      // Class Group Pills
+      const classWrap = document.getElementById("classFilterPills");
+      classWrap.innerHTML = CLASS_GROUPS.map(cg => {
+        const active = filters.classGroup === cg;
+        const cls = active
+          ? "bg-indigo-600 text-white border-indigo-500 shadow-sm"
+          : "bg-slate-100 dark:bg-[#060913] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-indigo-400/50";
+        return '<button type="button" data-class="' + escapeHtml(cg) + '" class="class-pill px-3 py-1.5 rounded-xl text-xs font-semibold border whitespace-nowrap transition ' + cls + '">' + escapeHtml(cg) + '</button>';
+      }).join("");
+      classWrap.querySelectorAll(".class-pill").forEach(b => {
+        b.addEventListener("click", () => {
+          filters.classGroup = b.dataset.class;
+          renderFilterBars();
+          renderLabsGrid();
+        });
+      });
+
+      // Subject Pills (Core + any custom subjects in state)
+      const allSubjects = ["All Subjects", ...Array.from(new Set([...CORE_SUBJECTS, ...sortedLabs.map(l => l.subject)]))];
+      const subWrap = document.getElementById("subjectFilterPills");
+      subWrap.innerHTML = allSubjects.map(sub => {
+        const active = filters.subject === sub;
+        const cls = active
+          ? "bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] border-amber-400 font-bold shadow-sm"
+          : "bg-slate-100 dark:bg-[#060913] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-amber-400/40 font-semibold";
+        return '<button type="button" data-sub="' + escapeHtml(sub) + '" class="subject-pill px-3 py-1.5 rounded-xl text-xs border whitespace-nowrap transition ' + cls + '">' + escapeHtml(sub) + '</button>';
+      }).join("");
+      subWrap.querySelectorAll(".subject-pill").forEach(b => {
+        b.addEventListener("click", () => {
+          filters.subject = b.dataset.sub;
+          renderFilterBars();
+          renderLabsGrid();
+        });
+      });
+    }
+
+    function getSortedLabs() {
+      return [...appState.labs].sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+    }
+
+    function renderLabsGrid() {
+      const grid = document.getElementById("labsGrid");
+      const empty = document.getElementById("emptyLabsState");
+      const counter = document.getElementById("resultsCounter");
+      const resetBtn = document.getElementById("btnResetFilters");
+
+      const q = filters.search.trim().toLowerCase();
+      const filtered = getSortedLabs().filter(lab => {
+        if (filters.classGroup !== "All Classes" && lab.classGroup !== filters.classGroup) return false;
+        if (filters.subject !== "All Subjects" && lab.subject !== filters.subject) return false;
+        if (filters.access === "free" && lab.access !== "free") return false;
+        if (filters.access === "paid" && lab.access !== "paid") return false;
+        if (q) {
+          const hay = (lab.title + " " + lab.subject + " " + lab.classGroup + " " + lab.summary).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const hasActiveFilter = q || filters.classGroup !== "All Classes" || filters.subject !== "All Subjects" || filters.access !== "all";
+      resetBtn.classList.toggle("hidden", !hasActiveFilter);
+      counter.textContent = "Showing " + filtered.length + " of " + appState.labs.length + " experiments";
+
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      const unlockedForUser = Boolean(currentStudent || isAdminUnlocked);
+
+      grid.innerHTML = filtered.map(lab => {
+        const isFree = lab.access === "free";
+        const canLaunch = isFree || unlockedForUser;
+        const typeLabel = lab.type === "threejs" ? "3D WebGL Studio" : "Interactive Sim";
+        const typeColor = lab.type === "threejs"
+          ? "bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30"
+          : "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30";
+
+        const accessBadge = isFree
+          ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wide bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">FREE DEMO</span>'
+          : unlockedForUser
+          ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wide bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">UNLOCKED</span>'
+          : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wide bg-amber-500/15 text-amber-700 dark:text-[#f3d58d] border border-amber-500/35"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>STUDENT ACCESS</span>';
+
+        const actionBtn = canLaunch
+          ? '<button type="button" data-launch="' + escapeHtml(lab.id) + '" class="launch-lab-btn w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white shadow-md shadow-indigo-600/20 active:scale-[0.98] transition">' +
+              '<span>Launch 3D Lab</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></button>'
+          : '<button type="button" data-launch="' + escapeHtml(lab.id) + '" class="launch-lab-btn w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2 bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] shadow-md shadow-amber-500/15 hover:brightness-105 active:scale-[0.98] transition">' +
+              '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><span>Unlock Lab</span></button>';
+
+        return (
+          '<article class="group rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0b1120] hover:border-indigo-400/60 dark:hover:border-amber-400/40 p-5 shadow-sm hover:shadow-xl dark:hover:shadow-black/50 transition-all duration-200 flex flex-col justify-between gap-4">' +
+            '<div>' +
+              '<div class="flex items-center justify-between gap-2 mb-3">' +
+                '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ' + getSubjectStyle(lab.subject) + '">' + escapeHtml(lab.subject) + '</span>' +
+                accessBadge +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-1.5 mb-2.5">' +
+                '<span class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10">' + escapeHtml(lab.classGroup) + '</span>' +
+                '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border ' + typeColor + '">' + typeLabel + '</span>' +
+              '</div>' +
+              '<h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#f3d58d] transition mb-1.5 leading-snug">' +
+                '<span class="text-xs font-bold text-slate-400 mr-1.5">#' + escapeHtml(lab.order) + '</span>' + escapeHtml(lab.title) +
+              '</h3>' +
+              '<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">' + escapeHtml(lab.summary) + '</p>' +
+            '</div>' +
+            '<div class="pt-1">' + actionBtn + '</div>' +
+          '</article>'
+        );
+      }).join("");
+
+      grid.querySelectorAll(".launch-lab-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleLabClick(btn.dataset.launch));
+      });
+    }
+
+    function resetAllFilters() {
+      filters = { search: "", classGroup: "All Classes", subject: "All Subjects", access: "all" };
+      document.getElementById("searchLabsInput").value = "";
+      renderFilterBars();
+      renderLabsGrid();
+    }
+
+    document.getElementById("searchLabsInput").addEventListener("input", (e) => {
+      filters.search = e.target.value;
+      renderLabsGrid();
+    });
+    document.querySelectorAll(".access-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filters.access = btn.dataset.access;
+        renderFilterBars();
+        renderLabsGrid();
+      });
+    });
+    document.getElementById("btnResetFilters").addEventListener("click", resetAllFilters);
+    document.getElementById("btnEmptyReset").addEventListener("click", resetAllFilters);
+
+    /* =========================================================================
+       6. LAB LAUNCH & STUDENT ACCESS GATE
+       ========================================================================= */
+    function handleLabClick(labId) {
+      const lab = appState.labs.find(l => l.id === labId);
+      if (!lab) return;
+      if (lab.access === "paid" && !currentStudent && !isAdminUnlocked) {
+        openStudentAuthModal(lab);
+        return;
+      }
+      openLabPlayer(lab);
+    }
+
+    function openStudentAuthModal(lockedLab) {
+      pendingPaidLabId = lockedLab ? lockedLab.id : null;
+      const modal = document.getElementById("studentAuthModal");
+      const heading = document.getElementById("studentModalHeading");
+      const subtext = document.getElementById("studentModalSubtext");
+      const waBtn = document.getElementById("btnUnlockWhatsapp");
+      const errBox = document.getElementById("studentLoginError");
+      errBox.classList.add("hidden");
+      document.getElementById("loginStudentId").value = "";
+      document.getElementById("loginStudentPass").value = "";
+
+      const wa = (appState.settings.whatsapp || "919675732501").replace(/[^0-9]/g, "");
+      if (lockedLab) {
+        heading.textContent = "Paid Student Access Required";
+        subtext.textContent = 'Sign in with your ELITE CLASSES Student ID to unlock "' + lockedLab.title + '" and all exclusive 3D experiments.';
+        waBtn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(
+          "Hello Ravi Sir, I want Student Access / Free Demo for the ELITE CLASSES 3D Lab: " + lockedLab.title + " (" + lockedLab.subject + " - " + lockedLab.classGroup + ")."
+        );
+      } else {
+        heading.textContent = "ELITE CLASSES Student Login";
+        subtext.textContent = "Sign in with your assigned Student ID & Passcode to unlock all 24 interactive 3D labs.";
+        waBtn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(
+          "Hello Ravi Sir, please share my ELITE CLASSES 3D Virtual Labs Student Login credentials or book a Free Demo."
+        );
+      }
+      modal.classList.remove("hidden");
+    }
+
+    document.getElementById("btnCloseStudentModal").addEventListener("click", () => {
+      document.getElementById("studentAuthModal").classList.add("hidden");
+      pendingPaidLabId = null;
+    });
+
+    document.getElementById("studentLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idVal = document.getElementById("loginStudentId").value.trim().toUpperCase();
+      const passVal = document.getElementById("loginStudentPass").value.trim();
+      const errBox = document.getElementById("studentLoginError");
+
+      const student = appState.students.find(s => s.id.toUpperCase() === idVal && s.pass === passVal);
+      if (!student) {
+        errBox.textContent = "Invalid Student ID or Passcode. Please check and try again.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (student.status !== "Active") {
+        errBox.textContent = "This student account is currently suspended. Please contact Ravi Sir on WhatsApp.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      saveStudentSession(student);
+      document.getElementById("studentAuthModal").classList.add("hidden");
+      renderStudentAuthUI();
+      renderLabsGrid();
+      showToast("Welcome, " + student.name + "! Full 3D Lab access unlocked.", "success");
+
+      if (pendingPaidLabId) {
+        const lab = appState.labs.find(l => l.id === pendingPaidLabId);
+        pendingPaidLabId = null;
+        if (lab) openLabPlayer(lab);
+      }
+    });
+
+    /* =========================================================================
+       7. LAB PLAYER MODAL & THREE.JS ENGINE (8 INTERACTIVE 3D WEBGL STUDIOS)
+       ========================================================================= */
+    let activeThreeRuntime = null;
+
+    function disposeActiveThree() {
+      if (!activeThreeRuntime) return;
+      try {
+        if (activeThreeRuntime.rafId) cancelAnimationFrame(activeThreeRuntime.rafId);
+        if (activeThreeRuntime.cleanupEvents) activeThreeRuntime.cleanupEvents();
+        if (activeThreeRuntime.scene) {
+          activeThreeRuntime.scene.traverse((obj) => {
+            if (obj.geometry) obj.geometry.dispose();
+            if (obj.material) {
+              if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+              else obj.material.dispose();
+            }
+          });
+        }
+        if (activeThreeRuntime.renderer) {
+          activeThreeRuntime.renderer.dispose();
+          if (activeThreeRuntime.renderer.domElement && activeThreeRuntime.renderer.domElement.parentNode) {
+            activeThreeRuntime.renderer.domElement.parentNode.removeChild(activeThreeRuntime.renderer.domElement);
+          }
+        }
+      } catch (e) {}
+      activeThreeRuntime = null;
+      const host = document.getElementById("threeCanvasHost");
+      if (host) host.innerHTML = "";
+    }
+
+    function openLabPlayer(lab) {
+      disposeActiveThree();
+      const modal = document.getElementById("labPlayerModal");
+      document.getElementById("playerTitle").textContent = lab.title;
+      document.getElementById("playerSubjectBadge").textContent = lab.subject;
+      document.getElementById("playerClassBadge").textContent = lab.classGroup;
+      document.getElementById("playerTypeBadge").textContent = lab.type === "threejs" ? "3D WebGL Studio" : "Interactive Sim";
+      document.getElementById("playerConceptNotes").textContent = lab.summary;
+
+      const vivaWrap = document.getElementById("playerVivaList");
+      const vivaItems = Array.isArray(lab.viva) && lab.viva.length ? lab.viva : [
+        { q: "What is the key observation in this experiment?", a: "Change one variable at a time and note how the physical or mathematical output responds." }
+      ];
+      vivaWrap.innerHTML = vivaItems.map((item, idx) =>
+        '<div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#060913]/80 p-3">' +
+          '<div class="text-xs font-bold text-slate-900 dark:text-[#f3d58d] mb-1">Q' + (idx + 1) + '. ' + escapeHtml(item.q) + '</div>' +
+          '<div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' + escapeHtml(item.a) + '</div>' +
+        '</div>'
+      ).join("");
+
+      const threeArea = document.getElementById("threeStudioArea");
+      const embedArea = document.getElementById("embedStudioArea");
+      const newTabBtn = document.getElementById("btnPlayerNewTab");
+      const iframe = document.getElementById("embedIframe");
+      const loader = document.getElementById("embedLoader");
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+
+      if (lab.type === "threejs") {
+        embedArea.classList.add("hidden");
+        iframe.src = "about:blank";
+        newTabBtn.classList.add("hidden");
+        newTabBtn.classList.remove("inline-flex");
+        threeArea.classList.remove("hidden");
+        threeArea.classList.add("flex");
+        // Launch scene after modal layout settles
+        requestAnimationFrame(() => launchThreeStudio(lab.scene || "solar"));
+      } else {
+        threeArea.classList.add("hidden");
+        threeArea.classList.remove("flex");
+        embedArea.classList.remove("hidden");
+        loader.classList.remove("hidden");
+        const finalUrl = convertToEmbedUrl(lab.url);
+        newTabBtn.href = lab.url || finalUrl;
+        newTabBtn.classList.remove("hidden");
+        newTabBtn.classList.add("inline-flex");
+        iframe.onload = () => loader.classList.add("hidden");
+        iframe.src = finalUrl;
+      }
+    }
+
+    function closeLabPlayer() {
+      disposeActiveThree();
+      document.getElementById("embedIframe").src = "about:blank";
+      document.getElementById("labPlayerModal").classList.add("hidden");
+      document.body.style.overflow = "";
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.getElementById("btnClosePlayer").addEventListener("click", closeLabPlayer);
+    document.getElementById("btnPlayerFullscreen").addEventListener("click", () => {
+      const target = document.getElementById("playerStageWrapper");
+      if (!document.fullscreenElement) {
+        if (target.requestFullscreen) target.requestFullscreen().catch(() => showToast("Fullscreen not supported on this device.", "info"));
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    /* --- CORE THREE.JS RUNTIME WITH MOUSE + TOUCH ORBIT, ZOOM & CLEANUP --- */
+    function launchThreeStudio(sceneKey) {
+      disposeActiveThree();
+      const host = document.getElementById("threeCanvasHost");
+      const controlsBar = document.getElementById("threeControlsBar");
+      const telTitle = document.getElementById("telemetryTitle");
+      const telBody = document.getElementById("telemetryBody");
+
+      if (typeof THREE === "undefined") {
+        telTitle.textContent = "3D Engine Loading Error";
+        telBody.textContent = "Three.js CDN could not load. Please check your internet connection.";
+        return;
+      }
+
+      const width = host.clientWidth || 640;
+      const height = host.clientHeight || 420;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 500);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height);
+      host.innerHTML = "";
+      host.appendChild(renderer.domElement);
+
+      // Balanced studio lighting
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const keyLight = new THREE.DirectionalLight(0xfff5e0, 1.0);
+      keyLight.position.set(12, 18, 14);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x6366f1, 0.55);
+      rimLight.position.set(-14, -8, -12);
+      scene.add(rimLight);
+
+      // Orbit Camera State
+      const orbit = {
+        theta: 0.6,
+        phi: 1.15,
+        radius: 14,
+        minR: 4,
+        maxR: 38,
+        defaultTheta: 0.6,
+        defaultPhi: 1.15,
+        defaultRadius: 14,
+        dragging: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      function updateCamera() {
+        orbit.phi = Math.max(0.18, Math.min(Math.PI - 0.18, orbit.phi));
+        orbit.radius = Math.max(orbit.minR, Math.min(orbit.maxR, orbit.radius));
+        camera.position.x = orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta);
+        camera.position.y = orbit.radius * Math.cos(orbit.phi);
+        camera.position.z = orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta);
+        camera.lookAt(0, 0, 0);
+      }
+
+      // Pointer / Mouse / Touch Event Handlers
+      const domEl = renderer.domElement;
+      const onPointerDown = (x, y) => { orbit.dragging = true; orbit.lastX = x; orbit.lastY = y; };
+      const onPointerMove = (x, y) => {
+        if (!orbit.dragging) return;
+        const dx = x - orbit.lastX;
+        const dy = y - orbit.lastY;
+        orbit.lastX = x;
+        orbit.lastY = y;
+        orbit.theta -= dx * 0.008;
+        orbit.phi -= dy * 0.008;
+        updateCamera();
+      };
+      const onPointerUp = () => { orbit.dragging = false; };
+
+      const mDown = (e) => onPointerDown(e.clientX, e.clientY);
+      const mMove = (e) => onPointerMove(e.clientX, e.clientY);
+      const mUp = () => onPointerUp();
+      const tStart = (e) => { if (e.touches.length === 1) onPointerDown(e.touches[0].clientX, e.touches[0].clientY); };
+      const tMove = (e) => { if (e.touches.length === 1) { e.preventDefault(); onPointerMove(e.touches[0].clientX, e.touches[0].clientY); } };
+      const tEnd = () => onPointerUp();
+      const onWheel = (e) => {
+        e.preventDefault();
+        orbit.radius += e.deltaY * 0.012;
+        updateCamera();
+      };
+      const onResize = () => {
+        const w = host.clientWidth || 640;
+        const h = host.clientHeight || 420;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      };
+
+      const onZoomIn = () => { orbit.radius -= 2.2; updateCamera(); };
+      const onZoomOut = () => { orbit.radius += 2.2; updateCamera(); };
+      const onReset = () => {
+        orbit.theta = orbit.defaultTheta;
+        orbit.phi = orbit.defaultPhi;
+        orbit.radius = orbit.defaultRadius;
+        updateCamera();
+      };
+
+      domEl.addEventListener("mousedown", mDown);
+      window.addEventListener("mousemove", mMove);
+      window.addEventListener("mouseup", mUp);
+      domEl.addEventListener("touchstart", tStart, { passive: true });
+      domEl.addEventListener("touchmove", tMove, { passive: false });
+      window.addEventListener("touchend", tEnd);
+      domEl.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("resize", onResize);
+
+      const btnZI = document.getElementById("btnZoomIn");
+      const btnZO = document.getElementById("btnZoomOut");
+      const btnRC = document.getElementById("btnResetCam");
+      btnZI.addEventListener("click", onZoomIn);
+      btnZO.addEventListener("click", onZoomOut);
+      btnRC.addEventListener("click", onReset);
+
+      const cleanupEvents = () => {
+        domEl.removeEventListener("mousedown", mDown);
+        window.removeEventListener("mousemove", mMove);
+        window.removeEventListener("mouseup", mUp);
+        domEl.removeEventListener("touchstart", tStart);
+        domEl.removeEventListener("touchmove", tMove);
+        window.removeEventListener("touchend", tEnd);
+        domEl.removeEventListener("wheel", onWheel);
+        window.removeEventListener("resize", onResize);
+        btnZI.removeEventListener("click", onZoomIn);
+        btnZO.removeEventListener("click", onZoomOut);
+        btnRC.removeEventListener("click", onReset);
+      };
+
+      // Build specific 3D scene
+      let stepFn = () => {};
+      controlsBar.innerHTML = "";
+
+      if (sceneKey === "solar") stepFn = buildSolarScene(scene, orbit, controlsBar, telTitle, telBody);
+      else if (sceneKey === "atom") stepFn = buildAtomScene(scene, orbit, controlsBar, telTitle, telBody);
+      else if (sceneKey === "dna") stepFn = buildDnaScene(scene, orbit, controlsBar, telTitle, telBody);
+      else if (sceneKey === "geometry") stepFn = buildGeometryScene(scene, orbit, controlsBar, telTitle, telBody);
+      else if (sceneKey === "earth") stepFn = buildEarthScene(scene, orbit, controlsBar, telTitle, telBody);
+      else if (sceneKey === "cell") stepFn = buildCellScene(scene, orbit, controlsBar, telTitle, telBody);
+      else if (sceneKey === "emwave") stepFn = buildEmWaveScene(scene, orbit, controlsBar, telTitle, telBody);
+      else if (sceneKey === "neural") stepFn = buildNeuralScene(scene, orbit, controlsBar, telTitle, telBody);
+      else stepFn = buildSolarScene(scene, orbit, controlsBar, telTitle, telBody);
+
+      updateCamera();
+
+      const runtime = { scene, renderer, camera, rafId: null, cleanupEvents };
+      activeThreeRuntime = runtime;
+
+      const clock = new THREE.Clock();
+      function animate() {
+        runtime.rafId = requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        stepFn(dt, clock.getElapsedTime());
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    /* ---------------- SCENE 1: SOLAR SYSTEM & PLANETARY ORBITS ---------------- */
+    function buildSolarScene(scene, orbit, controlsBar, telTitle, telBody) {
+      orbit.radius = orbit.defaultRadius = 22;
+      orbit.phi = orbit.defaultPhi = 1.05;
+      orbit.theta = orbit.defaultTheta = 0.5;
+
+      // Subtle starfield
+      const starGeo = new THREE.BufferGeometry();
+      const starVerts = [];
+      for (let i = 0; i < 450; i++) {
+        starVerts.push((Math.random() - 0.5) * 140, (Math.random() - 0.5) * 140, (Math.random() - 0.5) * 140);
+      }
+      starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starVerts, 3));
+      scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xf8fafc, size: 0.35 })));
+
+      // Sun
+      const sun = new THREE.Mesh(
+        new THREE.SphereGeometry(2.1, 32, 32),
+        new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+      );
+      scene.add(sun);
+      const sunLight = new THREE.PointLight(0xffdd88, 2.2, 80);
+      scene.add(sunLight);
+
+      const planetData = [
+        { name: "Mercury", r: 0.32, dist: 3.6, speed: 1.9, color: 0x9ca3af, info: "Closest to Sun • Orbital period: 88 Earth days" },
+        { name: "Venus", r: 0.5, dist: 5.1, speed: 1.4, color: 0xf59e0b, info: "Hottest planet • Thick CO₂ greenhouse atmosphere" },
+        { name: "Earth", r: 0.55, dist: 6.9, speed: 1.0, color: 0x3b82f6, info: "1 AU from Sun • 365.25 days orbit • Liquid water" },
+        { name: "Mars", r: 0.42, dist: 8.6, speed: 0.78, color: 0xef4444, info: "Red Planet • Iron oxide dust • 2 moons" },
+        { name: "Jupiter", r: 1.15, dist: 11.4, speed: 0.45, color: 0xd97706, info: "Largest planet • Gas giant • Great Red Spot" },
+        { name: "Saturn", r: 0.95, dist: 14.5, speed: 0.32, color: 0xeab308, ring: true, info: "Iconic icy ring system • Density lower than water" },
+        { name: "Uranus", r: 0.68, dist: 17.3, speed: 0.22, color: 0x38bdf8, info: "Ice giant • Tilted 98° on its side" }
+      ];
+
+      const ringsGroup = new THREE.Group();
+      scene.add(ringsGroup);
+
+      const planets = planetData.map((p, idx) => {
+        const orbitRing = new THREE.Mesh(
+          new THREE.RingGeometry(p.dist - 0.04, p.dist + 0.04, 72),
+          new THREE.MeshBasicMaterial({ color: 0x64748b, side: THREE.DoubleSide, transparent: true, opacity: 0.35 })
+        );
+        orbitRing.rotation.x = Math.PI / 2;
+        ringsGroup.add(orbitRing);
+
+        const pivot = new THREE.Group();
+        pivot.rotation.y = idx * 1.1;
+        scene.add(pivot);
+
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(p.r, 24, 24),
+          new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.55, metalness: 0.1 })
+        );
+        mesh.position.x = p.dist;
+        pivot.add(mesh);
+
+        if (p.ring) {
+          const satRing = new THREE.Mesh(
+            new THREE.RingGeometry(p.r * 1.35, p.r * 2.15, 48),
+            new THREE.MeshBasicMaterial({ color: 0xf3d58d, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+          );
+          satRing.rotation.x = Math.PI / 2.4;
+          mesh.add(satRing);
+        }
+        return { data: p, pivot, mesh };
+      });
+
+      let speedMult = 1.0;
+      let paused = false;
+
+      controlsBar.innerHTML =
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Orbital Speed</label>' +
+          '<input id="ctrlSolarSpeed" type="range" min="0.1" max="3" step="0.1" value="1" class="w-28" /></div>' +
+        '<button id="ctrlSolarPause" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Pause</button>' +
+        '<button id="ctrlSolarRings" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200">Hide Orbits</button>' +
+        '<select id="ctrlSolarPlanet" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white">' +
+          '<option value="Sun">Info: Sun (Star)</option>' +
+          planetData.map(p => '<option value="' + p.name + '">Info: ' + p.name + '</option>').join("") +
+        '</select>';
+
+      telTitle.textContent = "Solar System 3D • Heliocentric Model";
+      telBody.textContent = "Sun: G-type main-sequence star holding 99.86% of Solar System mass.";
+
+      document.getElementById("ctrlSolarSpeed").addEventListener("input", e => { speedMult = parseFloat(e.target.value); });
+      document.getElementById("ctrlSolarPause").addEventListener("click", (e) => {
+        paused = !paused;
+        e.target.textContent = paused ? "Resume" : "Pause";
+      });
+      document.getElementById("ctrlSolarRings").addEventListener("click", (e) => {
+        ringsGroup.visible = !ringsGroup.visible;
+        e.target.textContent = ringsGroup.visible ? "Hide Orbits" : "Show Orbits";
+      });
+      document.getElementById("ctrlSolarPlanet").addEventListener("change", (e) => {
+        const val = e.target.value;
+        if (val === "Sun") {
+          telTitle.textContent = "Sun (G-Type Star)";
+          telBody.textContent = "Surface temp ~5,500 °C • Nuclear fusion converts Hydrogen into Helium.";
+        } else {
+          const found = planetData.find(p => p.name === val);
+          if (found) {
+            telTitle.textContent = found.name + " — Planet Profile";
+            telBody.textContent = found.info;
+          }
+        }
+      });
+
+      return (dt) => {
+        sun.rotation.y += dt * 0.25;
+        if (!paused) {
+          planets.forEach(p => {
+            p.pivot.rotation.y += dt * p.data.speed * speedMult * 0.55;
+            p.mesh.rotation.y += dt * 1.2;
+          });
+        }
+      };
+    }
+
+    /* ---------------- SCENE 2: 3D ATOMIC STRUCTURE & BOHR SHELLS ---------------- */
+    function buildAtomScene(scene, orbit, controlsBar, telTitle, telBody) {
+      orbit.radius = orbit.defaultRadius = 12;
+      orbit.phi = orbit.defaultPhi = 1.1;
+
+      const ELEMENTS = {
+        H:  { name: "Hydrogen (H)",  p: 1,  n: 0,  shells: [1],       cfg: "K: 1" },
+        He: { name: "Helium (He)",   p: 2,  n: 2,  shells: [2],       cfg: "K: 2 (Noble Gas)" },
+        C:  { name: "Carbon (C)",    p: 6,  n: 6,  shells: [2, 4],    cfg: "K: 2, L: 4 (Tetravalent)" },
+        O:  { name: "Oxygen (O)",    p: 8,  n: 8,  shells: [2, 6],    cfg: "K: 2, L: 6" },
+        Ne: { name: "Neon (Ne)",     p: 10, n: 10, shells: [2, 8],    cfg: "K: 2, L: 8 (Complete Octet)" },
+        Na: { name: "Sodium (Na)",   p: 11, n: 12, shells: [2, 8, 1], cfg: "K: 2, L: 8, M: 1 (Alkali Metal)" }
+      };
+
+      const atomRoot = new THREE.Group();
+      scene.add(atomRoot);
+      let shellAnimators = [];
+      let speed = 1.0;
+
+      function renderElement(sym) {
+        while (atomRoot.children.length) {
+          const ch = atomRoot.children[0];
+          atomRoot.remove(ch);
+        }
+        shellAnimators = [];
+        const el = ELEMENTS[sym];
+
+        // Nucleus cluster
+        const nucGroup = new THREE.Group();
+        const totalNuc = el.p + el.n;
+        const pMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35 });
+        const nMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.45 });
+        const nucGeo = new THREE.SphereGeometry(0.36, 16, 16);
+
+        for (let i = 0; i < totalNuc; i++) {
+          const m = new THREE.Mesh(nucGeo, i < el.p ? pMat : nMat);
+          const phi = Math.acos(1 - 2 * (i + 0.5) / Math.max(totalNuc, 1));
+          const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+          const rad = totalNuc === 1 ? 0 : 0.28 + Math.cbrt(totalNuc) * 0.22;
+          m.position.set(rad * Math.sin(phi) * Math.cos(theta), rad * Math.cos(phi), rad * Math.sin(phi) * Math.sin(theta));
+          nucGroup.add(m);
+        }
+        atomRoot.add(nucGroup);
+
+        // Shells + Electrons
+        const eGeo = new THREE.SphereGeometry(0.22, 16, 16);
+        const eMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.6 });
+        el.shells.forEach((count, sIdx) => {
+          const radius = 2.4 + sIdx * 1.45;
+          const shellGroup = new THREE.Group();
+          shellGroup.rotation.x = sIdx * 0.55;
+          shellGroup.rotation.z = sIdx * 0.4;
+
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(radius, 0.03, 12, 72),
+            new THREE.MeshBasicMaterial({ color: 0xf3d58d, transparent: true, opacity: 0.45 })
+          );
+          shellGroup.add(ring);
+
+          for (let e = 0; e < count; e++) {
+            const ang = (e / count) * Math.PI * 2;
+            const electron = new THREE.Mesh(eGeo, eMat);
+            electron.position.set(Math.cos(ang) * radius, Math.sin(ang) * radius, 0);
+            shellGroup.add(electron);
+          }
+          atomRoot.add(shellGroup);
+          shellAnimators.push({ group: shellGroup, rate: (1.5 - sIdx * 0.35) * (sIdx % 2 === 0 ? 1 : -1) });
+        });
+
+        telTitle.textContent = el.name + " • Z = " + el.p + ", A = " + (el.p + el.n);
+        telBody.textContent = "Protons: " + el.p + " (Red) | Neutrons: " + el.n + " (Grey) | Electrons: " + el.p + " (Blue) | Config: " + el.cfg;
+      }
+
+      controlsBar.innerHTML =
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Element</label>' +
+          '<select id="ctrlAtomEl" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white">' +
+            Object.keys(ELEMENTS).map(k => '<option value="' + k + '"' + (k === "C" ? " selected" : "") + '>' + ELEMENTS[k].name + '</option>').join("") +
+          '</select></div>' +
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Electron Speed</label>' +
+          '<input id="ctrlAtomSpeed" type="range" min="0" max="3" step="0.1" value="1" class="w-28" /></div>';
+
+      renderElement("C");
+      document.getElementById("ctrlAtomEl").addEventListener("change", e => renderElement(e.target.value));
+      document.getElementById("ctrlAtomSpeed").addEventListener("input", e => { speed = parseFloat(e.target.value); });
+
+      return (dt) => {
+        atomRoot.rotation.y += dt * 0.25 * speed;
+        shellAnimators.forEach(s => { s.group.rotation.z += dt * s.rate * speed; });
+      };
+    }
+
+    /* ---------------- SCENE 3: 3D DNA DOUBLE HELIX EXPLORER ---------------- */
+    function buildDnaScene(scene, orbit, controlsBar, telTitle, telBody) {
+      orbit.radius = orbit.defaultRadius = 15;
+      orbit.phi = orbit.defaultPhi = 1.4;
+
+      const dnaGroup = new THREE.Group();
+      scene.add(dnaGroup);
+      let rotSpeed = 0.8;
+      let twist = 0.42;
+      let paused = false;
+
+      function rebuildDna() {
+        while (dnaGroup.children.length) dnaGroup.remove(dnaGroup.children[0]);
+        const pairs = 18;
+        const radius = 2.1;
+        const stepY = 0.62;
+        const startY = -((pairs - 1) * stepY) / 2;
+
+        const backboneGeo = new THREE.SphereGeometry(0.28, 16, 16);
+        const matBack1 = new THREE.MeshStandardMaterial({ color: 0x6366f1, roughness: 0.35 });
+        const matBack2 = new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.35 });
+
+        const pairColors = [
+          [0xf59e0b, 0x38bdf8], // A - T
+          [0x10b981, 0xf43f5e]  // G - C
+        ];
+
+        for (let i = 0; i < pairs; i++) {
+          const y = startY + i * stepY;
+          const angle = i * twist;
+          const x1 = Math.cos(angle) * radius;
+          const z1 = Math.sin(angle) * radius;
+          const x2 = Math.cos(angle + Math.PI) * radius;
+          const z2 = Math.sin(angle + Math.PI) * radius;
+
+          const b1 = new THREE.Mesh(backboneGeo, matBack1);
+          b1.position.set(x1, y, z1);
+          const b2 = new THREE.Mesh(backboneGeo, matBack2);
+          b2.position.set(x2, y, z2);
+          dnaGroup.add(b1, b2);
+
+          const cPair = pairColors[i % 2];
+          const halfGeo = new THREE.CylinderGeometry(0.11, 0.11, radius, 12);
+          const leftBar = new THREE.Mesh(halfGeo, new THREE.MeshStandardMaterial({ color: cPair[0] }));
+          leftBar.position.set(x1 * 0.5, y, z1 * 0.5);
+          leftBar.rotation.z = Math.PI / 2;
+          leftBar.rotation.y = -angle;
+
+          const rightBar = new THREE.Mesh(halfGeo, new THREE.MeshStandardMaterial({ color: cPair[1] }));
+          rightBar.position.set(x2 * 0.5, y, z2 * 0.5);
+          rightBar.rotation.z = Math.PI / 2;
+          rightBar.rotation.y = -angle;
+
+          dnaGroup.add(leftBar, rightBar);
+        }
+      }
+
+      rebuildDna();
+      telTitle.textContent = "DNA Double Helix • Base Pairing";
+      telBody.textContent = "Gold–Blue: Adenine (A) ↔ Thymine (T) | Emerald–Rose: Guanine (G) ↔ Cytosine (C)";
+
+      controlsBar.innerHTML =
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Rotation Speed</label>' +
+          '<input id="ctrlDnaSpeed" type="range" min="0" max="2.5" step="0.1" value="0.8" class="w-24" /></div>' +
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Helix Twist</label>' +
+          '<input id="ctrlDnaTwist" type="range" min="0.15" max="0.8" step="0.03" value="0.42" class="w-24" /></div>' +
+        '<button id="ctrlDnaPause" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Pause</button>' +
+        '<div class="flex items-center gap-2 text-[11px] font-bold"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300">A–T</span><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300">G–C</span></div>';
+
+      document.getElementById("ctrlDnaSpeed").addEventListener("input", e => { rotSpeed = parseFloat(e.target.value); });
+      document.getElementById("ctrlDnaTwist").addEventListener("input", e => { twist = parseFloat(e.target.value); rebuildDna(); });
+      document.getElementById("ctrlDnaPause").addEventListener("click", e => {
+        paused = !paused;
+        e.target.textContent = paused ? "Resume" : "Pause";
+      });
+
+      return (dt) => {
+        if (!paused) dnaGroup.rotation.y += dt * rotSpeed;
+      };
+    }
+
+    /* ---------------- SCENE 4: 3D GEOMETRY & MENSURATION SOLIDS ---------------- */
+    function buildGeometryScene(scene, orbit, controlsBar, telTitle, telBody) {
+      orbit.radius = orbit.defaultRadius = 10;
+      orbit.phi = orbit.defaultPhi = 1.15;
+
+      const grid = new THREE.GridHelper(14, 14, 0x475569, 0x1e293b);
+      grid.position.y = -2.8;
+      scene.add(grid);
+
+      let mesh = null;
+      let wireMesh = null;
+      let shape = "cylinder";
+      let r = 2.0;
+      let h = 3.5;
+      let wireframeMode = false;
+
+      function updateSolid() {
+        if (mesh) scene.remove(mesh);
+        if (wireMesh) scene.remove(wireMesh);
+        let geo;
+        let sa = 0, vol = 0, formula = "";
+
+        if (shape === "cube") {
+          const a = r * 1.5;
+          geo = new THREE.BoxGeometry(a, a, a);
+          sa = 6 * a * a;
+          vol = a * a * a;
+          formula = "Side a = " + a.toFixed(1) + " | TSA = 6a² = " + sa.toFixed(2) + " | Vol = a³ = " + vol.toFixed(2);
+        } else if (shape === "sphere") {
+          geo = new THREE.SphereGeometry(r, 36, 28);
+          sa = 4 * Math.PI * r * r;
+          vol = (4 / 3) * Math.PI * r * r * r;
+          formula = "r = " + r.toFixed(1) + " | SA = 4πr² = " + sa.toFixed(2) + " | Vol = (4/3)πr³ = " + vol.toFixed(2);
+        } else if (shape === "cylinder") {
+          geo = new THREE.CylinderGeometry(r, r, h, 36);
+          sa = 2 * Math.PI * r * (r + h);
+          vol = Math.PI * r * r * h;
+          formula = "r = " + r.toFixed(1) + ", h = " + h.toFixed(1) + " | TSA = 2πr(r+h) = " + sa.toFixed(2) + " | Vol = πr²h = " + vol.toFixed(2);
+        } else if (shape === "cone") {
+          geo = new THREE.ConeGeometry(r, h, 36);
+          const l = Math.sqrt(r * r + h * h);
+          sa = Math.PI * r * (r + l);
+          vol = (1 / 3) * Math.PI * r * r * h;
+          formula = "r = " + r.toFixed(1) + ", h = " + h.toFixed(1) + ", l = " + l.toFixed(2) + " | TSA = " + sa.toFixed(2) + " | Vol = (1/3)πr²h = " + vol.toFixed(2);
+        } else if (shape === "pyramid") {
+          const baseSide = r * 1.6;
+          geo = new THREE.ConeGeometry(r * 1.13, h, 4);
+          const slant = Math.sqrt((baseSide / 2) ** 2 + h * h);
+          sa = baseSide * baseSide + 2 * baseSide * slant;
+          vol = (1 / 3) * baseSide * baseSide * h;
+          formula = "Base b = " + baseSide.toFixed(1) + ", h = " + h.toFixed(1) + " | TSA = " + sa.toFixed(2) + " | Vol = (1/3)b²h = " + vol.toFixed(2);
+        } else {
+          const tube = Math.max(0.35, h * 0.18);
+          geo = new THREE.TorusGeometry(r, tube, 20, 48);
+          sa = 4 * Math.PI * Math.PI * r * tube;
+          vol = 2 * Math.PI * Math.PI * r * tube * tube;
+          formula = "R = " + r.toFixed(1) + ", r_tube = " + tube.toFixed(2) + " | SA = 4π²Rr = " + sa.toFixed(2) + " | Vol = 2π²Rr² = " + vol.toFixed(2);
+        }
+
+        mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+          color: 0x6366f1, metalness: 0.25, roughness: 0.3, transparent: true, opacity: wireframeMode ? 0.2 : 0.88
+        }));
+        wireMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xf3d58d, wireframe: true, transparent: true, opacity: 0.55 }));
+        scene.add(mesh, wireMesh);
+
+        telTitle.textContent = "3D Mensuration • " + shape.toUpperCase();
+        telBody.textContent = formula;
+      }
+
+      controlsBar.innerHTML =
+        '<select id="ctrlGeoShape" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white">' +
+          '<option value="cube">Cube</option><option value="sphere">Sphere</option><option value="cylinder" selected>Cylinder</option>' +
+          '<option value="cone">Cone</option><option value="pyramid">Square Pyramid</option><option value="torus">Torus</option>' +
+        '</select>' +
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Radius / Size</label>' +
+          '<input id="ctrlGeoR" type="range" min="0.8" max="3.2" step="0.1" value="2.0" class="w-24" /></div>' +
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Height</label>' +
+          '<input id="ctrlGeoH" type="range" min="1.2" max="5.0" step="0.1" value="3.5" class="w-24" /></div>' +
+        '<button id="ctrlGeoWire" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200">X-Ray Wireframe</button>';
+
+      updateSolid();
+      document.getElementById("ctrlGeoShape").addEventListener("change", e => { shape = e.target.value; updateSolid(); });
+      document.getElementById("ctrlGeoR").addEventListener("input", e => { r = parseFloat(e.target.value); updateSolid(); });
+      document.getElementById("ctrlGeoH").addEventListener("input", e => { h = parseFloat(e.target.value); updateSolid(); });
+      document.getElementById("ctrlGeoWire").addEventListener("click", e => {
+        wireframeMode = !wireframeMode;
+        e.target.textContent = wireframeMode ? "Solid View" : "X-Ray Wireframe";
+        updateSolid();
+      });
+
+      return (dt) => {
+        if (mesh && wireMesh) {
+          mesh.rotation.y += dt * 0.45;
+          wireMesh.rotation.y += dt * 0.45;
+        }
+      };
+    }
+
+    /* ---------------- SCENE 5: 3D EARTH LAYERS & GEOGRAPHY GLOBE ---------------- */
+    function buildEarthScene(scene, orbit, controlsBar, telTitle, telBody) {
+      orbit.radius = orbit.defaultRadius = 10.5;
+      orbit.phi = orbit.defaultPhi = 1.2;
+      orbit.theta = orbit.defaultTheta = 0.7;
+
+      const earthGroup = new THREE.Group();
+      earthGroup.rotation.z = 23.5 * Math.PI / 180; // Axial tilt 23.5°
+      scene.add(earthGroup);
+
+      // Axis line
+      const axisGeo = new THREE.CylinderGeometry(0.035, 0.035, 8.8, 12);
+      earthGroup.add(new THREE.Mesh(axisGeo, new THREE.MeshBasicMaterial({ color: 0xf3d58d })));
+
+      const LAYERS = {
+        all:   { title: "Earth Interior (23.5° Axial Tilt)", info: "Radius: 6,371 km • Four concentric layers: Crust, Mantle, Outer Core & Inner Core." },
+        crust: { title: "Crust (Lithosphere)", info: "Depth: 5–70 km • Temp: 0–400 °C • Solid silicate rock & tectonic plates." },
+        mantle:{ title: "Mantle (Asthenosphere)", info: "Depth: 70–2,900 km • Temp: 1,000–3,700 °C • Semi-molten magnesium-iron silicates." },
+        outer: { title: "Outer Core (Liquid Metal)", info: "Depth: 2,900–5,150 km • Temp: 4,000–5,000 °C • Liquid Iron & Nickel generating Earth's magnetic field." },
+        inner: { title: "Inner Core (Solid Iron)", info: "Depth: 5,150–6,371 km • Temp: ~5,500 °C • Solid Iron-Nickel ball under immense pressure." }
+      };
+
+      // Cutaway spheres (3/4 shell leaving front-right octant cutaway)
+      const crust = new THREE.Mesh(
+        new THREE.SphereGeometry(3.4, 36, 28, 0, Math.PI * 1.5),
+        new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.55, side: THREE.DoubleSide })
+      );
+      const mantle = new THREE.Mesh(
+        new THREE.SphereGeometry(3.12, 32, 24, 0, Math.PI * 1.55),
+        new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.5, side: THREE.DoubleSide })
+      );
+      const outerCore = new THREE.Mesh(
+        new THREE.SphereGeometry(2.15, 28, 22, 0, Math.PI * 1.65),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.35, side: THREE.DoubleSide })
+      );
+      const innerCore = new THREE.Mesh(
+        new THREE.SphereGeometry(1.15, 28, 22),
+        new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.7 })
+      );
+
+      // Green land patches on outer crust
+      const landMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.7 });
+      [[2.5, 1.8, -1.5], [-2.7, 1.3, 1.6], [-2.4, -1.6, -1.7], [1.4, -2.5, -1.8]].forEach(pos => {
+        const patch = new THREE.Mesh(new THREE.SphereGeometry(0.95, 14, 14), landMat);
+        patch.position.set(pos[0], pos[1], pos[2]);
+        patch.scale.set(1.1, 0.75, 0.45);
+        patch.lookAt(0, 0, 0);
+        crust.add(patch);
+      });
+
+      earthGroup.add(crust, mantle, outerCore, innerCore);
+      let spin = true;
+
+      function highlightLayer(key) {
+        const map = { crust, mantle, outer: outerCore, inner: innerCore };
+        Object.keys(map).forEach(k => {
+          const mat = map[k].material;
+          mat.transparent = key !== "all" && key !== k;
+          mat.opacity = (key === "all" || key === k) ? 1.0 : 0.22;
+        });
+        telTitle.textContent = LAYERS[key].title;
+        telBody.textContent = LAYERS[key].info;
+      }
+
+      controlsBar.innerHTML =
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Inspect Layer</label>' +
+          '<select id="ctrlEarthLayer" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white">' +
+            '<option value="all">All Layers (Cutaway)</option><option value="crust">Crust</option><option value="mantle">Mantle</option>' +
+            '<option value="outer">Outer Core</option><option value="inner">Inner Core</option>' +
+          '</select></div>' +
+        '<button id="ctrlEarthSpin" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Pause Rotation</button>';
+
+      highlightLayer("all");
+      document.getElementById("ctrlEarthLayer").addEventListener("change", e => highlightLayer(e.target.value));
+      document.getElementById("ctrlEarthSpin").addEventListener("click", e => {
+        spin = !spin;
+        e.target.textContent = spin ? "Pause Rotation" : "Resume Rotation";
+      });
+
+      return (dt) => {
+        if (spin) earthGroup.rotation.y += dt * 0.35;
+      };
+    }
+
+    /* ---------------- SCENE 6: 3D PLANT & ANIMAL CELL EXPLORER ---------------- */
+    function buildCellScene(scene, orbit, controlsBar, telTitle, telBody) {
+      orbit.radius = orbit.defaultRadius = 11.5;
+      orbit.phi = orbit.defaultPhi = 1.1;
+
+      const cellGroup = new THREE.Group();
+      scene.add(cellGroup);
+
+      let mode = "plant";
+      let selectedOrg = "all";
+      let orgMeshes = {};
+
+      const ORG_INFO = {
+        all: "Drag to explore organelles inside the translucent cytoplasm.",
+        nucleus: "Nucleus: Control center storing DNA chromatin and regulating cell growth & division.",
+        mitochondria: "Mitochondria: Site of aerobic respiration generating ATP energy molecules.",
+        chloroplast: "Chloroplast (Plant Only): Contains chlorophyll to convert sunlight into glucose via photosynthesis.",
+        vacuole: "Vacuole: Stores water, nutrients, and maintains turgor pressure (huge central vacuole in plants).",
+        membrane: "Cell Wall / Membrane: Selective lipid bilayer controlling transport; rigid cellulose wall protects plant cells."
+      };
+
+      function buildCell() {
+        while (cellGroup.children.length) cellGroup.remove(cellGroup.children[0]);
+        orgMeshes = { nucleus: [], mitochondria: [], chloroplast: [], vacuole: [], membrane: [] };
+
+        if (mode === "plant") {
+          // Rigid hexagonal plant cell wall
+          const wall = new THREE.Mesh(
+            new THREE.CylinderGeometry(3.8, 3.8, 3.0, 6),
+            new THREE.MeshStandardMaterial({ color: 0x10b981, transparent: true, opacity: 0.25, roughness: 0.4, side: THREE.DoubleSide })
+          );
+          const wallWire = new THREE.Mesh(
+            new THREE.CylinderGeometry(3.82, 3.82, 3.02, 6),
+            new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.35 })
+          );
+          cellGroup.add(wall, wallWire);
+          orgMeshes.membrane.push(wall);
+
+          // Large Central Vacuole
+          const vac = new THREE.Mesh(
+            new THREE.SphereGeometry(1.55, 24, 24),
+            new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55, roughness: 0.2 })
+          );
+          vac.scale.set(1.25, 0.78, 0.95);
+          vac.position.set(0.6, 0, 0.3);
+          cellGroup.add(vac);
+          orgMeshes.vacuole.push(vac);
+
+          // Chloroplasts
+          [[-1.9, 0.6, 1.3], [-1.7, -0.5, -1.4], [1.9, 0.7, -1.3], [0.2, 0.8, -2.0]].forEach(pos => {
+            const ch = new THREE.Mesh(
+              new THREE.SphereGeometry(0.45, 16, 16),
+              new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.35 })
+            );
+            ch.scale.set(1.5, 0.65, 0.8);
+            ch.position.set(pos[0], pos[1], pos[2]);
+            cellGroup.add(ch);
+            orgMeshes.chloroplast.push(ch);
+          });
+        } else {
+          // Flexible ovoid animal cell membrane
+          const mem = new THREE.Mesh(
+            new THREE.SphereGeometry(3.5, 32, 24),
+            new THREE.MeshStandardMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.2, roughness: 0.35, side: THREE.DoubleSide })
+          );
+          mem.scale.set(1.15, 0.85, 1.0);
+          cellGroup.add(mem);
+          orgMeshes.membrane.push(mem);
+
+          // Small animal vacuoles
+          [[1.6, -0.5, 1.1], [-1.5, 0.6, 1.2]].forEach(pos => {
+            const v = new THREE.Mesh(
+              new THREE.SphereGeometry(0.45, 16, 16),
+              new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 })
+            );
+            v.position.set(pos[0], pos[1], pos[2]);
+            cellGroup.add(v);
+            orgMeshes.vacuole.push(v);
+          });
+        }
+
+        // Nucleus (present in both)
+        const nuc = new THREE.Mesh(
+          new THREE.SphereGeometry(0.95, 24, 24),
+          new THREE.MeshStandardMaterial({ color: 0x8b5cf6, roughness: 0.35 })
+        );
+        nuc.position.set(mode === "plant" ? -1.4 : 0, 0.2, 0);
+        cellGroup.add(nuc);
+        orgMeshes.nucleus.push(nuc);
+
+        // Mitochondria (present in both)
+        [[1.4, -0.6, -1.1], [-0.4, -0.7, 1.7], [1.7, 0.6, 0.9]].forEach(pos => {
+          const mito = new THREE.Mesh(
+            new THREE.SphereGeometry(0.35, 16, 16),
+            new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.4 })
+          );
+          mito.scale.set(1.8, 0.75, 0.75);
+          mito.position.set(pos[0], pos[1], pos[2]);
+          mito.rotation.y = pos[0];
+          cellGroup.add(mito);
+          orgMeshes.mitochondria.push(mito);
+        });
+
+        updateHighlight();
+      }
+
+      function updateHighlight() {
+        Object.keys(orgMeshes).forEach(k => {
+          orgMeshes[k].forEach(m => {
+            if (m.material && m.material.emissive) {
+              m.material.emissive.setHex(selectedOrg === k ? 0xf3d58d : 0x000000);
+              m.material.emissiveIntensity = selectedOrg === k ? 0.55 : 0;
+            }
+          });
+        });
+        telTitle.textContent = (mode === "plant" ? "Plant Cell 3D" : "Animal Cell 3D") + " • Organelle Studio";
+        telBody.textContent = (selectedOrg === "chloroplast" && mode === "animal")
+          ? "Chloroplasts are absent in Animal Cells (only found in Plants & Algae)."
+          : ORG_INFO[selectedOrg];
+      }
+
+      controlsBar.innerHTML =
+        '<div class="flex items-center gap-1.5">' +
+          '<button id="ctrlCellPlant" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white">Plant Cell</button>' +
+          '<button id="ctrlCellAnimal" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200">Animal Cell</button>' +
+        '</div>' +
+        '<select id="ctrlCellOrg" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white">' +
+          '<option value="all">Highlight: All Organelles</option><option value="nucleus">Nucleus (Purple)</option><option value="mitochondria">Mitochondria (Orange)</option>' +
+          '<option value="chloroplast">Chloroplasts (Green)</option><option value="vacuole">Vacuole (Blue)</option><option value="membrane">Cell Wall / Membrane</option>' +
+        '</select>';
+
+      buildCell();
+      const bP = document.getElementById("ctrlCellPlant");
+      const bA = document.getElementById("ctrlCellAnimal");
+      bP.addEventListener("click", () => {
+        mode = "plant";
+        bP.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white";
+        bA.className = "px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200";
+        buildCell();
+      });
+      bA.addEventListener("click", () => {
+        mode = "animal";
+        bA.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white";
+        bP.className = "px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200";
+        buildCell();
+      });
+      document.getElementById("ctrlCellOrg").addEventListener("change", e => { selectedOrg = e.target.value; updateHighlight(); });
+
+      return (dt) => {
+        cellGroup.rotation.y += dt * 0.28;
+      };
+    }
+
+    /* ---------------- SCENE 7: 3D ELECTROMAGNETIC WAVE VISUALIZER ---------------- */
+    function buildEmWaveScene(scene, orbit, controlsBar, telTitle, telBody) {
+      orbit.radius = orbit.defaultRadius = 15;
+      orbit.phi = orbit.defaultPhi = 1.15;
+      orbit.theta = orbit.defaultTheta = 0.65;
+
+      // Propagation Axis (X)
+      const axis = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, 15, 10),
+        new THREE.MeshBasicMaterial({ color: 0x94a3b8 })
+      );
+      axis.rotation.z = Math.PI / 2;
+      scene.add(axis);
+
+      const count = 44;
+      const eBars = [];
+      const bBars = [];
+      const barGeo = new THREE.BoxGeometry(0.12, 1, 0.12);
+      const eMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.45 });
+      const bMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 });
+
+      for (let i = 0; i < count; i++) {
+        const x = -7 + (i / (count - 1)) * 14;
+        const eb = new THREE.Mesh(barGeo, eMat);
+        eb.position.x = x;
+        const bb = new THREE.Mesh(barGeo, bMat);
+        bb.position.x = x;
+        bb.rotation.x = Math.PI / 2;
+        scene.add(eb, bb);
+        eBars.push({ mesh: eb, x });
+        bBars.push({ mesh: bb, x });
+      }
+
+      let wavelength = 5.0;
+      let amplitude = 2.4;
+      let freq = 1.5;
+
+      function updateHud() {
+        telTitle.textContent = "Transverse EM Wave (E ⊥ B ⊥ Direction)";
+        telBody.textContent = "Gold (Y-axis): Electric Field E | Cyan (Z-axis): Magnetic Field B | λ = " + wavelength.toFixed(1) + " u, f = " + freq.toFixed(1) + " Hz, Amp = " + amplitude.toFixed(1);
+      }
+
+      controlsBar.innerHTML =
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Wavelength (λ)</label>' +
+          '<input id="ctrlEmWL" type="range" min="2.2" max="9" step="0.2" value="5" class="w-24" /></div>' +
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Amplitude</label>' +
+          '<input id="ctrlEmAmp" type="range" min="0.8" max="3.6" step="0.2" value="2.4" class="w-24" /></div>' +
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Frequency</label>' +
+          '<input id="ctrlEmFreq" type="range" min="0.2" max="3.5" step="0.1" value="1.5" class="w-24" /></div>';
+
+      updateHud();
+      document.getElementById("ctrlEmWL").addEventListener("input", e => { wavelength = parseFloat(e.target.value); updateHud(); });
+      document.getElementById("ctrlEmAmp").addEventListener("input", e => { amplitude = parseFloat(e.target.value); updateHud(); });
+      document.getElementById("ctrlEmFreq").addEventListener("input", e => { freq = parseFloat(e.target.value); updateHud(); });
+
+      return (dt, elapsed) => {
+        const k = (Math.PI * 2) / wavelength;
+        const w = Math.PI * 2 * freq * 0.5;
+        for (let i = 0; i < count; i++) {
+          const val = Math.sin(k * eBars[i].x - w * elapsed) * amplitude;
+          const h = Math.max(0.08, Math.abs(val));
+          eBars[i].mesh.scale.y = h;
+          eBars[i].mesh.position.y = val / 2;
+
+          bBars[i].mesh.scale.y = h;
+          bBars[i].mesh.position.z = val / 2;
+        }
+      };
+    }
+
+    /* ---------------- SCENE 8: 3D NEURAL NETWORK & AI LAYER STUDIO ---------------- */
+    function buildNeuralScene(scene, orbit, controlsBar, telTitle, telBody) {
+      orbit.radius = orbit.defaultRadius = 15.5;
+      orbit.phi = orbit.defaultPhi = 1.3;
+      orbit.theta = orbit.defaultTheta = 0.4;
+
+      const layersSpec = [
+        { name: "Input Layer", count: 4, x: -5.4, color: 0x38bdf8, desc: "Receives raw numerical features (pixels, sensor readings, or text tokens)." },
+        { name: "Hidden Layer 1", count: 5, x: -1.8, color: 0x818cf8, desc: "Applies weights, biases, and ReLU activation to detect basic patterns." },
+        { name: "Hidden Layer 2", count: 4, x: 1.8, color: 0xa855f7, desc: "Combines lower-level features into high-level conceptual representations." },
+        { name: "Output Layer", count: 3, x: 5.4, color: 0x34d399, desc: "Produces final classification probabilities or regression predictions." }
+      ];
+
+      const nnGroup = new THREE.Group();
+      scene.add(nnGroup);
+
+      const nodeMeshesByLayer = [];
+      const pulses = [];
+      const nodeGeo = new THREE.SphereGeometry(0.42, 20, 20);
+      const pulseGeo = new THREE.SphereGeometry(0.14, 12, 12);
+      const pulseMat = new THREE.MeshBasicMaterial({ color: 0xf3d58d });
+
+      layersSpec.forEach((layer, lIdx) => {
+        const nodes = [];
+        for (let i = 0; i < layer.count; i++) {
+          const y = ((layer.count - 1) / 2 - i) * 1.75;
+          const z = (i % 2 === 0 ? 0.55 : -0.55);
+          const m = new THREE.Mesh(
+            nodeGeo,
+            new THREE.MeshStandardMaterial({ color: layer.color, emissive: layer.color, emissiveIntensity: 0.35, roughness: 0.25 })
+          );
+          m.position.set(layer.x, y, z);
+          nnGroup.add(m);
+          nodes.push(m);
+        }
+        nodeMeshesByLayer.push(nodes);
+      });
+
+      // Connections & Travelling Pulses
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.32 });
+      for (let l = 0; l < nodeMeshesByLayer.length - 1; l++) {
+        const fromLayer = nodeMeshesByLayer[l];
+        const toLayer = nodeMeshesByLayer[l + 1];
+        fromLayer.forEach((n1, i1) => {
+          toLayer.forEach((n2, i2) => {
+            const geo = new THREE.BufferGeometry().setFromPoints([n1.position, n2.position]);
+            nnGroup.add(new THREE.Line(geo, lineMat));
+            if ((i1 + i2) % 2 === 0) {
+              const pMesh = new THREE.Mesh(pulseGeo, pulseMat);
+              nnGroup.add(pMesh);
+              pulses.push({ mesh: pMesh, start: n1.position, end: n2.position, t: Math.random(), layer: l });
+            }
+          });
+        });
+      }
+
+      let pulseSpeed = 1.0;
+
+      function highlightLayer(idxStr) {
+        nodeMeshesByLayer.forEach((nodes, idx) => {
+          const active = idxStr === "all" || Number(idxStr) === idx;
+          nodes.forEach(n => {
+            n.material.emissiveIntensity = active ? 0.6 : 0.08;
+            n.scale.setScalar(active ? 1.05 : 0.78);
+          });
+        });
+        if (idxStr === "all") {
+          telTitle.textContent = "3D Neural Network • 4 → 5 → 4 → 3 Architecture";
+          telBody.textContent = "Gold pulses represent weighted signals propagating forward from Input to Output.";
+        } else {
+          const sp = layersSpec[Number(idxStr)];
+          telTitle.textContent = sp.name + " (" + sp.count + " Neurons)";
+          telBody.textContent = sp.desc;
+        }
+      }
+
+      controlsBar.innerHTML =
+        '<div class="flex items-center gap-2"><label class="text-xs font-bold text-slate-700 dark:text-slate-200">Signal Speed</label>' +
+          '<input id="ctrlNnSpeed" type="range" min="0.1" max="3" step="0.1" value="1" class="w-28" /></div>' +
+        '<select id="ctrlNnLayer" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-[#0b1120] border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white">' +
+          '<option value="all">Inspect: Full Network</option><option value="0">Input Layer (4)</option><option value="1">Hidden Layer 1 (5)</option>' +
+          '<option value="2">Hidden Layer 2 (4)</option><option value="3">Output Layer (3)</option>' +
+        '</select>';
+
+      highlightLayer("all");
+      document.getElementById("ctrlNnSpeed").addEventListener("input", e => { pulseSpeed = parseFloat(e.target.value); });
+      document.getElementById("ctrlNnLayer").addEventListener("change", e => highlightLayer(e.target.value));
+
+      return (dt) => {
+        nnGroup.rotation.y = Math.sin(performance.now() * 0.0003) * 0.25;
+        pulses.forEach(p => {
+          p.t += dt * 0.55 * pulseSpeed;
+          if (p.t > 1) p.t -= 1;
+          p.mesh.position.lerpVectors(p.start, p.end, p.t);
+        });
+      };
+    }
+
+    /* =========================================================================
+       8. FOUNDER ADMIN CONTROL STUDIO (PIN + 4 TABS)
+       ========================================================================= */
+    document.getElementById("btnOpenAdmin").addEventListener("click", () => {
+      if (isAdminUnlocked) {
+        openAdminStudio();
+      } else {
+        document.getElementById("adminPinError").classList.add("hidden");
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("defaultPinHint").classList.toggle("hidden", Boolean(appState.settings.pinChanged));
+        document.getElementById("adminPinModal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+      }
+    });
+
+    document.getElementById("btnClosePinModal").addEventListener("click", () => {
+      document.getElementById("adminPinModal").classList.add("hidden");
+    });
+
+    document.getElementById("adminPinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("adminPinInput").value.trim();
+      if (entered === String(appState.settings.adminPin || "2026")) {
+        isAdminUnlocked = true;
+        document.getElementById("adminPinModal").classList.add("hidden");
+        openAdminStudio();
+        renderLabsGrid(); // Admin can test all labs directly
+        showToast("Founder Admin Studio unlocked!", "success");
+      } else {
+        document.getElementById("adminPinError").classList.remove("hidden");
+      }
+    });
+
+    function openAdminStudio() {
+      document.getElementById("adminStudioModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      switchAdminTab("labs");
+      renderAdminLabsList();
+      renderAdminStudentsList();
+      populateAdminSettings();
+    }
+
+    function closeAdminStudio() {
+      document.getElementById("adminStudioModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("btnCloseAdminStudio").addEventListener("click", closeAdminStudio);
+    document.getElementById("btnAdminLockOut").addEventListener("click", () => {
+      isAdminUnlocked = false;
+      closeAdminStudio();
+      renderLabsGrid();
+      showToast("Founder Admin locked.", "info");
+    });
+
+    function switchAdminTab(tabKey) {
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        const active = btn.dataset.admintab === tabKey;
+        btn.className = "admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition " + (
+          active
+            ? "bg-gradient-to-r from-[#f3d58d] to-[#cfa14a] text-[#060913] shadow-sm"
+            : "bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10"
+        );
+      });
+      document.getElementById("adminTabLabs").classList.toggle("hidden", tabKey !== "labs");
+      document.getElementById("adminTabStudents").classList.toggle("hidden", tabKey !== "students");
+      document.getElementById("adminTabCloud").classList.toggle("hidden", tabKey !== "cloud");
+      document.getElementById("adminTabSettings").classList.toggle("hidden", tabKey !== "settings");
+    }
+
+    document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchAdminTab(btn.dataset.admintab));
+    });
+
+    /* --- ADMIN TAB 1: LABS MANAGER --- */
+    const labTypeSel = document.getElementById("labTypeSelect");
+    const labSubSel = document.getElementById("labSubjectSelect");
+
+    function syncLabFormVisibility() {
+      const isThree = labTypeSel.value === "threejs";
+      document.getElementById("labEmbedUrlWrap").classList.toggle("hidden", isThree);
+      document.getElementById("labSceneWrap").classList.toggle("hidden", !isThree);
+      document.getElementById("labUrlInput").required = !isThree;
+      document.getElementById("labCustomSubjectInput").classList.toggle("hidden", labSubSel.value !== "__custom__");
+    }
+    labTypeSel.addEventListener("change", syncLabFormVisibility);
+    labSubSel.addEventListener("change", syncLabFormVisibility);
+
+    function resetLabForm() {
+      document.getElementById("adminLabForm").reset();
+      document.getElementById("labEditId").value = "";
+      document.getElementById("labFormTitle").textContent = "+ Add New 3D Lab / Experiment";
+      document.getElementById("btnCancelLabEdit").classList.add("hidden");
+      document.getElementById("labOrderInput").value = appState.labs.length + 1;
+      syncLabFormVisibility();
+    }
+
+    document.getElementById("btnCancelLabEdit").addEventListener("click", resetLabForm);
+
+    document.getElementById("adminLabForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("labEditId").value;
+      const subject = labSubSel.value === "__custom__"
+        ? (document.getElementById("labCustomSubjectInput").value.trim() || "General Science")
+        : labSubSel.value;
+
+      const viva = [];
+      const q1 = document.getElementById("labQ1Input").value.trim();
+      const a1 = document.getElementById("labA1Input").value.trim();
+      const q2 = document.getElementById("labQ2Input").value.trim();
+      const a2 = document.getElementById("labA2Input").value.trim();
+      if (q1 && a1) viva.push({ q: q1, a: a1 });
+      if (q2 && a2) viva.push({ q: q2, a: a2 });
+
+      const payload = {
+        id: editId || ("lab-" + Date.now()),
+        order: Number(document.getElementById("labOrderInput").value) || (appState.labs.length + 1),
+        title: document.getElementById("labTitleInput").value.trim(),
+        subject,
+        classGroup: document.getElementById("labClassSelect").value,
+        type: labTypeSel.value,
+        scene: labTypeSel.value === "threejs" ? document.getElementById("labSceneSelect").value : "",
+        url: labTypeSel.value === "embed" ? convertToEmbedUrl(document.getElementById("labUrlInput").value.trim()) : "",
+        access: document.getElementById("labAccessSelect").value,
+        summary: document.getElementById("labSummaryInput").value.trim(),
+        viva
+      };
+
+      if (editId) {
+        const idx = appState.labs.findIndex(l => l.id === editId);
+        if (idx !== -1) appState.labs[idx] = payload;
+        showToast("Experiment updated!", "success");
+      } else {
+        appState.labs.push(payload);
+        showToast("New experiment added to catalog!", "success");
+      }
+
+      saveLocalState();
+      resetLabForm();
+      renderEverything();
+      renderAdminLabsList();
+    });
+
+    function renderAdminLabsList() {
+      const q = (document.getElementById("adminLabSearch").value || "").trim().toLowerCase();
+      const sorted = getSortedLabs().filter(l =>
+        !q || (l.title + " " + l.subject + " " + l.classGroup).toLowerCase().includes(q)
+      );
+      document.getElementById("adminLabsCount").textContent = appState.labs.length;
+      const list = document.getElementById("adminLabsList");
+
+      list.innerHTML = sorted.map((lab, idx) => {
+        const isFree = lab.access === "free";
+        return (
+          '<div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#060913]/90 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
+            '<div class="min-w-0">' +
+              '<div class="flex flex-wrap items-center gap-1.5 mb-0.5">' +
+                '<span class="text-[11px] font-black text-amber-600 dark:text-[#f3d58d]">#' + escapeHtml(lab.order) + '</span>' +
+                '<span class="text-xs font-extrabold text-slate-900 dark:text-white truncate">' + escapeHtml(lab.title) + '</span>' +
+              '</div>' +
+              '<div class="text-[11px] text-slate-500 dark:text-slate-400">' + escapeHtml(lab.subject) + ' • ' + escapeHtml(lab.classGroup) + ' • ' + (lab.type === "threejs" ? "3D WebGL" : "Embed") + '</div>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+              '<button type="button" data-toggleaccess="' + lab.id + '" class="adm-toggle-access px-2.5 py-1 rounded-lg text-[10px] font-extrabold border ' +
+                (isFree ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' : 'bg-amber-500/15 text-amber-700 dark:text-[#f3d58d] border-amber-500/35') + '">' +
+                (isFree ? 'FREE DEMO' : 'PAID LOCK') + '</button>' +
+              '<button type="button" data-moveup="' + lab.id + '" class="adm-move-up px-2 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-500 hover:text-white" title="Move Up">↑</button>' +
+              '<button type="button" data-movedown="' + lab.id + '" class="adm-move-down px-2 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-indigo-500 hover:text-white" title="Move Down">↓</button>' +
+              '<button type="button" data-editlab="' + lab.id + '" class="adm-edit-lab px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white">Edit</button>' +
+              '<button type="button" data-dellab="' + lab.id + '" class="adm-del-lab px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white">Del</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      list.querySelectorAll(".adm-toggle-access").forEach(b => b.addEventListener("click", () => {
+        const lab = appState.labs.find(l => l.id === b.dataset.toggleaccess);
+        if (!lab) return;
+        lab.access = lab.access === "free" ? "paid" : "free";
+        saveLocalState();
+        renderEverything();
+        renderAdminLabsList();
+        showToast(lab.title + " set to " + (lab.access === "free" ? "FREE DEMO" : "PAID STUDENT ONLY"), "info");
+      }));
+
+      list.querySelectorAll(".adm-move-up").forEach(b => b.addEventListener("click", () => reorderLab(b.dataset.moveup, -1)));
+      list.querySelectorAll(".adm-move-down").forEach(b => b.addEventListener("click", () => reorderLab(b.dataset.movedown, 1)));
+
+      list.querySelectorAll(".adm-edit-lab").forEach(b => b.addEventListener("click", () => {
+        const lab = appState.labs.find(l => l.id === b.dataset.editlab);
+        if (!lab) return;
+        document.getElementById("labEditId").value = lab.id;
+        document.getElementById("labFormTitle").textContent = "Edit Experiment: " + lab.title;
+        document.getElementById("btnCancelLabEdit").classList.remove("hidden");
+        document.getElementById("labTitleInput").value = lab.title;
+        if (CORE_SUBJECTS.includes(lab.subject)) {
+          labSubSel.value = lab.subject;
+        } else {
+          labSubSel.value = "__custom__";
+          document.getElementById("labCustomSubjectInput").value = lab.subject;
+        }
+        document.getElementById("labClassSelect").value = lab.classGroup;
+        labTypeSel.value = lab.type;
+        document.getElementById("labUrlInput").value = lab.url || "";
+        document.getElementById("labSceneSelect").value = lab.scene || "solar";
+        document.getElementById("labAccessSelect").value = lab.access;
+        document.getElementById("labOrderInput").value = lab.order;
+        document.getElementById("labSummaryInput").value = lab.summary || "";
+        document.getElementById("labQ1Input").value = (lab.viva && lab.viva[0]) ? lab.viva[0].q : "";
+        document.getElementById("labA1Input").value = (lab.viva && lab.viva[0]) ? lab.viva[0].a : "";
+        document.getElementById("labQ2Input").value = (lab.viva && lab.viva[1]) ? lab.viva[1].q : "";
+        document.getElementById("labA2Input").value = (lab.viva && lab.viva[1]) ? lab.viva[1].a : "";
+        syncLabFormVisibility();
+        document.getElementById("adminStudioScrollBody").scrollTo({ top: 0, behavior: "smooth" });
+      }));
+
+      list.querySelectorAll(".adm-del-lab").forEach(b => b.addEventListener("click", () => {
+        const lab = appState.labs.find(l => l.id === b.dataset.dellab);
+        if (!lab) return;
+        openConfirmDialog("Delete Experiment?", 'Remove "' + lab.title + '" from your 3D Lab Catalog?', () => {
+          appState.labs = appState.labs.filter(l => l.id !== lab.id);
+          saveLocalState();
+          renderEverything();
+          renderAdminLabsList();
+          showToast("Experiment deleted.", "info");
+        });
+      }));
+    }
+
+    function reorderLab(labId, delta) {
+      const sorted = getSortedLabs();
+      const idx = sorted.findIndex(l => l.id === labId);
+      const targetIdx = idx + delta;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= sorted.length) return;
+      const temp = sorted[idx];
+      sorted[idx] = sorted[targetIdx];
+      sorted[targetIdx] = temp;
+      sorted.forEach((l, i) => { l.order = i + 1; });
+      appState.labs = sorted;
+      saveLocalState();
+      renderEverything();
+      renderAdminLabsList();
+    }
+
+    document.getElementById("adminLabSearch").addEventListener("input", renderAdminLabsList);
+
+    /* --- ADMIN TAB 2: PAID STUDENTS MANAGER --- */
+    function resetStudentForm() {
+      document.getElementById("adminStudentForm").reset();
+      document.getElementById("studentEditKey").value = "";
+      document.getElementById("studentFormTitle").textContent = "+ Add Paid Student Account";
+      document.getElementById("btnCancelStudentEdit").classList.add("hidden");
+    }
+    document.getElementById("btnCancelStudentEdit").addEventListener("click", resetStudentForm);
+
+    document.getElementById("adminStudentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editKey = document.getElementById("studentEditKey").value;
+      const id = document.getElementById("stuIdInput").value.trim().toUpperCase();
+      const record = {
+        id,
+        name: document.getElementById("stuNameInput").value.trim(),
+        classGroup: document.getElementById("stuClassSelect").value,
+        pass: document.getElementById("stuPassInput").value.trim(),
+        status: document.getElementById("stuStatusSelect").value
+      };
+      if (editKey) {
+        const idx = appState.students.findIndex(s => s.id === editKey);
+        if (idx !== -1) appState.students[idx] = record;
+        showToast("Student updated!", "success");
+      } else {
+        if (appState.students.some(s => s.id.toUpperCase() === id)) {
+          showToast("Student ID already exists. Choose a unique ID.", "error");
+          return;
+        }
+        appState.students.push(record);
+        showToast("Paid student added!", "success");
+      }
+      saveLocalState();
+      resetStudentForm();
+      renderAdminStudentsList();
+    });
+
+    function renderAdminStudentsList() {
+      document.getElementById("adminStudentsCount").textContent = appState.students.length;
+      const list = document.getElementById("adminStudentsList");
+      if (!appState.students.length) {
+        list.innerHTML = '<div class="text-xs text-slate-400 text-center py-6">No paid students added yet.</div>';
+        return;
+      }
+      list.innerHTML = appState.students.map(s => {
+        const active = s.status === "Active";
+        return (
+          '<div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#060913]/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+            '<div>' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="text-xs font-extrabold text-slate-900 dark:text-white">' + escapeHtml(s.name) + '</span>' +
+                '<span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">' + escapeHtml(s.id) + '</span>' +
+                '<span class="text-[10px] text-slate-500">Pass: <b>' + escapeHtml(s.pass) + '</b></span>' +
+              '</div>' +
+              '<div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">' + escapeHtml(s.classGroup) + '</div>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+              '<button type="button" data-togglestu="' + escapeHtml(s.id) + '" class="stu-toggle px-2.5 py-1 rounded-lg text-[10px] font-extrabold border ' +
+                (active ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/35') + '">' +
+                escapeHtml(s.status) + '</button>' +
+              '<button type="button" data-invitestu="' + escapeHtml(s.id) + '" class="stu-invite px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white">Copy WhatsApp Invite</button>' +
+              '<button type="button" data-editstu="' + escapeHtml(s.id) + '" class="stu-edit px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white">Edit</button>' +
+              '<button type="button" data-delstu="' + escapeHtml(s.id) + '" class="stu-del px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white">Del</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      list.querySelectorAll(".stu-toggle").forEach(b => b.addEventListener("click", () => {
+        const st = appState.students.find(x => x.id === b.dataset.togglestu);
+        if (!st) return;
+        st.status = st.status === "Active" ? "Suspended" : "Active";
+        saveLocalState();
+        renderAdminStudentsList();
+      }));
+
+      list.querySelectorAll(".stu-invite").forEach(b => b.addEventListener("click", () => {
+        const st = appState.students.find(x => x.id === b.dataset.invitestu);
+        if (!st) return;
+        const pageUrl = window.location.href.startsWith("http") ? window.location.href : (appState.settings.websiteUrl + "/labs.html");
+        const msg =
+          "🌟 *ELITE CLASSES — 3D STEM & Humanities Virtual Labs* 🌟\n" +
+          "Hello " + st.name + "!\n\n" +
+          "Your full Student Access to all 3D Virtual Labs is now active:\n" +
+          "🔗 *Lab Portal:* " + pageUrl + "\n" +
+          "🆔 *Student ID:* " + st.id + "\n" +
+          "🔑 *Passcode:* " + st.pass + "\n" +
+          "📚 *Class Group:* " + st.classGroup + "\n\n" +
+          "— *Ravi Yadav*, Founder, ELITE CLASSES\n" +
+          "An Exclusive Mission For Futuristic Education";
+        copyTextSafe(msg, "WhatsApp login invite copied for " + st.name + "!");
+      }));
+
+      list.querySelectorAll(".stu-edit").forEach(b => b.addEventListener("click", () => {
+        const st = appState.students.find(x => x.id === b.dataset.editstu);
+        if (!st) return;
+        document.getElementById("studentEditKey").value = st.id;
+        document.getElementById("studentFormTitle").textContent = "Edit Student: " + st.name;
+        document.getElementById("btnCancelStudentEdit").classList.remove("hidden");
+        document.getElementById("stuNameInput").value = st.name;
+        document.getElementById("stuClassSelect").value = st.classGroup;
+        document.getElementById("stuIdInput").value = st.id;
+        document.getElementById("stuPassInput").value = st.pass;
+        document.getElementById("stuStatusSelect").value = st.status;
+      }));
+
+      list.querySelectorAll(".stu-del").forEach(b => b.addEventListener("click", () => {
+        const st = appState.students.find(x => x.id === b.dataset.delstu);
+        if (!st) return;
+        openConfirmDialog("Delete Student Account?", 'Remove access for "' + st.name + '" (' + st.id + ')?', () => {
+          appState.students = appState.students.filter(x => x.id !== st.id);
+          saveLocalState();
+          renderAdminStudentsList();
+          showToast("Student removed.", "info");
+        });
+      }));
+    }
+
+    /* --- ADMIN TAB 3: CLOUD SYNC & BACKUP --- */
+    document.getElementById("btnPushCloud").addEventListener("click", pushToCloud);
+    document.getElementById("btnPullCloud").addEventListener("click", () => {
+      appState.settings.firebaseUrl = document.getElementById("firebaseUrlInput").value.trim();
+      saveLocalState();
+      pullFromCloud(false);
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "elite-classes-3d-labs-backup.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Full JSON backup downloaded!", "success");
+    });
+
+    document.getElementById("importJsonFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.labs)) throw new Error("Invalid format");
+          appState.labs = parsed.labs;
+          if (Array.isArray(parsed.students)) appState.students = parsed.students;
+          if (parsed.settings) appState.settings = Object.assign({}, appState.settings, parsed.settings);
+          saveLocalState();
+          renderEverything();
+          renderAdminLabsList();
+          renderAdminStudentsList();
+          populateAdminSettings();
+          showToast("Backup imported successfully!", "success");
+        } catch (err) {
+          showToast("Invalid JSON backup file.", "error");
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btnRestoreDefaults").addEventListener("click", () => {
+      openConfirmDialog("Restore Default 24 Labs?", "This will reset the experiment catalog to the original 24 ordered STEM & Humanities labs. Your student list and settings will stay intact.", () => {
+        appState.labs = deepClone(DEFAULT_LABS);
+        saveLocalState();
+        renderEverything();
+        renderAdminLabsList();
+        showToast("Default 24 labs restored!", "success");
+      });
+    });
+
+    /* --- ADMIN TAB 4: SETTINGS & SECURITY --- */
+    function populateAdminSettings() {
+      document.getElementById("firebaseUrlInput").value = appState.settings.firebaseUrl || "";
+      document.getElementById("setWhatsappInput").value = appState.settings.whatsapp || "919675732501";
+      document.getElementById("setWebsiteInput").value = appState.settings.websiteUrl || "https://eliteclassesnoida.in";
+      document.getElementById("integrationSnippetBox").value =
+        '<a href="labs.html" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;background:linear-gradient(135deg,#f3d58d,#cfa14a);color:#060913;font-weight:800;text-decoration:none;font-family:Inter,sans-serif;box-shadow:0 8px 24px rgba(207,161,74,0.3);">🧪 Launch 3D STEM & Humanities Virtual Labs →</a>';
+    }
+
+    document.getElementById("changePinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const oldP = document.getElementById("pinOldInput").value.trim();
+      const newP = document.getElementById("pinNewInput").value.trim();
+      const confP = document.getElementById("pinConfirmInput").value.trim();
+      if (oldP !== String(appState.settings.adminPin || "2026")) {
+        showToast("Current PIN does not match.", "error");
+        return;
+      }
+      if (newP !== confP || newP.length < 4) {
+        showToast("New PINs must match and be at least 4 characters.", "error");
+        return;
+      }
+      appState.settings.adminPin = newP;
+      appState.settings.pinChanged = true;
+      saveLocalState();
+      e.target.reset();
+      showToast("Founder Admin PIN updated!", "success");
+    });
+
+    document.getElementById("brandSettingsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      appState.settings.whatsapp = document.getElementById("setWhatsappInput").value.trim();
+      appState.settings.websiteUrl = document.getElementById("setWebsiteInput").value.trim();
+      saveLocalState();
+      applyBrandSettings();
+      showToast("Brand links updated!", "success");
+    });
+
+    document.getElementById("btnCopyIntegrationCode").addEventListener("click", () => {
+      copyTextSafe(document.getElementById("integrationSnippetBox").value, "HTML button snippet copied!");
+    });
+
+    /* =========================================================================
+       9. BOOTSTRAP APPLICATION
+       ========================================================================= */
+    function renderEverything() {
+      applyBrandSettings();
+      renderStudentAuthUI();
+      renderFilterBars();
+      renderLabsGrid();
+    }
+
+    initTheme();
+    syncLabFormVisibility();
+    document.getElementById("labOrderInput").value = appState.labs.length + 1;
+    renderEverything();
+
+    // Auto-pull latest Firebase RTDB config on page load if configured
+    if (appState.settings.firebaseUrl) {
+      pullFromCloud(true);
+    }
+  })();
+  </script>
+</body>
+</html>
