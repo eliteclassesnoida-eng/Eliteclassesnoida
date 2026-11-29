@@ -3133,5 +3133,61 @@
     }
   })();
   </script>
+<!-- ELITE CLASSES: HIDE DEMO LOGIN HINT FROM PUBLIC LOGIN MODAL -->
+<script>
+(function () {
+  function hideDemoLoginHint() {
+    document.querySelectorAll("input").forEach(function (inp) {
+      var ph = inp.getAttribute("placeholder") || "";
+      if (/ELITE0?1|ELITE0?2/i.test(ph)) {
+        inp.setAttribute("placeholder", "Enter Student ID");
+      } else if (/1234/.test(ph)) {
+        inp.setAttribute("placeholder", "Enter Password");
+      }
+    });
+
+    var nodes = Array.from(document.querySelectorAll("p, div, span, small, li, strong, code, b"));
+    nodes.forEach(function (el) {
+      if (el.dataset.ecDemoHidden) return;
+      if (el.querySelector("input, button, select, textarea, form")) return;
+
+      var inLoginBox = false;
+      var p = el;
+      while (p && p !== document.body) {
+        var pt = p.textContent || "";
+        if (pt.indexOf("Founder Admin") !== -1 && pt.indexOf("Paid Students") !== -1) return;
+        if (p.querySelector("input")) inLoginBox = true;
+        p = p.parentElement;
+      }
+
+      var txt = (el.textContent || "").trim();
+      if (!txt || txt.length > 220) return;
+
+      var hasDemoText = /ELITE0?1|ELITE0?2/i.test(txt) || (/demo|test|pass|pin/i.test(txt) && /1234/.test(txt));
+      if (hasDemoText && (inLoginBox || /1234/.test(txt))) {
+        var target = el;
+        if (
+          el.parentElement &&
+          el.parentElement !== document.body &&
+          !el.parentElement.querySelector("input, button, select, textarea, form") &&
+          (el.parentElement.textContent || "").trim().length <= 220
+        ) {
+          target = el.parentElement;
+        }
+        target.textContent = "Paid Student ID aur Password ke liye ELITE CLASSES (9675732501) par WhatsApp karein.";
+        target.dataset.ecDemoHidden = "1";
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hideDemoLoginHint);
+  } else {
+    hideDemoLoginHint();
+  }
+  setInterval(hideDemoLoginHint, 400);
+})();
+</script>
+
 </body>
 </html>
