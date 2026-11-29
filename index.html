@@ -7100,6 +7100,261 @@
   setInterval(cleanupOldElements, 800);
 })();
 </script>
+<!-- ELITE CLASSES: UNIVERSAL ALL-SLIDE TOP 3D LABS LAYOUT FIX -->
+<style>
+  #ec3dFloatBtn, #ec3dLabsBanner { display: none !important; }
+
+  #ecTop3dStripWrap {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px auto 12px;
+  }
+  #ecTop3dStrip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    max-width: 1120px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(243, 213, 141, 0.15), rgba(15, 23, 42, 0.94));
+    border: 1px solid rgba(243, 213, 141, 0.48);
+    color: #f8fafc;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    transition: transform 0.18s ease;
+  }
+  #ecTop3dStrip:active { transform: scale(0.985); }
+  #ecTop3dStrip .ec-strip-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  #ecTop3dStrip .ec-live-dot,
+  #ecHero3dLabsBtn .ec-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    flex-shrink: 0;
+  }
+  #ecTop3dStrip .ec-strip-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #ecTop3dStrip .ec-strip-text span { color: #f3d58d; }
+  #ecTop3dStrip .ec-strip-cta {
+    flex-shrink: 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f8e6b8, #cfa14a);
+    color: #080a0f;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  #ecHero3dLabsBtn {
+    transition: transform 0.18s ease;
+  }
+  #ecHero3dLabsBtn:active { transform: scale(0.98); }
+
+  #ecTop3dLabsSection {
+    width: 100%;
+    max-width: 1120px;
+    box-sizing: border-box;
+    margin: 18px auto 22px;
+  }
+  #ecTop3dLabsSection .ec3d-showcase-card {
+    background: linear-gradient(145deg, #0b1120 0%, #141c36 55%, #070b14 100%);
+    border: 1px solid rgba(243, 213, 141, 0.42);
+    border-radius: 22px;
+    padding: 22px 18px;
+    color: #f8fafc;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  }
+</style>
+
+<script>
+(function () {
+  function findSiblingBlocks(elA, elB) {
+    var ancestorsA = [];
+    var cur = elA;
+    while (cur) {
+      ancestorsA.push(cur);
+      cur = cur.parentElement;
+    }
+    var curB = elB;
+    while (curB && curB.parentElement) {
+      var idx = ancestorsA.indexOf(curB.parentElement);
+      if (idx > 0 && ancestorsA[idx - 1] !== curB) {
+        return { parent: curB.parentElement, heroBlock: ancestorsA[idx - 1], podBlock: curB };
+      }
+      curB = curB.parentElement;
+    }
+    return null;
+  }
+
+  function findVisibleCard(startEl, limitEl) {
+    var cur = startEl;
+    var best = null;
+    while (cur && cur !== limitEl && cur !== document.body) {
+      var cs = window.getComputedStyle(cur);
+      var rect = cur.getBoundingClientRect();
+      var radius = parseFloat(cs.borderRadius) || 0;
+      var borderW = parseFloat(cs.borderTopWidth) || 0;
+      if (rect.width >= window.innerWidth * 0.78 && (radius >= 14 || borderW > 0)) {
+        best = cur;
+      }
+      cur = cur.parentElement;
+    }
+    return best;
+  }
+
+  function mountAllSlide3dLabs() {
+    var oldFloat = document.getElementById("ec3dFloatBtn");
+    if (oldFloat) oldFloat.remove();
+    var oldBottom = document.getElementById("ec3dLabsBanner");
+    if (oldBottom) oldBottom.remove();
+
+    var heroH1 = Array.from(document.querySelectorAll("h1")).find(function (el) {
+      return el.offsetParent !== null && (el.textContent || "").trim().length > 8;
+    }) || Array.from(document.querySelectorAll("h2")).find(function (el) {
+      return el.offsetParent !== null && /Beyond Textbook|One Student|Master Concepts|Dedicated Subject/i.test((el.textContent || "").trim());
+    });
+    if (!heroH1) return;
+
+    var podEl = Array.from(document.querySelectorAll("h1, h2, h3, div, span, p")).find(function (el) {
+      return el.offsetParent !== null && /Check Subject-Specialist Availability|LIVE FACULTY POD AVAILABILITY/i.test((el.textContent || "").trim());
+    });
+
+    var pair = podEl ? findSiblingBlocks(heroH1, podEl) : null;
+    var heroBlock = pair ? pair.heroBlock : (heroH1.closest("section") || heroH1.parentElement);
+    var podBlock = pair ? pair.podBlock : null;
+    var commonParent = pair ? pair.parent : (heroBlock ? heroBlock.parentElement : null);
+
+    // 1. Hero Card ke andar 2nd CTA button ke theek neeche aligned button (har slide par)
+    if (heroBlock && !document.getElementById("ecHero3dLabsBtn")) {
+      var btns = Array.from(heroBlock.querySelectorAll("a, button")).filter(function (el) {
+        return el.offsetParent !== null && el.getBoundingClientRect().height >= 36;
+      });
+      var secondaryBtn = btns.find(function (el) {
+        return /Check Tutor Availability|Calculate Monthly Fee/i.test((el.textContent || "").trim());
+      });
+      if (!secondaryBtn) {
+        var primaryBtn = btns.find(function (el) {
+          return /Book Free/i.test((el.textContent || "").trim());
+        });
+        if (primaryBtn && primaryBtn.nextElementSibling && /^(A|BUTTON)$/i.test(primaryBtn.nextElementSibling.tagName)) {
+          secondaryBtn = primaryBtn.nextElementSibling;
+        } else {
+          secondaryBtn = primaryBtn;
+        }
+      }
+
+      if (secondaryBtn && secondaryBtn.parentElement) {
+        var pEl = secondaryBtn.parentElement;
+        var pCs = window.getComputedStyle(pEl);
+        var bCs = window.getComputedStyle(secondaryBtn);
+        var isFlexOrGrid = pCs.display.indexOf("flex") !== -1 || pCs.display.indexOf("grid") !== -1;
+        var rowGap = parseFloat(pCs.rowGap || pCs.gap || "0") || 0;
+        var isRow = pCs.display.indexOf("flex") !== -1 && pCs.flexDirection === "row";
+
+        var labsBtn = document.createElement("a");
+        labsBtn.id = "ecHero3dLabsBtn";
+        labsBtn.href = "/labs.html";
+        labsBtn.setAttribute("aria-label", "Explore 3D Virtual Labs");
+        labsBtn.style.cssText =
+          "display:inline-flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;text-decoration:none;cursor:pointer;" +
+          "width:" + (isRow ? "auto" : "100%") + ";" +
+          (isRow ? "flex:1 1 auto;" : "") +
+          "min-height:" + (parseFloat(bCs.height) >= 40 ? bCs.height : "52px") + ";" +
+          "padding:" + (bCs.padding && bCs.padding !== "0px" ? bCs.padding : "14px 20px") + ";" +
+          "border-radius:" + (parseFloat(bCs.borderRadius) > 0 ? bCs.borderRadius : "14px") + ";" +
+          "font-family:" + bCs.fontFamily + ";" +
+          "font-size:" + bCs.fontSize + ";" +
+          "font-weight:" + bCs.fontWeight + ";" +
+          "letter-spacing:" + bCs.letterSpacing + ";" +
+          "margin-top:" + ((isFlexOrGrid && rowGap > 0) || isRow ? "0px" : "12px") + ";" +
+          "background:linear-gradient(135deg,#191e2e,#0f131f);" +
+          "border:1px solid rgba(243,213,141,0.52);" +
+          "color:#f3d58d;" +
+          "box-shadow:0 6px 18px rgba(0,0,0,0.32);";
+        labsBtn.innerHTML =
+          '<span class="ec-live-dot"></span>' +
+          '<span>Explore 3D Virtual Labs</span>' +
+          '<span style="font-size:15px;line-height:1;">&rarr;</span>';
+
+        pEl.insertBefore(labsBtn, secondaryBtn.nextSibling);
+      }
+    }
+
+    // 2. Hero Card ke theek upar Slim Clickable 3D Labs Strip (Zero Scroll)
+    if (heroBlock && !document.getElementById("ecTop3dStripWrap")) {
+      var heroCard = findVisibleCard(heroH1, commonParent) || heroBlock;
+      if (heroCard && heroCard.parentElement) {
+        var stripParentPad = parseFloat(window.getComputedStyle(heroCard.parentElement).paddingLeft) || 0;
+        var stripSidePad = stripParentPad >= 10 ? "0px" : "14px";
+        var stripWrap = document.createElement("div");
+        stripWrap.id = "ecTop3dStripWrap";
+        stripWrap.style.padding = "0 " + stripSidePad;
+        stripWrap.innerHTML =
+          '<a id="ecTop3dStrip" href="/labs.html" aria-label="Launch 3D Virtual Labs">' +
+            '<div class="ec-strip-left">' +
+              '<span class="ec-live-dot"></span>' +
+              '<span class="ec-strip-text">🧪 <span>3D Virtual Labs</span> &bull; 24+ Labs (8 Free)</span>' +
+            '</div>' +
+            '<span class="ec-strip-cta">Try Now &rarr;</span>' +
+          '</a>';
+        heroCard.parentElement.insertBefore(stripWrap, heroCard);
+      }
+    }
+
+    // 3. Hero Section aur LIVE FACULTY POD AVAILABILITY ke theek beech Full Showcase Banner
+    if (commonParent && !document.getElementById("ecTop3dLabsSection")) {
+      var parentPad = parseFloat(window.getComputedStyle(commonParent).paddingLeft) || 0;
+      var sidePad = parentPad >= 10 ? "0px" : "14px";
+      var bannerSec = document.createElement("section");
+      bannerSec.id = "ecTop3dLabsSection";
+      bannerSec.style.padding = "0 " + sidePad;
+      bannerSec.innerHTML =
+        '<div class="ec3d-showcase-card">' +
+          '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);color:#6ee7b7;font-size:11px;font-weight:700;letter-spacing:0.5px;margin-bottom:10px;">✨ FUTURISTIC 3D STEM &amp; HUMANITIES LABS</div>' +
+          '<h2 style="margin:0 0 8px;font-size:22px;line-height:1.25;font-weight:800;color:#ffffff;">Experience Concepts in <span style="color:#f3d58d;">Live 3D Virtual Labs</span></h2>' +
+          '<p style="margin:0 0 14px;font-size:13px;line-height:1.55;color:#cbd5e1;">Physics, Chemistry, Biology, Maths, Geography aur AI ke 24+ interactive 3D experiments—8 Free Demo Labs bina login ke open hain, aur full library Paid Students ke liye.</p>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;">' +
+            '<span style="font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;">⚡ Physics &amp; Circuits 3D</span>' +
+            '<span style="font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;">⚛️ Atomic &amp; Chemistry 3D</span>' +
+            '<span style="font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;">🧬 DNA &amp; Biology 3D</span>' +
+            '<span style="font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0;">🪐 Space &amp; Maths 3D</span>' +
+          '</div>' +
+          '<a href="/labs.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:320px;box-sizing:border-box;padding:13px 20px;border-radius:12px;background:linear-gradient(135deg,#f8e6b8,#cfa14a);color:#080a0f;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 20px rgba(207,161,74,0.3);">Launch 3D Virtual Labs &rarr;</a>' +
+        '</div>';
+
+      if (podBlock && podBlock.parentElement === commonParent) {
+        commonParent.insertBefore(bannerSec, podBlock);
+      } else {
+        commonParent.insertBefore(bannerSec, heroBlock.nextSibling);
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountAllSlide3dLabs);
+  } else {
+    mountAllSlide3dLabs();
+  }
+  setInterval(mountAllSlide3dLabs, 700);
+})();
+</script>
 
 </body>
 </html>
