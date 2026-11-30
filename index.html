@@ -7355,6 +7355,184 @@
   setInterval(mountAllSlide3dLabs, 700);
 })();
 </script>
+<!-- ELITE CLASSES: TOP-ALIGNED FREE CONCEPTUAL DIAGNOSTIC TEST STRIP -->
+<style>
+  #ecTop3dStripWrap {
+    margin-bottom: 8px !important;
+  }
+  #ecTopDiagStripWrap {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto 12px;
+  }
+  #ecTopDiagStrip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    max-width: 1120px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(243, 213, 141, 0.15), rgba(15, 23, 42, 0.94));
+    border: 1px solid rgba(243, 213, 141, 0.48);
+    color: #f8fafc;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  #ecTopDiagStrip:active {
+    transform: scale(0.985);
+  }
+  #ecTopDiagStrip .ec-strip-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  #ecTopDiagStrip .ec-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    flex-shrink: 0;
+  }
+  #ecTopDiagStrip .ec-strip-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #ecTopDiagStrip .ec-strip-text span {
+    color: #f3d58d;
+  }
+  #ecTopDiagStrip .ec-strip-cta {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f8e6b8, #cfa14a);
+    color: #080a0f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+(function () {
+  function findDiagnosticTrigger(requireVisible) {
+    var nodes = Array.from(document.querySelectorAll("button, a, [onclick], [role='button'], li, div"));
+    var best = null;
+    var bestScore = 0;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.closest("#ecTopDiagStripWrap, #ecTop3dStripWrap, #ecTop3dLabsSection")) continue;
+      if (requireVisible && el.offsetParent === null) continue;
+
+      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!txt || txt.length > 130) continue;
+      if (/30-Min|Book Free|How ELITE CLASSES Works|Quick Tools/i.test(txt)) continue;
+
+      var strong = /Conceptual\s*Diagnostic|Diagnostic\s*Test/i.test(txt);
+      var weak = /Diagnostic/i.test(txt) && /Test|Quiz|Audit|Concept|Free|Start|Take/i.test(txt);
+      if (!strong && !weak) continue;
+
+      var interactive = /^(BUTTON|A)$/.test(el.tagName) || el.hasAttribute("onclick") || el.getAttribute("role") === "button";
+      if (!interactive) {
+        if (el.querySelector("button, a, [onclick], [role='button']")) continue;
+        if (window.getComputedStyle(el).cursor !== "pointer") continue;
+      }
+
+      var score = (strong ? 10 : 5) + (interactive ? 5 : 0) + (el.offsetParent !== null ? 2 : 0) - Math.floor(txt.length / 40);
+      if (score > bestScore) {
+        bestScore = score;
+        best = el;
+      }
+    }
+    return best;
+  }
+
+  function openConceptualDiagnosticTest() {
+    var directTrigger = findDiagnosticTrigger(false);
+    if (directTrigger) {
+      directTrigger.click();
+      return;
+    }
+
+    var qtBtn = Array.from(document.querySelectorAll("button, a, [onclick], div")).find(function (el) {
+      if (el.offsetParent === null) return false;
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      return t.length < 28 && /Quick Tools/i.test(t) && !el.querySelector("button");
+    });
+
+    if (qtBtn) {
+      qtBtn.click();
+      setTimeout(function () {
+        var visibleTrigger = findDiagnosticTrigger(true) || findDiagnosticTrigger(false);
+        if (visibleTrigger) visibleTrigger.click();
+      }, 150);
+      setTimeout(function () {
+        var retryTrigger = findDiagnosticTrigger(true);
+        if (retryTrigger) retryTrigger.click();
+      }, 360);
+      return;
+    }
+
+    var heading = Array.from(document.querySelectorAll("h1, h2, h3, h4")).find(function (el) {
+      return /Conceptual\s*Diagnostic|Diagnostic\s*Test/i.test((el.textContent || "").trim());
+    });
+    if (heading) {
+      heading.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function mountTopDiagnosticStrip() {
+    if (document.getElementById("ecTopDiagStripWrap")) return;
+    var labsWrap = document.getElementById("ecTop3dStripWrap");
+    if (!labsWrap || !labsWrap.parentElement) return;
+
+    var diagWrap = document.createElement("div");
+    diagWrap.id = "ecTopDiagStripWrap";
+    diagWrap.style.padding = labsWrap.style.padding || "0px";
+    diagWrap.innerHTML =
+      '<button type="button" id="ecTopDiagStrip" aria-label="Start Free Conceptual Diagnostic Test">' +
+        '<div class="ec-strip-left">' +
+          '<span class="ec-live-dot"></span>' +
+          '<span class="ec-strip-text">📝 <span>Conceptual Diagnostic Test</span></span>' +
+        '</div>' +
+        '<span class="ec-strip-cta">Free Test &rarr;</span>' +
+      '</button>';
+
+    labsWrap.parentElement.insertBefore(diagWrap, labsWrap.nextSibling);
+
+    var btn = document.getElementById("ecTopDiagStrip");
+    if (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        openConceptualDiagnosticTest();
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountTopDiagnosticStrip);
+  } else {
+    mountTopDiagnosticStrip();
+  }
+  setInterval(mountTopDiagnosticStrip, 700);
+})();
+</script>
 
 </body>
 </html>
