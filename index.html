@@ -8364,6 +8364,579 @@
   }, 15000);
 })();
 </script>
+<!-- ELITE CLASSES: NATIVE HOMEWORK/PDF BELL + ADMIN-ONLY 1-CLICK WHATSAPP FIX -->
+<style>
+  /* Purane broken buttons ko permanently band karne ke liye */
+  #ecAdminTaskBtn, #ecStudentBellBtn, #ecStudentToast, #ecTaskOverlay {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #ecV2BellBtn, #ecV2AdminWaBtn {
+    position: fixed;
+    right: 14px;
+    bottom: 22px;
+    z-index: 99992;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    color: #f8fafc;
+    border: 1.5px solid rgba(243, 213, 141, 0.75);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  #ecV2AdminWaBtn {
+    background: linear-gradient(135deg, #14532d, #166534);
+    border-color: rgba(134, 239, 172, 0.65);
+  }
+  #ecV2BellCount {
+    display: none;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+  }
+  .ec-v2-new-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    vertical-align: middle;
+    letter-spacing: 0.3px;
+  }
+  #ecV2Toast {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99996;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    max-width: 92vw;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    border: 1px solid rgba(243, 213, 141, 0.7);
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+  }
+  #ecV2QuickWaBar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 76px;
+    z-index: 99994;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: #064e3b;
+    border: 1px solid rgba(110, 231, 183, 0.65);
+    color: #ecfdf5;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  }
+  #ecV2Overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(3, 7, 18, 0.8);
+    backdrop-filter: blur(4px);
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  @media (min-width: 640px) { #ecV2Overlay { align-items: center; } }
+  #ecV2Modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 84vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #0b1120, #111936);
+    border: 1px solid rgba(243, 213, 141, 0.45);
+    border-radius: 20px;
+    padding: 16px;
+    color: #f8fafc;
+    box-sizing: border-box;
+  }
+  .ecv2-inp {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 23, 42, 0.92);
+    color: #fff;
+    font-size: 13px;
+    font-family: inherit;
+    margin-bottom: 9px;
+  }
+  .ecv2-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 11px 12px;
+    margin-bottom: 9px;
+  }
+  .ecv2-card.unseen {
+    border-color: rgba(243, 213, 141, 0.65);
+    background: rgba(243, 213, 141, 0.08);
+  }
+</style>
+
+<div id="ecV2Root">
+  <button type="button" id="ecV2BellBtn"><span>🔔 Alerts</span><span id="ecV2BellCount">0</span></button>
+  <button type="button" id="ecV2AdminWaBtn">📲 WA Alert</button>
+  <div id="ecV2Toast"></div>
+  <div id="ecV2QuickWaBar">
+    <span id="ecV2QuickWaText">Saved! Send WhatsApp Alert?</span>
+    <div style="display:flex;gap:6px;flex-shrink:0;">
+      <button type="button" id="ecV2QuickWaOpen" style="padding:7px 11px;border-radius:9px;border:none;background:#22c55e;color:#052e16;font-weight:800;font-size:12px;cursor:pointer;">📲 Send</button>
+      <button type="button" id="ecV2QuickWaHide" style="padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#fff;font-weight:700;font-size:12px;cursor:pointer;">✕</button>
+    </div>
+  </div>
+  <div id="ecV2Overlay"><div id="ecV2Modal"></div></div>
+</div>
+
+<script>
+(function () {
+  var FB = "https://eliteclassesnoida-48000-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var CONTACTS_URL = FB + "/ec_wa_contacts.json";
+  var LABS_ST_URL = FB + "/ec_3d_labs_studio/students.json";
+
+  var st = {
+    role: "none",
+    studentName: "",
+    items: [],
+    contacts: [],
+    contactsLoaded: false,
+    lastToastSig: "",
+    draft: { target: "ALL", type: "Homework / PDF", text: "" }
+  };
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function cleanPhone(p) {
+    var d = String(p || "").replace(/\D/g, "");
+    return d.length === 10 ? "91" + d : d;
+  }
+  function getCleanText(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll(".ec-v2-new-tag").forEach(function (n) { n.remove(); });
+    return (c.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function seenKey() {
+    return "ec_native_seen_v2_" + (norm(st.studentName) || "student");
+  }
+  function getSeen() {
+    try { return JSON.parse(localStorage.getItem(seenKey()) || "[]"); } catch (e) { return []; }
+  }
+  function saveSeen(ids) {
+    var cur = getSeen();
+    ids.forEach(function (id) { if (cur.indexOf(id) === -1) cur.push(id); });
+    try { localStorage.setItem(seenKey(), JSON.stringify(cur.slice(-200))); } catch (e) {}
+  }
+
+  // Strict role detection: Student markers check FIRST so Admin UI can NEVER leak to Student
+  function detectRole() {
+    var visBtns = Array.from(document.querySelectorAll("button")).filter(function (b) {
+      return b.offsetParent !== null && !b.closest("#ecV2Root");
+    });
+
+    var isLogin = visBtns.some(function (b) {
+      var t = (b.textContent || "").trim();
+      return /Access Dashboard/i.test(t) || t === "Admin CMS";
+    });
+    if (isLogin) return "none";
+
+    var hasLogout = visBtns.some(function (b) {
+      return /^Logout$|^Sign Out$|^Log Out$/i.test((b.textContent || "").trim());
+    });
+    if (!hasLogout) return "none";
+
+    var nodes = Array.from(document.querySelectorAll("h1,h2,h3,h4,button,div,span,p"));
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.offsetParent === null || el.children.length > 2 || el.closest("#ecV2Root")) continue;
+      var t = (el.textContent || "").trim();
+      if (!t || t.length > 90) continue;
+      if (/ACTIVE LEARNER|PDF Fee Receipt|Join Private Live Class|Day\s*Streak/i.test(t)) {
+        return "student";
+      }
+    }
+
+    for (var j = 0; j < nodes.length; j++) {
+      var el2 = nodes[j];
+      if (el2.offsetParent === null || el2.children.length > 2 || el2.closest("#ecV2Root")) continue;
+      var t2 = (el2.textContent || "").trim();
+      if (!t2 || t2.length > 70) continue;
+      if (/Leads\s*&\s*Cloud|Slide\s*Posters|Add Custom 3D Lab|Founder\s*(Admin|Dashboard|Panel)/i.test(t2)) {
+        return "admin";
+      }
+    }
+    return "none";
+  }
+
+  function detectStudentName() {
+    var els = Array.from(document.querySelectorAll("h1,h2,h3,div,span"));
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.offsetParent === null || el.children.length > 1 || el.closest("#ecV2Root")) continue;
+      var t = (el.textContent || "").trim();
+      var m = t.match(/^([A-Za-z][A-Za-z\s]{1,24})\s*\(\d{1,2}\)$/);
+      if (m && m[1]) return m[1].trim();
+    }
+    return st.studentName || "Student";
+  }
+
+  function scanSection(regex, kind) {
+    var out = [];
+    var headings = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,p,span")).filter(function (el) {
+      if (el.offsetParent === null || el.children.length > 2 || el.closest("#ecV2Root")) return false;
+      return regex.test((el.textContent || "").trim());
+    });
+    if (!headings.length) return out;
+    var h = headings[0];
+    var hText = (h.textContent || "").trim();
+    var card = h.parentElement;
+    while (card && card !== document.body) {
+      if (getCleanText(card).length > hText.length + 4) break;
+      card = card.parentElement;
+    }
+    if (!card || card === document.body) return out;
+
+    var full = getCleanText(card);
+    if (/No\s+(homework|notes|pdfs|items|logs)\s+yet/i.test(full)) return out;
+
+    var boxes = [];
+    function walk(node) {
+      Array.from(node.children).forEach(function (ch) {
+        if (ch === h || ch.contains(h) || h.contains(ch)) return;
+        if (ch.offsetParent === null || ch.classList.contains("ec-v2-new-tag")) return;
+        var ct = getCleanText(ch);
+        if (!ct) return;
+        var cs = window.getComputedStyle(ch);
+        var hasBox = parseFloat(cs.borderRadius) >= 8 &&
+          (parseFloat(cs.borderTopWidth) > 0 || (cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent"));
+        var kids = Array.from(ch.children).filter(function (k) { return k.offsetParent !== null && getCleanText(k).length > 2; });
+        if (!hasBox && kids.length > 0) walk(ch);
+        else boxes.push(ch);
+      });
+    }
+    walk(card);
+
+    if (!boxes.length) {
+      var body = full.replace(hText, "").trim();
+      if (body.length > 3) out.push({ id: kind + "|" + body.slice(0, 120), kind: kind, text: body.slice(0, 140), el: card });
+      return out;
+    }
+
+    boxes.forEach(function (b) {
+      var txt = getCleanText(b).replace(/\bOpen\b$/i, "").trim();
+      if (!txt || txt.length < 3 || /^No\s+/i.test(txt)) return;
+      out.push({ id: kind + "|" + txt.slice(0, 120), kind: kind, text: txt.slice(0, 140), el: b });
+    });
+    return out;
+  }
+
+  function refreshStudentBell() {
+    st.studentName = detectStudentName();
+    var pdfs = scanSection(/Study Notes\s*&\s*PDFs\s*\(\d+\)/i, "Study PDF");
+    var hws = scanSection(/Assigned Homework\s*\(\d+\)/i, "Homework");
+    st.items = hws.concat(pdfs);
+
+    var seen = getSeen();
+    var unseen = st.items.filter(function (it) { return seen.indexOf(it.id) === -1; });
+
+    // Existing Homework/PDF cards par NEW tag dikhayein
+    st.items.forEach(function (it) {
+      if (!it.el) return;
+      var isNew = seen.indexOf(it.id) === -1;
+      var oldTag = it.el.querySelector(".ec-v2-new-tag");
+      if (isNew && !oldTag) {
+        var tag = document.createElement("span");
+        tag.className = "ec-v2-new-tag";
+        tag.textContent = "NEW";
+        it.el.insertBefore(tag, it.el.firstChild);
+      } else if (!isNew && oldTag) {
+        oldTag.remove();
+      }
+    });
+
+    var badge = document.getElementById("ecV2BellCount");
+    if (badge) {
+      if (unseen.length > 0) {
+        badge.textContent = unseen.length > 9 ? "9+" : String(unseen.length);
+        badge.style.display = "inline-flex";
+        var sig = unseen.map(function (u) { return u.id; }).join(";");
+        if (sig !== st.lastToastSig) {
+          st.lastToastSig = sig;
+          showStudentToast("🔔 " + unseen.length + " New " + unseen[0].kind + " uploaded by Ravi Sir!");
+        }
+      } else {
+        badge.style.display = "none";
+      }
+    }
+  }
+
+  var toastT = null;
+  function showStudentToast(msg) {
+    var t = document.getElementById("ecV2Toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.style.display = "flex";
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.style.display = "none"; }, 5000);
+  }
+
+  function openStudentModal() {
+    refreshStudentBell();
+    var seen = getSeen();
+    var modal = document.getElementById("ecV2Modal");
+    var cards = st.items.length === 0
+      ? '<div style="text-align:center;color:#94a3b8;font-size:13px;padding:20px 8px;">Abhi koi Homework ya PDF nahi hai.</div>'
+      : st.items.map(function (it, idx) {
+          var isNew = seen.indexOf(it.id) === -1;
+          return (
+            '<div class="ecv2-card ' + (isNew ? "unseen" : "") + '" data-idx="' + idx + '" style="cursor:pointer;">' +
+              '<div style="margin-bottom:4px;">' +
+                (isNew ? '<span class="ec-v2-new-tag" style="margin:0 6px 0 0;">NEW</span>' : '') +
+                '<span style="font-size:11px;font-weight:800;color:#f3d58d;">' + esc(it.kind) + '</span>' +
+              '</div>' +
+              '<div style="font-size:13px;color:#fff;line-height:1.45;">' + esc(it.text) + '</div>' +
+              '<div style="font-size:11px;color:#93c5fd;margin-top:5px;">Tap to view &rarr;</div>' +
+            '</div>'
+          );
+        }).join("");
+
+    modal.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+        '<div><div style="font-size:16px;font-weight:800;color:#f3d58d;">🔔 Your Homework &amp; PDFs</div>' +
+        '<div style="font-size:11.5px;color:#94a3b8;">' + esc(st.studentName) + ' &bull; ELITE CLASSES</div></div>' +
+        '<button type="button" id="ecV2Close" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;font-size:16px;cursor:pointer;">&times;</button>' +
+      '</div>' + cards;
+
+    document.getElementById("ecV2Overlay").style.display = "flex";
+    document.getElementById("ecV2Close").onclick = closeModal;
+
+    modal.querySelectorAll(".ecv2-card").forEach(function (c) {
+      c.onclick = function () {
+        var it = st.items[Number(c.getAttribute("data-idx"))];
+        closeModal();
+        if (it && it.el) it.el.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+    });
+
+    saveSeen(st.items.map(function (it) { return it.id; }));
+    refreshStudentBell();
+  }
+
+  // Admin Contacts + 1-Click WhatsApp Helper
+  function loadContacts(cb) {
+    fetch(CONTACTS_URL + "?t=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (arr) {
+        st.contacts = Array.isArray(arr) ? arr : [];
+        st.contactsLoaded = true;
+        if (st.contacts.length === 0) {
+          fetch(LABS_ST_URL).then(function (r2) { return r2.json(); }).then(function (list) {
+            if (Array.isArray(list)) {
+              st.contacts = list.map(function (s) { return { name: s.name || "Student", phone: "" }; });
+            }
+            if (cb) cb();
+          }).catch(function () { if (cb) cb(); });
+        } else if (cb) cb();
+      }).catch(function () { if (cb) cb(); });
+  }
+
+  function saveContacts(cb) {
+    fetch(CONTACTS_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(st.contacts)
+    }).then(function (r) { if (cb) cb(r.ok); }).catch(function () { if (cb) cb(false); });
+  }
+
+  function openAdminWaModal(msgStatus) {
+    if (!st.contactsLoaded) {
+      loadContacts(function () { openAdminWaModal(msgStatus); });
+      return;
+    }
+    var modal = document.getElementById("ecV2Modal");
+    var opts = '<option value="ALL">📢 Choose contact on WhatsApp</option>' +
+      st.contacts.map(function (c) {
+        var sel = norm(c.name) === norm(st.draft.target) ? " selected" : "";
+        return '<option value="' + esc(c.name) + '"' + sel + '>👤 ' + esc(c.name) + (c.phone ? (" (" + esc(c.phone) + ")") : " (No number)") + '</option>';
+      }).join("");
+
+    var cList = st.contacts.map(function (c) {
+      return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.08);">' +
+        '<span><strong>' + esc(c.name) + '</strong>: ' + esc(c.phone || "Not set") + '</span>' +
+        '<button type="button" class="ecv2-delc" data-n="' + esc(c.name) + '" style="background:none;border:none;color:#fca5a5;font-weight:700;cursor:pointer;">Del</button>' +
+      '</div>';
+    }).join("");
+
+    modal.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+        '<div><div style="font-size:16px;font-weight:800;color:#86efac;">📲 1-Click WhatsApp Task Alert</div>' +
+        '<div style="font-size:11.5px;color:#94a3b8;">Founder Admin Only &bull; Instant Parent/Student Alert</div></div>' +
+        '<button type="button" id="ecV2Close" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;font-size:16px;cursor:pointer;">&times;</button>' +
+      '</div>' +
+      '<select id="ecV2Target" class="ecv2-inp">' + opts + '</select>' +
+      '<select id="ecV2Type" class="ecv2-inp">' +
+        '<option value="Homework">Homework</option>' +
+        '<option value="Study Note / PDF">Study Note / PDF</option>' +
+        '<option value="Test / Notice">Test / Notice</option>' +
+      '</select>' +
+      '<textarea id="ecV2Msg" rows="3" class="ecv2-inp" placeholder="Homework ya PDF ki details (e.g. English PA3 Question Paper uploaded)...">' + esc(st.draft.text) + '</textarea>' +
+      '<button type="button" id="ecV2SendWa" style="width:100%;padding:12px;border-radius:11px;border:none;background:#16a34a;color:#fff;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:14px;">📲 Open WhatsApp &amp; Send Alert</button>' +
+      '<div style="font-size:12px;font-weight:800;color:#f3d58d;margin-bottom:6px;">Save Student / Parent WhatsApp Number (1-Time)</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">' +
+        '<input id="ecV2CName" class="ecv2-inp" placeholder="Student Name">' +
+        '<input id="ecV2CPhone" class="ecv2-inp" type="tel" placeholder="10-digit WhatsApp">' +
+      '</div>' +
+      '<button type="button" id="ecV2SaveC" style="width:100%;padding:9px;border-radius:10px;border:none;background:linear-gradient(135deg,#f8e6b8,#cfa14a);color:#080a0f;font-size:12.5px;font-weight:800;cursor:pointer;">💾 Save Number</button>' +
+      (msgStatus ? ('<div style="font-size:12px;color:#86efac;font-weight:700;margin-top:7px;">' + esc(msgStatus) + '</div>') : '') +
+      '<div style="margin-top:10px;">' + cList + '</div>';
+
+    document.getElementById("ecV2Overlay").style.display = "flex";
+    document.getElementById("ecV2Close").onclick = closeModal;
+
+    document.getElementById("ecV2SendWa").onclick = function () {
+      var target = document.getElementById("ecV2Target").value;
+      var type = document.getElementById("ecV2Type").value;
+      var detail = (document.getElementById("ecV2Msg").value || "").trim() || "New update uploaded in your Student Portal.";
+      var c = st.contacts.find(function (x) { return norm(x.name) === norm(target); });
+      var ph = c ? cleanPhone(c.phone) : "";
+      var greet = target === "ALL" ? "Students & Parents" : target;
+      var fullMsg = "📚 *ELITE CLASSES — New " + type + "*\n\nHello " + greet + ",\nRavi Sir ne aapke Student Portal par naya *" + type + "* upload kiya hai:\n\n📌 " + detail + "\n\n🔔 *Abhi check karein:*\nhttps://eliteclassesnoida.in\n\n— *ELITE CLASSES by Ravi Yadav*";
+      var url = ph ? ("https://wa.me/" + ph + "?text=" + encodeURIComponent(fullMsg)) : ("https://wa.me/?text=" + encodeURIComponent(fullMsg));
+      window.open(url, "_blank", "noopener");
+    };
+
+    document.getElementById("ecV2SaveC").onclick = function () {
+      var nm = (document.getElementById("ecV2CName").value || "").trim();
+      var ph = (document.getElementById("ecV2CPhone").value || "").trim();
+      if (!nm || !ph) return;
+      st.contacts = st.contacts.filter(function (x) { return norm(x.name) !== norm(nm); });
+      st.contacts.push({ name: nm, phone: ph });
+      saveContacts(function (ok) { openAdminWaModal(ok ? "✅ Number saved!" : "❌ Save failed"); });
+    };
+
+    modal.querySelectorAll(".ecv2-delc").forEach(function (b) {
+      b.onclick = function () {
+        var nm = b.getAttribute("data-n");
+        st.contacts = st.contacts.filter(function (x) { return x.name !== nm; });
+        saveContacts(function () { openAdminWaModal("🗑️ Removed"); });
+      };
+    });
+  }
+
+  function closeModal() {
+    document.getElementById("ecV2Overlay").style.display = "none";
+  }
+
+  // Existing Admin CMS mein Homework/PDF upload ya save karte hi automatic WhatsApp alert bar
+  var quickTimer = null;
+  document.addEventListener("click", function (e) {
+    if (st.role !== "admin") return;
+    var btn = e.target && e.target.closest("button");
+    if (!btn || btn.closest("#ecV2Root")) return;
+    var bt = (btn.textContent || "").trim();
+    if (!/Assign|Add|Upload|Save|Publish|Post|Send/i.test(bt) || /Logout|Sync|Delete|Remove|Cancel|Close/i.test(bt)) return;
+
+    var box = btn.closest("form") || btn.parentElement;
+    if (box && box.querySelectorAll("input,textarea,select").length === 0 && box.parentElement) box = box.parentElement;
+    if (!box) return;
+
+    var vals = [];
+    var targetGuess = "ALL";
+    box.querySelectorAll("input,textarea,select").forEach(function (f) {
+      if (f.type === "password" || f.type === "hidden") return;
+      var v = (f.value || "").trim();
+      if (!v) return;
+      if (f.tagName === "SELECT" && f.options[f.selectedIndex]) {
+        var optT = f.options[f.selectedIndex].text.trim();
+        var matchC = st.contacts.find(function (c) { return norm(optT).indexOf(norm(c.name)) !== -1; });
+        if (matchC) { targetGuess = matchC.name; return; }
+        vals.push(optT);
+      } else {
+        vals.push(v);
+      }
+    });
+    if (!vals.length) return;
+
+    st.draft = { target: targetGuess, type: /PDF|Note/i.test(box.textContent || "") ? "Study Note / PDF" : "Homework", text: vals.join(" — ").slice(0, 260) };
+    var bar = document.getElementById("ecV2QuickWaBar");
+    document.getElementById("ecV2QuickWaText").textContent = "✅ Uploaded! Send WhatsApp Alert?";
+    bar.style.display = "flex";
+    clearTimeout(quickTimer);
+    quickTimer = setTimeout(function () { bar.style.display = "none"; }, 14000);
+  }, true);
+
+  document.getElementById("ecV2BellBtn").onclick = openStudentModal;
+  document.getElementById("ecV2Toast").onclick = function () {
+    document.getElementById("ecV2Toast").style.display = "none";
+    openStudentModal();
+  };
+  document.getElementById("ecV2AdminWaBtn").onclick = function () { openAdminWaModal(); };
+  document.getElementById("ecV2QuickWaOpen").onclick = function () {
+    document.getElementById("ecV2QuickWaBar").style.display = "none";
+    openAdminWaModal();
+  };
+  document.getElementById("ecV2QuickWaHide").onclick = function () {
+    document.getElementById("ecV2QuickWaBar").style.display = "none";
+  };
+  document.getElementById("ecV2Overlay").onclick = function (e) {
+    if (e.target && e.target.id === "ecV2Overlay") closeModal();
+  };
+
+  setInterval(function () {
+    var r = detectRole();
+    if (r !== st.role) {
+      st.role = r;
+      document.getElementById("ecV2BellBtn").style.display = r === "student" ? "inline-flex" : "none";
+      document.getElementById("ecV2AdminWaBtn").style.display = r === "admin" ? "inline-flex" : "none";
+      if (r !== "admin") document.getElementById("ecV2QuickWaBar").style.display = "none";
+      if (r === "admin" && !st.contactsLoaded) loadContacts();
+    }
+    if (st.role === "student") refreshStudentBell();
+  }, 800);
+})();
+</script>
 
 </body>
 </html>
