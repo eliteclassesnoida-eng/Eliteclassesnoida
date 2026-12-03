@@ -7533,6 +7533,837 @@
   setInterval(mountTopDiagnosticStrip, 700);
 })();
 </script>
+<!-- ELITE CLASSES: LIVE PORTAL BELL & 1-CLICK WHATSAPP TASK ALERTS -->
+<style>
+  #ecAdminTaskBtn, #ecStudentBellBtn {
+    position: fixed;
+    right: 14px;
+    bottom: 24px;
+    z-index: 99990;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #111827, #1e1b4b);
+    color: #f8fafc;
+    border: 1.5px solid rgba(243, 213, 141, 0.72);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 14px rgba(243, 213, 141, 0.22);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.2px;
+    transition: transform 0.18s ease;
+  }
+  #ecAdminTaskBtn:active, #ecStudentBellBtn:active { transform: scale(0.96); }
+
+  #ecBellBadge {
+    display: none;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.75);
+    animation: ecBellPulse 1.6s infinite;
+  }
+  @keyframes ecBellPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.14); }
+  }
+
+  #ecStudentToast {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99995;
+    display: none;
+    align-items: center;
+    gap: 9px;
+    max-width: 92vw;
+    padding: 10px 15px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    border: 1px solid rgba(243, 213, 141, 0.65);
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+  }
+
+  #ecTaskOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(3, 7, 18, 0.78);
+    backdrop-filter: blur(5px);
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  @media (min-width: 640px) {
+    #ecTaskOverlay { align-items: center; }
+  }
+  #ecTaskModal {
+    width: 100%;
+    max-width: 540px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #0b1120 0%, #111936 100%);
+    border: 1px solid rgba(243, 213, 141, 0.45);
+    border-radius: 22px;
+    padding: 18px 16px 22px;
+    color: #f8fafc;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+    box-sizing: border-box;
+  }
+  .ec-tm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .ec-tm-title { font-size: 17px; font-weight: 800; color: #f3d58d; margin: 0; }
+  .ec-tm-sub { font-size: 11.5px; color: #94a3b8; margin: 2px 0 0; }
+  .ec-tm-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ec-tm-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .ec-tm-tab {
+    flex: 1;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ec-tm-tab.active {
+    background: linear-gradient(135deg, #f8e6b8, #cfa14a);
+    color: #080a0f;
+    border-color: transparent;
+  }
+  .ec-tm-field { margin-bottom: 10px; }
+  .ec-tm-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+  }
+  .ec-tm-input, .ec-tm-select, .ec-tm-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 23, 42, 0.9);
+    color: #f8fafc;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+  .ec-tm-input:focus, .ec-tm-select:focus, .ec-tm-textarea:focus {
+    border-color: rgba(243, 213, 141, 0.7);
+  }
+  .ec-tm-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ec-tm-btn-gold {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #f8e6b8, #cfa14a);
+    color: #080a0f;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(207, 161, 74, 0.28);
+  }
+  .ec-tm-btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .ec-tm-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .ec-tm-btn-del {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ec-tm-card {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+  }
+  .ec-tm-card.unread {
+    border-color: rgba(243, 213, 141, 0.65);
+    background: rgba(243, 213, 141, 0.07);
+  }
+  .ec-tm-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    margin-right: 5px;
+    background: rgba(99, 102, 241, 0.22);
+    color: #c7d2fe;
+    border: 1px solid rgba(99, 102, 241, 0.4);
+  }
+  .ec-tm-pill.gold {
+    background: rgba(243, 213, 141, 0.16);
+    color: #f3d58d;
+    border-color: rgba(243, 213, 141, 0.4);
+  }
+  .ec-tm-status {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 8px;
+    min-height: 18px;
+  }
+</style>
+
+<button type="button" id="ecAdminTaskBtn">📢 Tasks &amp; Alerts</button>
+<button type="button" id="ecStudentBellBtn" aria-label="Student Notifications">
+  <span>🔔 Alerts</span>
+  <span id="ecBellBadge">0</span>
+</button>
+<div id="ecStudentToast">🔔 <span id="ecToastText">New Homework / PDF uploaded by Ravi Sir!</span></div>
+
+<div id="ecTaskOverlay" role="dialog" aria-modal="true">
+  <div id="ecTaskModal"></div>
+</div>
+
+<script>
+(function () {
+  var FB_BASE = "https://eliteclassesnoida-48000-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var TASKS_URL = FB_BASE + "/ec_student_tasks.json";
+  var LABS_STUDENTS_URL = FB_BASE + "/ec_3d_labs_studio/students.json";
+  var READ_KEY = "ec_student_read_tasks_v1";
+
+  var state = {
+    mode: "none", // "admin" | "student" | "none"
+    adminSession: false,
+    studentSession: false,
+    studentName: "",
+    adminTab: "publish", // "publish" | "contacts"
+    data: { items: [], contacts: [] },
+    loaded: false,
+    lastToastCount: 0
+  };
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function norm(str) {
+    return String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
+  function cleanPhone(raw) {
+    var d = String(raw || "").replace(/\D/g, "");
+    if (d.length === 10) return "91" + d;
+    return d;
+  }
+
+  function getReadIds() {
+    try { return JSON.parse(localStorage.getItem(READ_KEY) || "[]"); }
+    catch (e) { return []; }
+  }
+
+  function markTasksRead(ids) {
+    var cur = getReadIds();
+    ids.forEach(function (id) {
+      if (cur.indexOf(id) === -1) cur.push(id);
+    });
+    if (cur.length > 200) cur = cur.slice(-200);
+    try { localStorage.setItem(READ_KEY, JSON.stringify(cur)); } catch (e) {}
+  }
+
+  function formatDate(ts) {
+    try {
+      var d = new Date(ts);
+      return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + ", " +
+             d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return ""; }
+  }
+
+  function buildWhatsAppUrl(task) {
+    var contact = (state.data.contacts || []).find(function (c) {
+      return norm(c.name) === norm(task.target);
+    });
+    var phone = contact ? cleanPhone(contact.phone) : "";
+    var targetLabel = task.target === "ALL" ? "Students & Parents" : task.target;
+    var lines = [
+      "📚 *ELITE CLASSES — New " + task.type + "*",
+      "",
+      "Hello " + targetLabel + ",",
+      "Ravi Sir ne aapke liye naya *" + task.type + "* upload kiya hai:",
+      "",
+      "📌 *Topic:* " + task.title,
+      "📖 *Subject:* " + task.subject
+    ];
+    if (task.due) lines.push("🗓️ *Due Date:* " + task.due);
+    if (task.details) lines.push("📝 *Note:* " + task.details);
+    if (task.link) lines.push("📄 *PDF / Resource Link:* " + task.link);
+    lines.push("");
+    lines.push("🔔 *Student Portal par bhi check karein:*");
+    lines.push("https://eliteclassesnoida.in");
+    lines.push("");
+    lines.push("— *ELITE CLASSES by Ravi Yadav*");
+
+    var text = encodeURIComponent(lines.join("\n"));
+    return phone ? ("https://wa.me/" + phone + "?text=" + text) : ("https://wa.me/?text=" + text);
+  }
+
+  function buildPlainMessage(task) {
+    var targetLabel = task.target === "ALL" ? "Students & Parents" : task.target;
+    var msg = "📚 *ELITE CLASSES — New " + task.type + "*\n\nHello " + targetLabel + ",\nRavi Sir ne aapke liye naya *" + task.type + "* upload kiya hai:\n\n📌 *Topic:* " + task.title + "\n📖 *Subject:* " + task.subject;
+    if (task.due) msg += "\n🗓️ *Due Date:* " + task.due;
+    if (task.details) msg += "\n📝 *Note:* " + task.details;
+    if (task.link) msg += "\n📄 *PDF / Resource Link:* " + task.link;
+    msg += "\n\n🔔 *Student Portal par bhi check karein:*\nhttps://eliteclassesnoida.in\n\n— *ELITE CLASSES by Ravi Yadav*";
+    return msg;
+  }
+
+  function fetchTasks(cb) {
+    fetch(TASKS_URL + "?t=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (json) {
+        var items = (json && Array.isArray(json.items)) ? json.items : [];
+        var contacts = (json && Array.isArray(json.contacts)) ? json.contacts : [];
+        state.data = { items: items, contacts: contacts };
+        state.loaded = true;
+
+        if (contacts.length === 0) {
+          fetch(LABS_STUDENTS_URL)
+            .then(function (r2) { return r2.json(); })
+            .then(function (stList) {
+              if (Array.isArray(stList) && stList.length > 0) {
+                state.data.contacts = stList.map(function (s, idx) {
+                  return { id: "c_" + idx, name: s.name || ("Student " + (idx + 1)), phone: "" };
+                });
+              }
+              updateStudentBellBadge();
+              if (cb) cb();
+            })
+            .catch(function () {
+              updateStudentBellBadge();
+              if (cb) cb();
+            });
+        } else {
+          updateStudentBellBadge();
+          if (cb) cb();
+        }
+      })
+      .catch(function () {
+        if (cb) cb();
+      });
+  }
+
+  function saveTasksToCloud(cb) {
+    fetch(TASKS_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state.data)
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error("Save failed");
+        if (cb) cb(true);
+      })
+      .catch(function () {
+        if (cb) cb(false);
+      });
+  }
+
+  function getTasksForCurrentStudent() {
+    var items = (state.data.items || []).slice().sort(function (a, b) {
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    if (!state.studentName) return items;
+    var sFirst = norm(state.studentName.split(/\s+/)[0]);
+    return items.filter(function (t) {
+      if (!t.target || t.target === "ALL") return true;
+      var tFirst = norm(t.target.split(/\s+/)[0]);
+      if (!sFirst || !tFirst) return true;
+      return tFirst.indexOf(sFirst) !== -1 || sFirst.indexOf(tFirst) !== -1 ||
+             (sFirst.length >= 4 && tFirst.indexOf(sFirst.slice(0, 4)) === 0);
+    });
+  }
+
+  function updateStudentBellBadge() {
+    var badge = document.getElementById("ecBellBadge");
+    if (!badge) return;
+    if (state.mode !== "student") {
+      badge.style.display = "none";
+      return;
+    }
+    var myTasks = getTasksForCurrentStudent();
+    var readIds = getReadIds();
+    var unread = myTasks.filter(function (t) { return readIds.indexOf(t.id) === -1; });
+
+    if (unread.length > 0) {
+      badge.textContent = unread.length > 9 ? "9+" : String(unread.length);
+      badge.style.display = "inline-flex";
+      if (unread.length > state.lastToastCount) {
+        state.lastToastCount = unread.length;
+        showToast("🔔 " + unread.length + " New " + (unread[0].type || "Task") + ": " + unread[0].title);
+      }
+    } else {
+      badge.style.display = "none";
+      state.lastToastCount = 0;
+    }
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var toast = document.getElementById("ecStudentToast");
+    var txt = document.getElementById("ecToastText");
+    if (!toast || !txt) return;
+    txt.textContent = msg;
+    toast.style.display = "flex";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.style.display = "none";
+    }, 5000);
+  }
+
+  function detectPortalMode() {
+    var visibleButtons = Array.from(document.querySelectorAll("button")).filter(function (b) {
+      return b.offsetParent !== null && !b.closest("#ecTaskOverlay, #ecAdminTaskBtn, #ecStudentBellBtn");
+    });
+
+    var isLoginScreen = visibleButtons.some(function (b) {
+      var t = (b.textContent || "").trim();
+      return /Access Dashboard/i.test(t) || t === "Admin CMS";
+    });
+
+    var hasLogout = visibleButtons.some(function (b) {
+      return /^Logout$|^Sign Out$|^Log Out$/i.test((b.textContent || "").trim());
+    });
+
+    if (isLoginScreen || !hasLogout) {
+      if (!hasLogout) {
+        state.adminSession = false;
+        state.studentSession = false;
+        state.studentName = "";
+      }
+      setMode("none");
+      return;
+    }
+
+    var adminSignal = visibleButtons.some(function (b) {
+      return /Leads\s*&\s*Cloud|Slide\s*Posters|Security|Add\s*Custom\s*3D\s*Lab|Recruitment|CMS/i.test((b.textContent || "").trim());
+    }) || !!document.getElementById("ecAdmin3dStudioLink");
+
+    var studentHeader = Array.from(document.querySelectorAll("h1, h2, h3, div, span, p")).find(function (el) {
+      if (el.offsetParent === null || el.children.length > 2) return false;
+      if (el.closest("#ecTaskOverlay")) return false;
+      var t = (el.textContent || "").trim();
+      return t.length < 80 && (/[—–-]\s*Student/i.test(t) || /Day\s*Streak|\d+\s*XP/i.test(t));
+    });
+
+    if (adminSignal) {
+      state.adminSession = true;
+      state.studentSession = false;
+    } else if (studentHeader) {
+      state.studentSession = true;
+      state.adminSession = false;
+      var ht = (studentHeader.textContent || "").trim();
+      var m = ht.match(/^([A-Za-z][A-Za-z\s]{1,28}?)\s*[—–-]\s*Student/i);
+      if (m && m[1]) state.studentName = m[1].trim();
+    }
+
+    if (state.adminSession) setMode("admin");
+    else if (state.studentSession) setMode("student");
+    else setMode("none");
+  }
+
+  function setMode(newMode) {
+    if (state.mode === newMode) return;
+    state.mode = newMode;
+    var aBtn = document.getElementById("ecAdminTaskBtn");
+    var sBtn = document.getElementById("ecStudentBellBtn");
+    if (aBtn) aBtn.style.display = newMode === "admin" ? "inline-flex" : "none";
+    if (sBtn) sBtn.style.display = newMode === "student" ? "inline-flex" : "none";
+    if (newMode !== "none") {
+      fetchTasks();
+    } else {
+      updateStudentBellBadge();
+    }
+  }
+
+  function openOverlay() {
+    var ov = document.getElementById("ecTaskOverlay");
+    if (ov) ov.style.display = "flex";
+  }
+  function closeOverlay() {
+    var ov = document.getElementById("ecTaskOverlay");
+    if (ov) ov.style.display = "none";
+  }
+
+  function renderAdminModal(statusMsg, statusColor) {
+    var modal = document.getElementById("ecTaskModal");
+    if (!modal) return;
+
+    var contacts = state.data.contacts || [];
+    var items = (state.data.items || []).slice().sort(function (a, b) {
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+
+    var optionsHtml = '<option value="ALL">📢 All Students (Sabhi Ko Dikhega)</option>';
+    contacts.forEach(function (c) {
+      var phTag = c.phone ? (" (" + esc(c.phone) + ")") : " (No WhatsApp saved)";
+      optionsHtml += '<option value="' + esc(c.name) + '">👤 ' + esc(c.name) + phTag + '</option>';
+    });
+
+    var bodyHtml = "";
+    if (state.adminTab === "publish") {
+      var listHtml = items.length === 0
+        ? '<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:18px 8px;">Abhi koi Homework ya PDF publish nahi hua hai.</div>'
+        : items.map(function (t) {
+            var waUrl = buildWhatsAppUrl(t);
+            return (
+              '<div class="ec-tm-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">' +
+                  '<div>' +
+                    '<span class="ec-tm-pill gold">' + esc(t.type) + '</span>' +
+                    '<span class="ec-tm-pill">' + esc(t.subject) + '</span>' +
+                  '</div>' +
+                  '<span style="font-size:10.5px;color:#94a3b8;white-space:nowrap;">' + esc(formatDate(t.createdAt)) + '</span>' +
+                '</div>' +
+                '<div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:3px;">' + esc(t.title) + '</div>' +
+                '<div style="font-size:11.5px;color:#cbd5e1;margin-bottom:6px;">For: <strong style="color:#f3d58d;">' + esc(t.target === "ALL" ? "All Students" : t.target) + '</strong>' + (t.due ? (' &bull; Due: ' + esc(t.due)) : '') + '</div>' +
+                (t.details ? ('<div style="font-size:12px;color:#94a3b8;margin-bottom:8px;line-height:1.45;">' + esc(t.details) + '</div>') : '') +
+                '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;">' +
+                  '<a class="ec-tm-btn-wa" href="' + waUrl + '" target="_blank" rel="noopener">📲 WhatsApp Alert</a>' +
+                  '<button type="button" class="ec-tm-btn-ghost ec-copy-msg" data-id="' + esc(t.id) + '">📋 Copy</button>' +
+                  (t.link ? ('<a class="ec-tm-btn-ghost" href="' + esc(t.link) + '" target="_blank" rel="noopener">📄 Link ↗</a>') : '') +
+                  '<button type="button" class="ec-tm-btn-del ec-del-task" data-id="' + esc(t.id) + '">Del</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+      bodyHtml =
+        '<div class="ec-tm-field">' +
+          '<label class="ec-tm-label">Select Student (Kis Ke Liye Hai)</label>' +
+          '<select id="ecFTarget" class="ec-tm-select">' + optionsHtml + '</select>' +
+        '</div>' +
+        '<div class="ec-tm-row">' +
+          '<div class="ec-tm-field">' +
+            '<label class="ec-tm-label">Task Type</label>' +
+            '<select id="ecFType" class="ec-tm-select">' +
+              '<option value="Homework">Homework</option>' +
+              '<option value="PDF / Notes">PDF / Notes</option>' +
+              '<option value="Test / Quiz">Test / Quiz</option>' +
+              '<option value="Important Notice">Important Notice</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="ec-tm-field">' +
+            '<label class="ec-tm-label">Subject</label>' +
+            '<input id="ecFSubject" class="ec-tm-input" placeholder="e.g. Maths / Science">' +
+          '</div>' +
+        '</div>' +
+        '<div class="ec-tm-field">' +
+          '<label class="ec-tm-label">Topic / Title *</label>' +
+          '<input id="ecFTitle" class="ec-tm-input" placeholder="e.g. Ch. 4 Worksheet PDF">' +
+        '</div>' +
+        '<div class="ec-tm-row">' +
+          '<div class="ec-tm-field">' +
+            '<label class="ec-tm-label">Due Date (Optional)</label>' +
+            '<input id="ecFDue" class="ec-tm-input" placeholder="e.g. Tomorrow 6 PM">' +
+          '</div>' +
+          '<div class="ec-tm-field">' +
+            '<label class="ec-tm-label">PDF / Drive Link (Optional)</label>' +
+            '<input id="ecFLink" class="ec-tm-input" placeholder="https://drive.google.com/...">' +
+          '</div>' +
+        '</div>' +
+        '<div class="ec-tm-field">' +
+          '<label class="ec-tm-label">Short Instructions (Optional)</label>' +
+          '<textarea id="ecFDetails" rows="2" class="ec-tm-textarea" placeholder="Solve Q1-Q10 in notebook and revise formulas..."></textarea>' +
+        '</div>' +
+        '<button type="button" id="ecPublishTaskBtn" class="ec-tm-btn-gold">🚀 Publish to Student Bell &amp; Ready WhatsApp</button>' +
+        '<div id="ecTmStatus" class="ec-tm-status" style="color:' + (statusColor || "#6ee7b7") + ';">' + esc(statusMsg || "") + '</div>' +
+        '<div style="font-size:12.5px;font-weight:800;color:#f3d58d;margin:14px 0 8px;">Recent Published Tasks (' + items.length + ')</div>' +
+        listHtml;
+    } else {
+      var contactsHtml = contacts.length === 0
+        ? '<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:14px;">Abhi koi student WhatsApp number save nahi hai.</div>'
+        : contacts.map(function (c) {
+            return (
+              '<div class="ec-tm-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                '<div>' +
+                  '<div style="font-size:13.5px;font-weight:800;color:#fff;">' + esc(c.name) + '</div>' +
+                  '<div style="font-size:12px;color:#94a3b8;">WhatsApp: ' + esc(c.phone || "Not set") + '</div>' +
+                '</div>' +
+                '<button type="button" class="ec-tm-btn-del ec-del-contact" data-name="' + esc(c.name) + '">Remove</button>' +
+              '</div>'
+            );
+          }).join("");
+
+      bodyHtml =
+        '<div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;line-height:1.45;">Student ya Parent ka WhatsApp number 1 baar save kar lein—phir har homework par 1-Click WhatsApp Alert seedha unke chat mein khulega.</div>' +
+        '<div class="ec-tm-row">' +
+          '<div class="ec-tm-field">' +
+            '<label class="ec-tm-label">Student Name *</label>' +
+            '<input id="ecCName" class="ec-tm-input" placeholder="e.g. Shivangi">' +
+          '</div>' +
+          '<div class="ec-tm-field">' +
+            '<label class="ec-tm-label">Parent/Student WhatsApp *</label>' +
+            '<input id="ecCPhone" class="ec-tm-input" type="tel" placeholder="10-digit mobile">' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" id="ecSaveContactBtn" class="ec-tm-btn-gold">💾 Save Student WhatsApp</button>' +
+        '<div id="ecTmStatus" class="ec-tm-status" style="color:' + (statusColor || "#6ee7b7") + ';">' + esc(statusMsg || "") + '</div>' +
+        '<div style="font-size:12.5px;font-weight:800;color:#f3d58d;margin:14px 0 8px;">Saved WhatsApp Contacts (' + contacts.length + ')</div>' +
+        contactsHtml;
+    }
+
+    modal.innerHTML =
+      '<div class="ec-tm-head">' +
+        '<div>' +
+          '<h3 class="ec-tm-title">📢 Homework, PDF &amp; WhatsApp Alerts</h3>' +
+          '<p class="ec-tm-sub">Live Firebase Sync &bull; Instant Student Portal Bell</p>' +
+        '</div>' +
+        '<button type="button" class="ec-tm-close" id="ecTmCloseBtn">&times;</button>' +
+      '</div>' +
+      '<div class="ec-tm-tabs">' +
+        '<button type="button" class="ec-tm-tab ' + (state.adminTab === "publish" ? "active" : "") + '" id="ecTabPub">📝 Publish Task</button>' +
+        '<button type="button" class="ec-tm-tab ' + (state.adminTab === "contacts" ? "active" : "") + '" id="ecTabCon">📱 Student WhatsApp (' + contacts.length + ')</button>' +
+      '</div>' +
+      bodyHtml;
+
+    modal.querySelector("#ecTmCloseBtn").onclick = closeOverlay;
+    modal.querySelector("#ecTabPub").onclick = function () { state.adminTab = "publish"; renderAdminModal(); };
+    modal.querySelector("#ecTabCon").onclick = function () { state.adminTab = "contacts"; renderAdminModal(); };
+
+    var pubBtn = modal.querySelector("#ecPublishTaskBtn");
+    if (pubBtn) {
+      pubBtn.onclick = function () {
+        var title = (modal.querySelector("#ecFTitle").value || "").trim();
+        if (!title) {
+          modal.querySelector("#ecTmStatus").style.color = "#fca5a5";
+          modal.querySelector("#ecTmStatus").textContent = "⚠️ Please enter a Topic / Title.";
+          return;
+        }
+        var newTask = {
+          id: "t_" + Date.now(),
+          target: modal.querySelector("#ecFTarget").value || "ALL",
+          type: modal.querySelector("#ecFType").value || "Homework",
+          subject: (modal.querySelector("#ecFSubject").value || "General").trim(),
+          title: title,
+          due: (modal.querySelector("#ecFDue").value || "").trim(),
+          link: (modal.querySelector("#ecFLink").value || "").trim(),
+          details: (modal.querySelector("#ecFDetails").value || "").trim(),
+          createdAt: Date.now()
+        };
+        pubBtn.disabled = true;
+        pubBtn.textContent = "Saving to Cloud...";
+        state.data.items = [newTask].concat(state.data.items || []).slice(0, 60);
+        saveTasksToCloud(function (ok) {
+          if (ok) {
+            renderAdminModal("✅ Published to Student Bell! Neeche '📲 WhatsApp Alert' par tap karke bhej dein.", "#6ee7b7");
+          } else {
+            renderAdminModal("❌ Cloud save failed. Internet connection check karein.", "#fca5a5");
+          }
+        });
+      };
+    }
+
+    var saveConBtn = modal.querySelector("#ecSaveContactBtn");
+    if (saveConBtn) {
+      saveConBtn.onclick = function () {
+        var name = (modal.querySelector("#ecCName").value || "").trim();
+        var phone = (modal.querySelector("#ecCPhone").value || "").trim();
+        if (!name || !phone) {
+          modal.querySelector("#ecTmStatus").style.color = "#fca5a5";
+          modal.querySelector("#ecTmStatus").textContent = "⚠️ Name aur WhatsApp number dono bharein.";
+          return;
+        }
+        var list = (state.data.contacts || []).filter(function (c) { return norm(c.name) !== norm(name); });
+        list.push({ id: "c_" + Date.now(), name: name, phone: phone });
+        state.data.contacts = list;
+        saveConBtn.disabled = true;
+        saveConBtn.textContent = "Saving...";
+        saveTasksToCloud(function (ok) {
+          renderAdminModal(ok ? "✅ Student WhatsApp number saved!" : "❌ Save failed.", ok ? "#6ee7b7" : "#fca5a5");
+        });
+      };
+    }
+
+    modal.querySelectorAll(".ec-del-task").forEach(function (btn) {
+      btn.onclick = function () {
+        var id = btn.getAttribute("data-id");
+        state.data.items = (state.data.items || []).filter(function (t) { return t.id !== id; });
+        saveTasksToCloud(function (ok) {
+          renderAdminModal(ok ? "🗑️ Task removed." : "❌ Delete failed.", ok ? "#f3d58d" : "#fca5a5");
+        });
+      };
+    });
+
+    modal.querySelectorAll(".ec-copy-msg").forEach(function (btn) {
+      btn.onclick = function () {
+        var id = btn.getAttribute("data-id");
+        var task = (state.data.items || []).find(function (t) { return t.id === id; });
+        if (!task) return;
+        var msg = buildPlainMessage(task);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg);
+        }
+        btn.textContent = "✅ Copied";
+        setTimeout(function () { btn.textContent = "📋 Copy"; }, 1800);
+      };
+    });
+
+    modal.querySelectorAll(".ec-del-contact").forEach(function (btn) {
+      btn.onclick = function () {
+        var nm = btn.getAttribute("data-name");
+        state.data.contacts = (state.data.contacts || []).filter(function (c) { return c.name !== nm; });
+        saveTasksToCloud(function () { renderAdminModal("🗑️ Contact removed.", "#f3d58d"); });
+      };
+    });
+  }
+
+  function renderStudentModal() {
+    var modal = document.getElementById("ecTaskModal");
+    if (!modal) return;
+
+    var myTasks = getTasksForCurrentStudent();
+    var readIds = getReadIds();
+
+    var cardsHtml = myTasks.length === 0
+      ? '<div style="text-align:center;color:#94a3b8;font-size:13px;padding:24px 10px;">Abhi koi naya Homework ya Notice nahi hai. 👍</div>'
+      : myTasks.map(function (t) {
+          var isUnread = readIds.indexOf(t.id) === -1;
+          return (
+            '<div class="ec-tm-card ' + (isUnread ? "unread" : "") + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">' +
+                '<div>' +
+                  (isUnread ? '<span class="ec-tm-pill" style="background:#ef4444;color:#fff;border-color:#ef4444;">NEW</span>' : '') +
+                  '<span class="ec-tm-pill gold">' + esc(t.type) + '</span>' +
+                  '<span class="ec-tm-pill">' + esc(t.subject) + '</span>' +
+                '</div>' +
+                '<span style="font-size:10.5px;color:#94a3b8;white-space:nowrap;">' + esc(formatDate(t.createdAt)) + '</span>' +
+              '</div>' +
+              '<div style="font-size:14.5px;font-weight:800;color:#ffffff;margin-bottom:4px;">' + esc(t.title) + '</div>' +
+              (t.due ? ('<div style="font-size:12px;color:#f3d58d;font-weight:700;margin-bottom:5px;">🗓️ Due: ' + esc(t.due) + '</div>') : '') +
+              (t.details ? ('<div style="font-size:12.5px;color:#cbd5e1;line-height:1.5;margin-bottom:9px;">' + esc(t.details) + '</div>') : '') +
+              (t.link ? ('<a href="' + esc(t.link) + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#f8e6b8,#cfa14a);color:#080a0f;font-size:12px;font-weight:800;text-decoration:none;">📄 Open PDF / Resource &rarr;</a>') : '') +
+            '</div>'
+          );
+        }).join("");
+
+    modal.innerHTML =
+      '<div class="ec-tm-head">' +
+        '<div>' +
+          '<h3 class="ec-tm-title">🔔 Homework, PDFs &amp; Notices</h3>' +
+          '<p class="ec-tm-sub">' + (state.studentName ? ('Updates for ' + esc(state.studentName) + ' &bull; ') : '') + 'ELITE CLASSES by Ravi Yadav</p>' +
+        '</div>' +
+        '<button type="button" class="ec-tm-close" id="ecTmCloseBtn">&times;</button>' +
+      '</div>' +
+      cardsHtml;
+
+    modal.querySelector("#ecTmCloseBtn").onclick = closeOverlay;
+
+    markTasksRead(myTasks.map(function (t) { return t.id; }));
+    updateStudentBellBadge();
+  }
+
+  document.getElementById("ecAdminTaskBtn").onclick = function () {
+    openOverlay();
+    fetchTasks(function () { renderAdminModal(); });
+  };
+
+  document.getElementById("ecStudentBellBtn").onclick = function () {
+    openOverlay();
+    fetchTasks(function () { renderStudentModal(); });
+  };
+
+  document.getElementById("ecStudentToast").onclick = function () {
+    document.getElementById("ecStudentToast").style.display = "none";
+    openOverlay();
+    fetchTasks(function () { renderStudentModal(); });
+  };
+
+  document.getElementById("ecTaskOverlay").onclick = function (e) {
+    if (e.target && e.target.id === "ecTaskOverlay") closeOverlay();
+  };
+
+  setInterval(detectPortalMode, 700);
+  setInterval(function () {
+    if (state.mode === "student") fetchTasks();
+  }, 15000);
+})();
+</script>
 
 </body>
 </html>
