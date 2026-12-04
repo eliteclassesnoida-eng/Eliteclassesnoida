@@ -8937,6 +8937,962 @@
   }, 800);
 })();
 </script>
+<!-- ELITE CLASSES V3: STRICT ROLE BELL + DUAL STUDENT/PARENT WHATSAPP + ONESIGNAL PUSH -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<style>
+  /* Purane sabhi V1/V2 elements permanently band taaki zero duplicate ho */
+  #ecAdminTaskBtn, #ecStudentBellBtn, #ecStudentToast, #ecTaskOverlay,
+  #ecV2Root, #ecV2BellBtn, #ecV2AdminWaBtn, #ecV2Toast, #ecV2QuickWaBar, #ecV2Overlay, .ec-v2-new-tag {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #ecV3BellBtn, #ecV3AdminBtn {
+    position: fixed;
+    right: 14px;
+    bottom: 22px;
+    z-index: 99993;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    color: #f8fafc;
+    border: 1.5px solid rgba(243, 213, 141, 0.78);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  #ecV3AdminBtn {
+    background: linear-gradient(135deg, #14532d, #166534);
+    border-color: rgba(134, 239, 172, 0.7);
+  }
+  #ecV3BellCount {
+    display: none;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+  }
+  .ec-v3-new-tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    vertical-align: middle;
+  }
+  #ecV3Toast {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99996;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    max-width: 92vw;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    border: 1px solid rgba(243, 213, 141, 0.75);
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+  }
+  #ecV3QuickBar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 76px;
+    z-index: 99995;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: #064e3b;
+    border: 1px solid rgba(110, 231, 183, 0.65);
+    color: #ecfdf5;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  }
+  #ecV3Overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(3, 7, 18, 0.82);
+    backdrop-filter: blur(4px);
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  @media (min-width: 640px) { #ecV3Overlay { align-items: center; } }
+  #ecV3Modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #0b1120, #111936);
+    border: 1px solid rgba(243, 213, 141, 0.48);
+    border-radius: 20px;
+    padding: 16px;
+    color: #f8fafc;
+    box-sizing: border-box;
+  }
+  .ecv3-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 13px;
+  }
+  .ecv3-tab {
+    padding: 8px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ecv3-tab.active {
+    background: linear-gradient(135deg, #f8e6b8, #cfa14a);
+    color: #080a0f;
+    border-color: transparent;
+  }
+  .ecv3-lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin: 0 0 4px;
+  }
+  .ecv3-inp {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 23, 42, 0.94);
+    color: #fff;
+    font-size: 13px;
+    font-family: inherit;
+    margin-bottom: 9px;
+    outline: none;
+  }
+  .ecv3-inp:focus { border-color: rgba(243, 213, 141, 0.72); }
+  .ecv3-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 11px 12px;
+    margin-bottom: 9px;
+  }
+  .ecv3-card.unseen {
+    border-color: rgba(243, 213, 141, 0.7);
+    background: rgba(243, 213, 141, 0.08);
+  }
+  .ecv3-wa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ecv3-btn-wa {
+    padding: 11px 10px;
+    border-radius: 11px;
+    border: none;
+    background: #16a34a;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+  .ecv3-btn-wa.parent { background: #0f766e; }
+  .ecv3-btn-wa.sent { background: #1e293b; border: 1px solid #4ade80; color: #86efac; }
+  .ecv3-btn-wa:disabled { opacity: 0.45; cursor: not-allowed; }
+  .ecv3-btn-push {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(243, 213, 141, 0.55);
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ecv3-btn-gold {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #f8e6b8, #cfa14a);
+    color: #080a0f;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+
+<div id="ecV3Root">
+  <button type="button" id="ecV3BellBtn"><span>🔔 Alerts</span><span id="ecV3BellCount">0</span></button>
+  <button type="button" id="ecV3AdminBtn">📲 WA &amp; Push</button>
+  <div id="ecV3Toast"></div>
+  <div id="ecV3QuickBar">
+    <span id="ecV3QuickText">✅ Saved! Send Student/Parent Alert?</span>
+    <div style="display:flex;gap:6px;flex-shrink:0;">
+      <button type="button" id="ecV3QuickOpen" style="padding:7px 11px;border-radius:9px;border:none;background:#22c55e;color:#052e16;font-weight:800;font-size:12px;cursor:pointer;">📲 Notify</button>
+      <button type="button" id="ecV3QuickHide" style="padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,0.28);background:transparent;color:#fff;font-weight:700;font-size:12px;cursor:pointer;">✕</button>
+    </div>
+  </div>
+  <div id="ecV3Overlay"><div id="ecV3Modal"></div></div>
+</div>
+
+<script>
+(function () {
+  var FB = "https://eliteclassesnoida-48000-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var CONTACTS_URL = FB + "/ec_wa_contacts.json";
+  var LABS_ST_URL = FB + "/ec_3d_labs_studio/students.json";
+  var OS_CFG_URL = FB + "/ec_onesignal_cfg.json";
+
+  var st = {
+    role: "none",
+    studentName: "",
+    items: [],
+    contacts: [],
+    contactsLoaded: false,
+    osAppId: "",
+    osLoaded: false,
+    osInited: false,
+    osTagged: "",
+    adminTab: "send",
+    lastToastSig: "",
+    sentFlags: { student: false, parent: false },
+    editDraft: { name: "", studentPhone: "", parentPhone: "" },
+    draft: { target: "ALL", type: "Homework", text: "" }
+  };
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function cleanPhone(p) {
+    var d = String(p || "").replace(/\D/g, "");
+    if (d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
+    return d.length === 10 ? "91" + d : d;
+  }
+  function normalizeContact(c) {
+    return {
+      name: String((c && c.name) || "").trim(),
+      studentPhone: String((c && c.studentPhone) || "").trim(),
+      parentPhone: String((c && (c.parentPhone || c.phone)) || "").trim()
+    };
+  }
+  function getCleanText(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll(".ec-v2-new-tag, .ec-v3-new-tag").forEach(function (n) { n.remove(); });
+    return (c.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function isVisible(el) {
+    if (!el || el.offsetParent === null) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  function seenKey() { return "ec_native_seen_v3_" + (norm(st.studentName) || "student"); }
+  function getSeen() {
+    try { return JSON.parse(localStorage.getItem(seenKey()) || "[]"); } catch (e) { return []; }
+  }
+  function saveSeen(ids) {
+    var cur = getSeen();
+    ids.forEach(function (id) { if (cur.indexOf(id) === -1) cur.push(id); });
+    try { localStorage.setItem(seenKey(), JSON.stringify(cur.slice(-200))); } catch (e) {}
+  }
+
+  /* ================= ONESIGNAL ENGINE (SAFE & STUDENT-TARGETED) ================= */
+  function loadOneSignalCfg(cb) {
+    fetch(OS_CFG_URL + "?t=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (cfg) {
+        st.osAppId = (cfg && cfg.appId) ? String(cfg.appId).trim() : "";
+        st.osLoaded = true;
+        if (st.osAppId) initOneSignal();
+        if (cb) cb();
+      })
+      .catch(function () {
+        st.osLoaded = true;
+        if (cb) cb();
+      });
+  }
+
+  function initOneSignal() {
+    if (st.osInited || !st.osAppId || st.osAppId.length < 20) return;
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) return;
+    st.osInited = true;
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function (OneSignal) {
+      try {
+        OneSignal.init({
+          appId: st.osAppId,
+          allowLocalhostAsSecureOrigin: true,
+          notifyButton: { enable: false }
+        }).then(function () {
+          if (st.role === "student") handleStudentOneSignal();
+        }).catch(function () {});
+      } catch (e) {}
+    });
+  }
+
+  function handleStudentOneSignal() {
+    if (!st.osAppId || !("Notification" in window)) return;
+    if (!st.osInited) initOneSignal();
+
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function (OneSignal) {
+      try {
+        var sTag = norm(st.studentName || "student");
+        if (sTag && st.osTagged !== sTag && OneSignal.User && OneSignal.User.addTags) {
+          st.osTagged = sTag;
+          OneSignal.User.addTags({ role: "student", student_name: sTag });
+        }
+        var alreadyPrompted = false;
+        try { alreadyPrompted = sessionStorage.getItem("ec_os_prompted_v3") === "1"; } catch (e) {}
+        if (!alreadyPrompted && Notification.permission === "default") {
+          try { sessionStorage.setItem("ec_os_prompted_v3", "1"); } catch (e) {}
+          setTimeout(function () {
+            if (st.role !== "student") return;
+            try {
+              if (OneSignal.Slidedown && OneSignal.Slidedown.promptPush) {
+                OneSignal.Slidedown.promptPush();
+              } else if (OneSignal.Notifications && OneSignal.Notifications.requestPermission) {
+                OneSignal.Notifications.requestPermission();
+              }
+            } catch (e) {}
+          }, 1800);
+        }
+      } catch (e) {}
+    });
+  }
+
+  function requestStudentPushNow(btnEl) {
+    if (!("Notification" in window)) {
+      if (btnEl) btnEl.textContent = "⚠️ Open in Chrome / Safari for alerts";
+      return;
+    }
+    if (!st.osAppId) {
+      if (btnEl) btnEl.textContent = "⏳ Push setup pending by Admin";
+      return;
+    }
+    if (!st.osInited) initOneSignal();
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function (OneSignal) {
+      try {
+        var p = OneSignal.Notifications && OneSignal.Notifications.requestPermission
+          ? OneSignal.Notifications.requestPermission()
+          : Notification.requestPermission();
+        Promise.resolve(p).then(function () {
+          if (st.role === "student") openStudentModal();
+        }).catch(function () {});
+      } catch (e) {}
+    });
+  }
+
+  /* ================= STRICT ROLE DETECTION (STUDENT FIRST) ================= */
+  function detectRole() {
+    var visBtns = Array.from(document.querySelectorAll("button")).filter(function (b) {
+      return isVisible(b) && !b.closest("#ecV3Root, #ecV2Root, #ecTaskOverlay");
+    });
+
+    var isLogin = visBtns.some(function (b) {
+      var t = (b.textContent || "").trim();
+      return /Access Dashboard/i.test(t) || t === "Admin CMS";
+    });
+    if (isLogin) return "none";
+
+    var hasLogout = visBtns.some(function (b) {
+      return /^Logout$|^Sign Out$|^Log Out$/i.test((b.textContent || "").trim());
+    });
+    if (!hasLogout) return "none";
+
+    var nodes = Array.from(document.querySelectorAll("h1,h2,h3,h4,button,div,span,p"));
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!isVisible(el) || el.children.length > 2 || el.closest("#ecV3Root, #ecV2Root")) continue;
+      var t = (el.textContent || "").trim();
+      if (!t || t.length > 90) continue;
+      if (/ACTIVE LEARNER|PDF Fee Receipt|Join Private Live Class|Assigned Homework|Study Notes\s*&\s*PDFs|Attendance Log/i.test(t)) {
+        return "student";
+      }
+    }
+
+    for (var j = 0; j < nodes.length; j++) {
+      var el2 = nodes[j];
+      if (!isVisible(el2) || el2.children.length > 2 || el2.closest("#ecV3Root, #ecV2Root")) continue;
+      var t2 = (el2.textContent || "").trim();
+      if (!t2 || t2.length > 75) continue;
+      if (/Leads\s*&\s*Cloud|Slide\s*Posters|Add Custom 3D Lab|Founder\s*(Admin|Dashboard|Panel)/i.test(t2)) {
+        return "admin";
+      }
+    }
+    return "none";
+  }
+
+  function detectStudentName() {
+    var els = Array.from(document.querySelectorAll("h1,h2,h3,div,span"));
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!isVisible(el) || el.children.length > 1 || el.closest("#ecV3Root, #ecV2Root")) continue;
+      var t = (el.textContent || "").trim();
+      var m = t.match(/^([A-Za-z][A-Za-z\s]{1,24})\s*\(\d{1,2}\)$/);
+      if (m && m[1]) return m[1].trim();
+    }
+    return st.studentName || "Student";
+  }
+
+  /* ================= STUDENT NATIVE HOMEWORK & PDF SCANNER ================= */
+  function scanSection(regex, kind) {
+    var out = [];
+    var headings = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,p,span")).filter(function (el) {
+      if (!isVisible(el) || el.children.length > 2 || el.closest("#ecV3Root, #ecV2Root")) return false;
+      return regex.test((el.textContent || "").trim());
+    });
+    if (!headings.length) return out;
+    var h = headings[0];
+    var hText = (h.textContent || "").trim();
+    var card = h.parentElement;
+    while (card && card !== document.body) {
+      if (getCleanText(card).length > hText.length + 4) break;
+      card = card.parentElement;
+    }
+    if (!card || card === document.body) return out;
+
+    var full = getCleanText(card);
+    if (/No\s+(homework|notes|pdfs|items|logs)\s+yet/i.test(full)) return out;
+
+    var boxes = [];
+    function walk(node) {
+      Array.from(node.children).forEach(function (ch) {
+        if (ch === h || ch.contains(h) || h.contains(ch)) return;
+        if (!isVisible(ch) || ch.classList.contains("ec-v3-new-tag")) return;
+        var ct = getCleanText(ch);
+        if (!ct) return;
+        var cs = window.getComputedStyle(ch);
+        var hasBox = parseFloat(cs.borderRadius) >= 8 &&
+          (parseFloat(cs.borderTopWidth) > 0 || (cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent"));
+        var kids = Array.from(ch.children).filter(function (k) { return isVisible(k) && getCleanText(k).length > 2; });
+        if (!hasBox && kids.length > 0) walk(ch);
+        else boxes.push(ch);
+      });
+    }
+    walk(card);
+
+    if (!boxes.length) {
+      var body = full.replace(hText, "").trim();
+      if (body.length > 3) out.push({ id: kind + "|" + body.slice(0, 120), kind: kind, text: body.slice(0, 140), el: card });
+      return out;
+    }
+
+    boxes.forEach(function (b) {
+      var txt = getCleanText(b).replace(/\bOpen\b$/i, "").trim();
+      if (!txt || txt.length < 3 || /^No\s+/i.test(txt)) return;
+      out.push({ id: kind + "|" + txt.slice(0, 120), kind: kind, text: txt.slice(0, 140), el: b });
+    });
+    return out;
+  }
+
+  function refreshStudentBell() {
+    st.studentName = detectStudentName();
+    var pdfs = scanSection(/Study Notes\s*&\s*PDFs\s*\(\d+\)/i, "Study PDF");
+    var hws = scanSection(/Assigned Homework\s*\(\d+\)/i, "Homework");
+    st.items = hws.concat(pdfs);
+
+    var seen = getSeen();
+    var unseen = st.items.filter(function (it) { return seen.indexOf(it.id) === -1; });
+
+    st.items.forEach(function (it) {
+      if (!it.el) return;
+      var isNew = seen.indexOf(it.id) === -1;
+      var oldTag = it.el.querySelector(".ec-v3-new-tag");
+      if (isNew && !oldTag) {
+        var tag = document.createElement("span");
+        tag.className = "ec-v3-new-tag";
+        tag.textContent = "NEW";
+        it.el.insertBefore(tag, it.el.firstChild);
+      } else if (!isNew && oldTag) {
+        oldTag.remove();
+      }
+    });
+
+    var badge = document.getElementById("ecV3BellCount");
+    if (badge) {
+      if (unseen.length > 0) {
+        badge.textContent = unseen.length > 9 ? "9+" : String(unseen.length);
+        badge.style.display = "inline-flex";
+        var sig = unseen.map(function (u) { return u.id; }).join(";");
+        if (sig !== st.lastToastSig) {
+          st.lastToastSig = sig;
+          showStudentToast("🔔 " + unseen.length + " New " + unseen[0].kind + " uploaded by Ravi Sir!");
+        }
+      } else {
+        badge.style.display = "none";
+      }
+    }
+  }
+
+  var toastT = null;
+  function showStudentToast(msg) {
+    var t = document.getElementById("ecV3Toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.style.display = "flex";
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.style.display = "none"; }, 5000);
+  }
+
+  function openStudentModal() {
+    refreshStudentBell();
+    var seen = getSeen();
+    var modal = document.getElementById("ecV3Modal");
+
+    var pushBanner = "";
+    if (st.osAppId && ("Notification" in window)) {
+      if (Notification.permission === "granted") {
+        pushBanner = '<div style="padding:9px 11px;border-radius:11px;background:rgba(34,197,94,0.12);border:1px solid rgba(74,222,128,0.35);color:#86efac;font-size:12px;font-weight:700;margin-bottom:11px;">✅ Phone Lock-Screen Notifications are ON</div>';
+      } else if (Notification.permission === "denied") {
+        pushBanner = '<div style="padding:9px 11px;border-radius:11px;background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.35);color:#fde68a;font-size:11.5px;margin-bottom:11px;">⚠️ Phone notifications are blocked. Allow from browser site settings to get instant Homework alerts.</div>';
+      } else {
+        pushBanner = '<button type="button" id="ecV3EnablePush" style="width:100%;padding:10px 12px;border-radius:11px;border:none;background:linear-gradient(135deg,#f8e6b8,#cfa14a);color:#080a0f;font-size:12.5px;font-weight:800;cursor:pointer;margin-bottom:11px;">🔔 Turn On Phone Lock-Screen Alerts</button>';
+      }
+    }
+
+    var cards = st.items.length === 0
+      ? '<div style="text-align:center;color:#94a3b8;font-size:13px;padding:20px 8px;">Abhi koi Homework ya PDF nahi hai.</div>'
+      : st.items.map(function (it, idx) {
+          var isNew = seen.indexOf(it.id) === -1;
+          return (
+            '<div class="ecv3-card ' + (isNew ? "unseen" : "") + '" data-idx="' + idx + '" style="cursor:pointer;">' +
+              '<div style="margin-bottom:4px;">' +
+                (isNew ? '<span class="ec-v3-new-tag">NEW</span>' : '') +
+                '<span style="font-size:11px;font-weight:800;color:#f3d58d;">' + esc(it.kind) + '</span>' +
+              '</div>' +
+              '<div style="font-size:13px;color:#fff;line-height:1.45;">' + esc(it.text) + '</div>' +
+              '<div style="font-size:11px;color:#93c5fd;margin-top:5px;">Tap to open &rarr;</div>' +
+            '</div>'
+          );
+        }).join("");
+
+    modal.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+        '<div><div style="font-size:16px;font-weight:800;color:#f3d58d;">🔔 Your Homework &amp; PDFs</div>' +
+        '<div style="font-size:11.5px;color:#94a3b8;">' + esc(st.studentName) + ' &bull; ELITE CLASSES</div></div>' +
+        '<button type="button" id="ecV3Close" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#fff;font-size:16px;cursor:pointer;">&times;</button>' +
+      '</div>' + pushBanner + cards;
+
+    document.getElementById("ecV3Overlay").style.display = "flex";
+    document.getElementById("ecV3Close").onclick = closeModal;
+
+    var pushBtn = document.getElementById("ecV3EnablePush");
+    if (pushBtn) pushBtn.onclick = function () { requestStudentPushNow(pushBtn); };
+
+    modal.querySelectorAll(".ecv3-card").forEach(function (c) {
+      c.onclick = function () {
+        var it = st.items[Number(c.getAttribute("data-idx"))];
+        closeModal();
+        if (it && it.el) it.el.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+    });
+
+    saveSeen(st.items.map(function (it) { return it.id; }));
+    refreshStudentBell();
+  }
+
+  /* ================= ADMIN CONTACTS (STUDENT + PARENT) & ALERTS ================= */
+  function loadContacts(cb) {
+    fetch(CONTACTS_URL + "?t=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (arr) {
+        st.contacts = Array.isArray(arr) ? arr.map(normalizeContact).filter(function (c) { return c.name; }) : [];
+        st.contactsLoaded = true;
+        if (st.contacts.length === 0) {
+          fetch(LABS_ST_URL).then(function (r2) { return r2.json(); }).then(function (list) {
+            if (Array.isArray(list)) {
+              st.contacts = list.map(function (s) {
+                return { name: s.name || "Student", studentPhone: "", parentPhone: "" };
+              });
+            }
+            if (cb) cb();
+          }).catch(function () { if (cb) cb(); });
+        } else if (cb) cb();
+      }).catch(function () { st.contactsLoaded = true; if (cb) cb(); });
+  }
+
+  function saveContacts(cb) {
+    fetch(CONTACTS_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(st.contacts)
+    }).then(function (r) { if (cb) cb(r.ok); }).catch(function () { if (cb) cb(false); });
+  }
+
+  function saveOneSignalCfg(appId, cb) {
+    fetch(OS_CFG_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ appId: appId, updatedAt: Date.now() })
+    }).then(function (r) { if (cb) cb(r.ok); }).catch(function () { if (cb) cb(false); });
+  }
+
+  function getSelectedContact() {
+    return st.contacts.find(function (c) { return norm(c.name) === norm(st.draft.target); }) || null;
+  }
+
+  function buildWaMessage(recipientRole) {
+    var target = st.draft.target || "ALL";
+    var type = st.draft.type || "Homework";
+    var detail = (st.draft.text || "").trim() || "New update uploaded in your Student Portal.";
+    var greet = target === "ALL"
+      ? "Students & Parents"
+      : (recipientRole === "parent" ? ("Namaste (" + target + "'s Parent)") : ("Hello " + target));
+    return "📚 *ELITE CLASSES — New " + type + "*\n\n" +
+      greet + ",\nRavi Sir ne Student Portal par naya *" + type + "* upload kiya hai:\n\n" +
+      "📌 " + detail + "\n\n" +
+      "🔔 *Abhi portal par check karein:*\nhttps://eliteclassesnoida.in\n\n" +
+      "— *ELITE CLASSES by Ravi Yadav*";
+  }
+
+  function renderAdminModal(statusMsg, statusColor) {
+    if (!st.contactsLoaded) {
+      loadContacts(function () { renderAdminModal(statusMsg, statusColor); });
+      return;
+    }
+    var modal = document.getElementById("ecV3Modal");
+    var tabHtml =
+      '<div class="ecv3-tabs">' +
+        '<button type="button" class="ecv3-tab ' + (st.adminTab === "send" ? "active" : "") + '" id="ecTabSend">📲 Send Alert</button>' +
+        '<button type="button" class="ecv3-tab ' + (st.adminTab === "contacts" ? "active" : "") + '" id="ecTabCon">📱 Dual No. (' + st.contacts.length + ')</button>' +
+        '<button type="button" class="ecv3-tab ' + (st.adminTab === "push" ? "active" : "") + '" id="ecTabPush">⚙️ OneSignal</button>' +
+      '</div>';
+
+    var body = "";
+
+    if (st.adminTab === "send") {
+      var opts = '<option value="ALL">📢 All / Pick Chat on WhatsApp</option>' +
+        st.contacts.map(function (c) {
+          var sel = norm(c.name) === norm(st.draft.target) ? " selected" : "";
+          var tag = (c.studentPhone && c.parentPhone) ? " (Student + Parent)" :
+                    (c.studentPhone ? " (Student No.)" : (c.parentPhone ? " (Parent No.)" : " (No Number)"));
+          return '<option value="' + esc(c.name) + '"' + sel + '>👤 ' + esc(c.name) + tag + '</option>';
+        }).join("");
+
+      var selC = getSelectedContact();
+      var waArea = "";
+      if (selC) {
+        var hasStu = !!cleanPhone(selC.studentPhone);
+        var hasPar = !!cleanPhone(selC.parentPhone);
+        waArea =
+          '<div class="ecv3-wa-grid">' +
+            '<button type="button" id="ecV3WaStu" class="ecv3-btn-wa ' + (st.sentFlags.student ? "sent" : "") + '" ' + (hasStu ? "" : "disabled") + '>' +
+              (st.sentFlags.student ? "✅ Sent to Student" : (hasStu ? "📲 Send to Student" : "No Student No.")) +
+            '</button>' +
+            '<button type="button" id="ecV3WaPar" class="ecv3-btn-wa parent ' + (st.sentFlags.parent ? "sent" : "") + '" ' + (hasPar ? "" : "disabled") + '>' +
+              (st.sentFlags.parent ? "✅ Sent to Parent" : (hasPar ? "👨‍👩‍👧 Send to Parent (Alt)" : "No Parent No.")) +
+            '</button>' +
+          '</div>' +
+          ((!hasStu || !hasPar) ? '<div style="font-size:11px;color:#fbbf24;margin:-4px 0 10px;">Tip: Dono number add karne ke liye upar <strong>📱 Dual No.</strong> tab mein Edit karein.</div>' : '');
+      } else {
+        waArea =
+          '<button type="button" id="ecV3WaAll" class="ecv3-btn-wa" style="width:100%;margin-bottom:10px;">📲 Open WhatsApp &amp; Select Chat</button>';
+      }
+
+      body =
+        '<label class="ecv3-lbl">Select Student</label>' +
+        '<select id="ecV3Target" class="ecv3-inp">' + opts + '</select>' +
+        '<label class="ecv3-lbl">Alert Type</label>' +
+        '<select id="ecV3Type" class="ecv3-inp">' +
+          '<option value="Homework"' + (st.draft.type === "Homework" ? " selected" : "") + '>Homework</option>' +
+          '<option value="Study Note / PDF"' + (st.draft.type === "Study Note / PDF" ? " selected" : "") + '>Study Note / PDF</option>' +
+          '<option value="Test / Notice"' + (st.draft.type === "Test / Notice" ? " selected" : "") + '>Test / Notice</option>' +
+        '</select>' +
+        '<label class="ecv3-lbl">Message / Topic Details</label>' +
+        '<textarea id="ecV3Msg" rows="3" class="ecv3-inp" placeholder="e.g. English PA3 Question Paper PDF uploaded. Revise Q1-Q10...">' + esc(st.draft.text) + '</textarea>' +
+        waArea +
+        '<button type="button" id="ecV3PushGo" class="ecv3-btn-push">🔔 Copy Message &amp; Send Lock-Screen Push (OneSignal) &rarr;</button>';
+    } else if (st.adminTab === "contacts") {
+      var listHtml = st.contacts.length === 0
+        ? '<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px;">Abhi koi contact save nahi hai.</div>'
+        : st.contacts.map(function (c) {
+            return (
+              '<div class="ecv3-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<div style="font-size:12px;line-height:1.5;">' +
+                  '<div style="font-size:13.5px;font-weight:800;color:#fff;">' + esc(c.name) + '</div>' +
+                  '<div style="color:#93c5fd;">Student: ' + esc(c.studentPhone || "—") + '</div>' +
+                  '<div style="color:#86efac;">Parent (Alt): ' + esc(c.parentPhone || "—") + '</div>' +
+                '</div>' +
+                '<div style="display:flex;gap:6px;flex-shrink:0;">' +
+                  '<button type="button" class="ecv3-editc" data-n="' + esc(c.name) + '" style="padding:6px 9px;border-radius:8px;border:1px solid rgba(243,213,141,0.45);background:transparent;color:#f3d58d;font-size:11.5px;font-weight:700;cursor:pointer;">Edit</button>' +
+                  '<button type="button" class="ecv3-delc" data-n="' + esc(c.name) + '" style="padding:6px 9px;border-radius:8px;border:1px solid rgba(239,68,68,0.4);background:rgba(239,68,68,0.12);color:#fca5a5;font-size:11.5px;font-weight:700;cursor:pointer;">Del</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+      body =
+        '<label class="ecv3-lbl">Student Name *</label>' +
+        '<input id="ecV3CName" class="ecv3-inp" placeholder="e.g. Akshya" value="' + esc(st.editDraft.name) + '">' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+          '<div><label class="ecv3-lbl">Student WhatsApp No.</label><input id="ecV3CStu" class="ecv3-inp" type="tel" placeholder="10-digit mobile" value="' + esc(st.editDraft.studentPhone) + '"></div>' +
+          '<div><label class="ecv3-lbl">Parent / Alt WhatsApp No.</label><input id="ecV3CPar" class="ecv3-inp" type="tel" placeholder="10-digit mobile" value="' + esc(st.editDraft.parentPhone) + '"></div>' +
+        '</div>' +
+        '<button type="button" id="ecV3SaveC" class="ecv3-btn-gold">💾 Save Dual Numbers</button>' +
+        '<div style="font-size:12px;font-weight:800;color:#f3d58d;margin:12px 0 7px;">Saved Students (' + st.contacts.length + ')</div>' +
+        listHtml;
+    } else {
+      body =
+        '<div style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:10px;">' +
+          'Apne free <strong>OneSignal</strong> Web Push app ka <strong>App ID</strong> yahan 1 baar save kar dein. Save hote hi sabhi students ko unke Student Portal par lock-screen notification ka popup dikhne lagega.' +
+        '</div>' +
+        '<label class="ecv3-lbl">OneSignal App ID *</label>' +
+        '<input id="ecV3OsAppId" class="ecv3-inp" placeholder="e.g. a1b2c3d4-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value="' + esc(st.osAppId) + '">' +
+        '<button type="button" id="ecV3SaveOs" class="ecv3-btn-gold" style="margin-bottom:10px;">💾 Save OneSignal App ID to Cloud</button>' +
+        '<div style="font-size:11.5px;color:#94a3b8;line-height:1.5;background:rgba(255,255,255,0.04);padding:10px;border-radius:10px;">' +
+          '<strong>Status:</strong> ' + (st.osAppId ? '<span style="color:#86efac;">✅ Active (App ID Saved)</span>' : '<span style="color:#fbbf24;">⏳ Not Connected Yet</span>') +
+          '<br>Make sure <code>OneSignalSDKWorker.js</code> GitHub root mein upload ho.' +
+        '</div>';
+    }
+
+    modal.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;">' +
+        '<div><div style="font-size:16px;font-weight:800;color:#86efac;">📲 Dual WhatsApp &amp; Push Studio</div>' +
+        '<div style="font-size:11px;color:#94a3b8;">Founder Admin Only &bull; Student + Parent Alerts</div></div>' +
+        '<button type="button" id="ecV3Close" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#fff;font-size:16px;cursor:pointer;">&times;</button>' +
+      '</div>' + tabHtml +
+      (statusMsg ? ('<div style="font-size:12px;font-weight:700;color:' + (statusColor || "#86efac") + ';margin-bottom:9px;">' + esc(statusMsg) + '</div>') : '') +
+      body;
+
+    document.getElementById("ecV3Overlay").style.display = "flex";
+    document.getElementById("ecV3Close").onclick = closeModal;
+    document.getElementById("ecTabSend").onclick = function () { st.adminTab = "send"; renderAdminModal(); };
+    document.getElementById("ecTabCon").onclick = function () { st.adminTab = "contacts"; renderAdminModal(); };
+    document.getElementById("ecTabPush").onclick = function () { st.adminTab = "push"; renderAdminModal(); };
+
+    if (st.adminTab === "send") {
+      var selT = document.getElementById("ecV3Target");
+      var selType = document.getElementById("ecV3Type");
+      var msgBox = document.getElementById("ecV3Msg");
+      selT.onchange = function () {
+        st.draft.target = selT.value;
+        st.draft.type = selType.value;
+        st.draft.text = msgBox.value;
+        st.sentFlags = { student: false, parent: false };
+        renderAdminModal();
+      };
+      selType.onchange = function () { st.draft.type = selType.value; };
+      msgBox.oninput = function () { st.draft.text = msgBox.value; };
+
+      var btnStu = document.getElementById("ecV3WaStu");
+      if (btnStu) {
+        btnStu.onclick = function () {
+          st.draft.text = msgBox.value;
+          var c = getSelectedContact();
+          var ph = c ? cleanPhone(c.studentPhone) : "";
+          if (!ph) return;
+          st.sentFlags.student = true;
+          window.open("https://wa.me/" + ph + "?text=" + encodeURIComponent(buildWaMessage("student")), "_blank", "noopener");
+          renderAdminModal("✅ Student ka WhatsApp khul gaya! Ab Parent button tap kar sakte hain.", "#86efac");
+        };
+      }
+      var btnPar = document.getElementById("ecV3WaPar");
+      if (btnPar) {
+        btnPar.onclick = function () {
+          st.draft.text = msgBox.value;
+          var c = getSelectedContact();
+          var ph = c ? cleanPhone(c.parentPhone) : "";
+          if (!ph) return;
+          st.sentFlags.parent = true;
+          window.open("https://wa.me/" + ph + "?text=" + encodeURIComponent(buildWaMessage("parent")), "_blank", "noopener");
+          renderAdminModal("✅ Parent (Alternative) ka WhatsApp khul gaya!", "#86efac");
+        };
+      }
+      var btnAll = document.getElementById("ecV3WaAll");
+      if (btnAll) {
+        btnAll.onclick = function () {
+          st.draft.text = msgBox.value;
+          window.open("https://wa.me/?text=" + encodeURIComponent(buildWaMessage("all")), "_blank", "noopener");
+        };
+      }
+      var btnPush = document.getElementById("ecV3PushGo");
+      if (btnPush) {
+        btnPush.onclick = function () {
+          st.draft.text = msgBox.value;
+          var pushTxt = "ELITE CLASSES — New " + st.draft.type + ": " + ((st.draft.text || "").trim() || "Check your Student Portal now!");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pushTxt);
+          }
+          window.open("https://dashboard.onesignal.com", "_blank", "noopener");
+          renderAdminModal("📋 Push message copy ho gaya! OneSignal mein Paste karke Send daba dein.", "#f3d58d");
+        };
+      }
+    } else if (st.adminTab === "contacts") {
+      document.getElementById("ecV3SaveC").onclick = function () {
+        var nm = (document.getElementById("ecV3CName").value || "").trim();
+        var sPh = (document.getElementById("ecV3CStu").value || "").trim();
+        var pPh = (document.getElementById("ecV3CPar").value || "").trim();
+        if (!nm || (!sPh && !pPh)) {
+          renderAdminModal("⚠️ Student Name aur kam se kam 1 WhatsApp number bharein.", "#fca5a5");
+          return;
+        }
+        st.contacts = st.contacts.filter(function (x) { return norm(x.name) !== norm(nm); });
+        st.contacts.push({ name: nm, studentPhone: sPh, parentPhone: pPh });
+        st.editDraft = { name: "", studentPhone: "", parentPhone: "" };
+        saveContacts(function (ok) {
+          renderAdminModal(ok ? "✅ Dual numbers saved to Cloud!" : "❌ Save failed.", ok ? "#86efac" : "#fca5a5");
+        });
+      };
+      modal.querySelectorAll(".ecv3-editc").forEach(function (b) {
+        b.onclick = function () {
+          var nm = b.getAttribute("data-n");
+          var found = st.contacts.find(function (x) { return x.name === nm; });
+          if (found) {
+            st.editDraft = { name: found.name, studentPhone: found.studentPhone, parentPhone: found.parentPhone };
+            renderAdminModal("✏️ Edit mode: Ab Student/Parent dono number update karke Save karein.", "#f3d58d");
+          }
+        };
+      });
+      modal.querySelectorAll(".ecv3-delc").forEach(function (b) {
+        b.onclick = function () {
+          var nm = b.getAttribute("data-n");
+          st.contacts = st.contacts.filter(function (x) { return x.name !== nm; });
+          saveContacts(function () { renderAdminModal("🗑️ Contact removed.", "#f3d58d"); });
+        };
+      });
+    } else {
+      document.getElementById("ecV3SaveOs").onclick = function () {
+        var idVal = (document.getElementById("ecV3OsAppId").value || "").trim();
+        if (idVal.length < 20) {
+          renderAdminModal("⚠️ Valid OneSignal App ID paste karein.", "#fca5a5");
+          return;
+        }
+        st.osAppId = idVal;
+        saveOneSignalCfg(idVal, function (ok) {
+          if (ok) initOneSignal();
+          renderAdminModal(ok ? "✅ OneSignal App ID Live! Ab students ko popup dikhega." : "❌ Save failed.", ok ? "#86efac" : "#fca5a5");
+        });
+      };
+    }
+  }
+
+  function closeModal() {
+    document.getElementById("ecV3Overlay").style.display = "none";
+  }
+
+  /* Native Admin CMS mein Homework/PDF upload hote hi instant Notify bar */
+  var qTimer = null;
+  document.addEventListener("click", function (e) {
+    if (st.role !== "admin") return;
+    var btn = e.target && e.target.closest("button");
+    if (!btn || btn.closest("#ecV3Root, #ecV2Root")) return;
+    var bt = (btn.textContent || "").trim();
+    if (!/Assign|Add|Upload|Save|Publish|Post|Send/i.test(bt) || /Logout|Sync|Delete|Remove|Cancel|Close/i.test(bt)) return;
+
+    var box = btn.closest("form") || btn.parentElement;
+    if (box && box.querySelectorAll("input,textarea,select").length === 0 && box.parentElement) box = box.parentElement;
+    if (!box) return;
+
+    var vals = [];
+    var targetGuess = "ALL";
+    box.querySelectorAll("input,textarea,select").forEach(function (f) {
+      if (f.type === "password" || f.type === "hidden") return;
+      var v = (f.value || "").trim();
+      if (!v) return;
+      if (f.tagName === "SELECT" && f.options[f.selectedIndex]) {
+        var optT = f.options[f.selectedIndex].text.trim();
+        var matchC = st.contacts.find(function (c) { return norm(optT).indexOf(norm(c.name)) !== -1; });
+        if (matchC) { targetGuess = matchC.name; return; }
+        vals.push(optT);
+      } else {
+        vals.push(v);
+      }
+    });
+    if (!vals.length) return;
+
+    st.draft = {
+      target: targetGuess,
+      type: /PDF|Note/i.test(box.textContent || "") ? "Study Note / PDF" : "Homework",
+      text: vals.join(" — ").slice(0, 260)
+    };
+    st.sentFlags = { student: false, parent: false };
+    var bar = document.getElementById("ecV3QuickBar");
+    bar.style.display = "flex";
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () { bar.style.display = "none"; }, 15000);
+  }, true);
+
+  document.getElementById("ecV3BellBtn").onclick = openStudentModal;
+  document.getElementById("ecV3Toast").onclick = function () {
+    document.getElementById("ecV3Toast").style.display = "none";
+    openStudentModal();
+  };
+  document.getElementById("ecV3AdminBtn").onclick = function () {
+    st.adminTab = "send";
+    renderAdminModal();
+  };
+  document.getElementById("ecV3QuickOpen").onclick = function () {
+    document.getElementById("ecV3QuickBar").style.display = "none";
+    st.adminTab = "send";
+    renderAdminModal();
+  };
+  document.getElementById("ecV3QuickHide").onclick = function () {
+    document.getElementById("ecV3QuickBar").style.display = "none";
+  };
+  document.getElementById("ecV3Overlay").onclick = function (e) {
+    if (e.target && e.target.id === "ecV3Overlay") closeModal();
+  };
+
+  loadOneSignalCfg();
+
+  setInterval(function () {
+    var r = detectRole();
+    if (r !== st.role) {
+      st.role = r;
+      document.getElementById("ecV3BellBtn").style.display = r === "student" ? "inline-flex" : "none";
+      document.getElementById("ecV3AdminBtn").style.display = r === "admin" ? "inline-flex" : "none";
+      if (r !== "admin") document.getElementById("ecV3QuickBar").style.display = "none";
+      if (r === "admin" && !st.contactsLoaded) loadContacts();
+      if (r === "student") {
+        refreshStudentBell();
+        handleStudentOneSignal();
+      }
+    }
+    if (st.role === "student") refreshStudentBell();
+  }, 800);
+})();
+</script>
 
 </body>
 </html>
