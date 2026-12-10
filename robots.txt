@@ -3,5 +3,6 @@ Allow: /
 
 Disallow: /404.html
 Disallow: /report.html
+Disallow: /fees.html
 
 Sitemap: https://eliteclassesnoida.in/sitemap.xml
