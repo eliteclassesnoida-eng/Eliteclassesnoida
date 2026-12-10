@@ -3,10 +3,15 @@
 
   const MAIN_URL = 'https://eliteclassesnoida.in/';
   const LABS_URL = 'https://eliteclassesnoida.in/labs.html';
-  const FEES_URL = 'https://eliteclassesnoida.in/fees.html';
+  const FEES_URL = 'https://eliteclassesnoida.in/';
   const TEST_URL = 'https://eliteclassesnoida.in/test.html';
   const LOC_URL  = 'https://eliteclassesnoida.in/locations.html';
   const WA_URL   = 'https://wa.me/919675732501?text=' + encodeURIComponent('Hi ELITE CLASSES, I visited your sector page and want to book a Free Demo / Diagnostic Test.');
+
+  // Auto-redirect any existing fees.html links on the page to the Main Website Fee Calculator
+  document.querySelectorAll('a[href*="fees.html"]').forEach(function (link) {
+    link.setAttribute('href', FEES_URL);
+  });
 
   const style = document.createElement('style');
   style.textContent = `
@@ -171,7 +176,7 @@
     <a href="${MAIN_URL}" class="ec-home-pill">🏠 Main Website (Home)</a>
     <div class="ec-quick-links">
       <a href="${LABS_URL}" class="ec-nav-chip">🧪 3D Virtual Labs</a>
-      <a href="${FEES_URL}" class="ec-nav-chip">💰 Fees</a>
+      <a href="${FEES_URL}" class="ec-nav-chip">💰 Calculate Fee</a>
       <a href="${TEST_URL}" class="ec-nav-chip">📝 Free Test</a>
       <a href="${LOC_URL}" class="ec-nav-chip">📍 All Areas</a>
     </div>
@@ -183,12 +188,12 @@
   hubBanner.id = 'ec-main-hub-banner';
   hubBanner.innerHTML = `
     <span class="ec-hub-badge">ELITE CLASSES • OFFICIAL MAIN PORTAL</span>
-    <h3>Explore Full Curriculum, Fee Structure & 24+ 3D Virtual Labs</h3>
+    <h3>Explore Full Curriculum, Fee Calculator &amp; 24+ 3D Virtual Labs</h3>
     <p>Visit our main portal <strong>eliteclassesnoida.in</strong> for Grades 1–12 subject specialists (CBSE, ICSE, IB, IGCSE), interactive 3D STEM labs, free diagnostic test, and founder-monitored study plans.</p>
     <div class="ec-hub-actions">
       <a href="${MAIN_URL}" class="ec-primary-site-btn">Visit Main Website (Home) →</a>
       <a href="${LABS_URL}" class="ec-sec-btn">🧪 Try 3D Virtual Labs</a>
-      <a href="${FEES_URL}" class="ec-sec-btn">💰 Check Fees</a>
+      <a href="${FEES_URL}" class="ec-sec-btn">💰 Calculate Fee</a>
       <a href="${WA_URL}" target="_blank" rel="noopener" class="ec-sec-btn">💬 WhatsApp Now</a>
     </div>
   `;
